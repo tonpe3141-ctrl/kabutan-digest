@@ -1,5 +1,5 @@
 {
-"updated_at": "2026-11-27",
+"updated_at": "2026-11-30",
 "orders": [
 {
 "asof": "2026-09-25",
@@ -1839,9 +1839,9 @@
 "filled": true,
 "in": "2026-11-17",
 "entry": 3482.5,
-"days": 8,
+"days": 9,
 "open": true,
-"last": 3295.0
+"last": 3035.0
 },
 {
 "asof": "2026-11-17",
@@ -2120,6 +2120,42 @@
 "done": true,
 "earn": "none",
 "filled": false
+},
+{
+"asof": "2026-11-30",
+"code": "9021",
+"name": "ＪＲ西日本",
+"limit": 3175,
+"stop": 2946,
+"done": false,
+"earn": "up"
+},
+{
+"asof": "2026-11-30",
+"code": "2871",
+"name": "ニチレイ",
+"limit": 2205,
+"stop": 1984,
+"done": false,
+"earn": "none"
+},
+{
+"asof": "2026-11-30",
+"code": "7867",
+"name": "タカラトミー",
+"limit": 5070,
+"stop": 4395,
+"done": false,
+"earn": "none"
+},
+{
+"asof": "2026-11-30",
+"code": "7951",
+"name": "ヤマハ",
+"limit": 1320,
+"stop": 1208,
+"done": false,
+"earn": "none"
 }
 ],
 "stats": {
@@ -2141,13 +2177,13 @@
 "big_loss": 26,
 "fill": 41,
 "open": 2,
-"open_avg": -0.34,
+"open_avg": -4.07,
 "open_up": 1,
-"issued": 169,
+"issued": 173,
 "since": "2026-09-25"
 },
 "mid": {
-"updated_at": "2026-11-27",
+"updated_at": "2026-11-30",
 "orders": [
 {
 "asof": "2026-10-01",
@@ -2160,9 +2196,9 @@
 "filled": true,
 "in": "2026-10-02",
 "entry": 2062.88,
-"days": 38,
+"days": 39,
 "open": true,
-"last": 2185.0
+"last": 2168.5
 },
 {
 "asof": "2026-10-01",
@@ -2855,9 +2891,9 @@
 "filled": true,
 "in": "2026-10-29",
 "entry": 3512.93,
-"days": 20,
+"days": 21,
 "open": true,
-"last": 4202.0
+"last": 4150.0
 },
 {
 "asof": "2026-10-29",
@@ -3113,9 +3149,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 20030.0,
-"days": 15,
+"days": 16,
 "open": true,
-"last": 22610.0
+"last": 24180.0
 },
 {
 "asof": "2026-11-05",
@@ -3129,9 +3165,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 4340.0,
-"days": 15,
+"days": 16,
 "open": true,
-"last": 5110.0
+"last": 5640.0
 },
 {
 "asof": "2026-11-05",
@@ -3145,9 +3181,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 6970.0,
-"days": 15,
+"days": 16,
 "open": true,
-"last": 8320.0
+"last": 9180.0
 },
 {
 "asof": "2026-11-05",
@@ -3161,9 +3197,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 25485.0,
-"days": 15,
+"days": 16,
 "open": true,
-"last": 26585.0
+"last": 28180.0
 },
 {
 "asof": "2026-11-05",
@@ -3177,9 +3213,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 4165.0,
-"days": 15,
+"days": 16,
 "open": true,
-"last": 4368.0
+"last": 4412.0
 },
 {
 "asof": "2026-11-05",
@@ -3404,9 +3440,9 @@
 "filled": true,
 "in": "2026-11-18",
 "entry": 2415.64,
-"days": 7,
+"days": 8,
 "open": true,
-"last": 2426.5
+"last": 2453.0
 },
 {
 "asof": "2026-11-17",
@@ -3420,9 +3456,9 @@
 "filled": true,
 "in": "2026-11-18",
 "entry": 3078.79,
-"days": 7,
+"days": 8,
 "open": true,
-"last": 3050.0
+"last": 3094.0
 },
 {
 "asof": "2026-11-18",
@@ -3454,9 +3490,9 @@
 "filled": true,
 "in": "2026-11-19",
 "entry": 3000.0,
-"days": 6,
+"days": 7,
 "open": true,
-"last": 3050.0
+"last": 3094.0
 },
 {
 "asof": "2026-11-19",
@@ -3470,9 +3506,9 @@
 "filled": true,
 "in": "2026-11-20",
 "entry": 4147.36,
-"days": 5,
+"days": 6,
 "open": true,
-"last": 4368.0
+"last": 4412.0
 },
 {
 "asof": "2026-11-19",
@@ -3486,9 +3522,9 @@
 "filled": true,
 "in": "2026-11-20",
 "entry": 6452.0,
-"days": 5,
+"days": 6,
 "open": true,
-"last": 6747.0
+"last": 6771.0
 },
 {
 "asof": "2026-11-19",
@@ -3502,9 +3538,9 @@
 "filled": true,
 "in": "2026-11-20",
 "entry": 1714.0,
-"days": 5,
+"days": 6,
 "open": true,
-"last": 1784.0
+"last": 1842.0
 },
 {
 "asof": "2026-11-19",
@@ -3518,9 +3554,9 @@
 "filled": true,
 "in": "2026-11-20",
 "entry": 4236.32,
-"days": 5,
+"days": 6,
 "open": true,
-"last": 4273.0
+"last": 4326.0
 },
 {
 "asof": "2026-11-20",
@@ -3608,8 +3644,8 @@
 "big_loss": 61,
 "fill": 49,
 "open": 14,
-"open_avg": 7.2,
-"open_up": 13,
+"open_avg": 10.59,
+"open_up": 14,
 "issued": 102,
 "since": "2026-10-01"
 }
