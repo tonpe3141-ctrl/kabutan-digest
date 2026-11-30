@@ -1849,8 +1849,9 @@
 "name": "セキュアヴェイル",
 "limit": 589,
 "stop": 29,
-"done": false,
-"earn": "up"
+"done": true,
+"earn": "up",
+"filled": false
 },
 {
 "asof": "2026-11-17",
@@ -2175,7 +2176,7 @@
 "times": 9,
 "small": 23,
 "big_loss": 26,
-"fill": 41,
+"fill": 40,
 "open": 2,
 "open_avg": -4.07,
 "open_up": 1,
