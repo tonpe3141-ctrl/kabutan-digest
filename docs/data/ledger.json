@@ -3664,8 +3664,8 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
-   "note_url": null,
+   "notes": "上昇率と売買代金の上位に入った。米国のサンディスクなどAI関連の強さが先導役になったと、トレーダーズ・ウェブが伝える。",
+   "note_url": "https://finance.yahoo.co.jp/news/detail/81ac3f8b3ae8bbad687e9b432ceef1c20637f690",
    "tracked_by": "日足"
   },
   {
@@ -8792,8 +8792,8 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
-   "note_url": null,
+   "notes": "上昇率と売買代金の上位に入った。株探の夕刊で話題株に挙がり、電線・データセンター関連が買われた。個別の材料は要約に無い。",
+   "note_url": "https://finance.yahoo.co.jp/news/detail/be15ac8ba3ef2ad11735255e7ce67b7bd8813997",
    "tracked_by": "日足"
   },
   {
@@ -8821,8 +8821,8 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
-   "note_url": null,
+   "notes": "引け後の15:30に、今期の年間配当を85円から105円へ増額修正した（開示）。増額の理由は要約に無い。",
+   "note_url": "https://finance.yahoo.co.jp/news/detail/826edae04a5b02cf121cb1ac6ec82cb7d010629c",
    "tracked_by": "日足"
   },
   {
@@ -8850,8 +8850,8 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
-   "note_url": null,
+   "notes": "引け後の16:30に、今期の年間配当を16円（前期13円）へ増額修正した（開示）。累進配当方針と、上期が想定を上回る見通しを挙げる。",
+   "note_url": "https://finance.yahoo.co.jp/news/detail/d7331819c16d12e346f788a3db8ed3f715e7a858",
    "tracked_by": "日足"
   }
  ],
