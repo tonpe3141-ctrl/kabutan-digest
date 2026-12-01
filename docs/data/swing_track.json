@@ -1839,9 +1839,9 @@
 "filled": true,
 "in": "2026-11-17",
 "entry": 3482.5,
-"days": 9,
+"days": 10,
 "open": true,
-"last": 3035.0
+"last": 2947.0
 },
 {
 "asof": "2026-11-17",
@@ -2127,18 +2127,30 @@
 "code": "9021",
 "name": "ＪＲ西日本",
 "limit": 3175,
-"stop": 2946,
+"stop": 2949.75,
 "done": false,
-"earn": "up"
+"earn": "up",
+"filled": true,
+"in": "2026-12-01",
+"entry": 3177.96,
+"days": 1,
+"open": true,
+"last": 3222.0
 },
 {
 "asof": "2026-11-30",
 "code": "2871",
 "name": "ニチレイ",
 "limit": 2205,
-"stop": 1984,
+"stop": 1983.57,
 "done": false,
-"earn": "none"
+"earn": "none",
+"filled": true,
+"in": "2026-12-01",
+"entry": 2204.5,
+"days": 1,
+"open": true,
+"last": 2239.0
 },
 {
 "asof": "2026-11-30",
@@ -2146,15 +2158,49 @@
 "name": "タカラトミー",
 "limit": 5070,
 "stop": 4395,
-"done": false,
-"earn": "none"
+"done": true,
+"earn": "none",
+"filled": false
 },
 {
 "asof": "2026-11-30",
 "code": "7951",
 "name": "ヤマハ",
 "limit": 1320,
-"stop": 1208,
+"stop": 1208.5,
+"done": false,
+"earn": "none",
+"filled": true,
+"in": "2026-12-01",
+"entry": 1320.36,
+"days": 1,
+"open": true,
+"last": 1328.0
+},
+{
+"asof": "2026-12-01",
+"code": "2871",
+"name": "ニチレイ",
+"limit": 2201,
+"stop": 1978,
+"done": false,
+"earn": "none"
+},
+{
+"asof": "2026-12-01",
+"code": "4661",
+"name": "ＯＬＣ",
+"limit": 3660,
+"stop": 3310,
+"done": false,
+"earn": "up"
+},
+{
+"asof": "2026-12-01",
+"code": "7951",
+"name": "ヤマハ",
+"limit": 1309,
+"stop": 1200,
 "done": false,
 "earn": "none"
 }
@@ -2176,11 +2222,11 @@
 "times": 9,
 "small": 23,
 "big_loss": 26,
-"fill": 40,
-"open": 2,
-"open_avg": -4.07,
-"open_up": 1,
-"issued": 173,
+"fill": 41,
+"open": 5,
+"open_avg": -1.43,
+"open_up": 4,
+"issued": 176,
 "since": "2026-09-25"
 },
 "mid": {
@@ -2197,9 +2243,9 @@
 "filled": true,
 "in": "2026-10-02",
 "entry": 2062.88,
-"days": 39,
+"days": 40,
 "open": true,
-"last": 2168.5
+"last": 2173.0
 },
 {
 "asof": "2026-10-01",
@@ -2892,9 +2938,9 @@
 "filled": true,
 "in": "2026-10-29",
 "entry": 3512.93,
-"days": 21,
+"days": 22,
 "open": true,
-"last": 4150.0
+"last": 4173.0
 },
 {
 "asof": "2026-10-29",
@@ -3150,9 +3196,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 20030.0,
-"days": 16,
+"days": 17,
 "open": true,
-"last": 24180.0
+"last": 24240.0
 },
 {
 "asof": "2026-11-05",
@@ -3166,9 +3212,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 4340.0,
-"days": 16,
+"days": 17,
 "open": true,
-"last": 5640.0
+"last": 5800.0
 },
 {
 "asof": "2026-11-05",
@@ -3182,9 +3228,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 6970.0,
-"days": 16,
+"days": 17,
 "open": true,
-"last": 9180.0
+"last": 8930.0
 },
 {
 "asof": "2026-11-05",
@@ -3198,9 +3244,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 25485.0,
-"days": 16,
+"days": 17,
 "open": true,
-"last": 28180.0
+"last": 28060.0
 },
 {
 "asof": "2026-11-05",
@@ -3214,9 +3260,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 4165.0,
-"days": 16,
+"days": 17,
 "open": true,
-"last": 4412.0
+"last": 4399.0
 },
 {
 "asof": "2026-11-05",
@@ -3441,9 +3487,9 @@
 "filled": true,
 "in": "2026-11-18",
 "entry": 2415.64,
-"days": 8,
+"days": 9,
 "open": true,
-"last": 2453.0
+"last": 2479.0
 },
 {
 "asof": "2026-11-17",
@@ -3457,9 +3503,9 @@
 "filled": true,
 "in": "2026-11-18",
 "entry": 3078.79,
-"days": 8,
+"days": 9,
 "open": true,
-"last": 3094.0
+"last": 3155.0
 },
 {
 "asof": "2026-11-18",
@@ -3491,9 +3537,9 @@
 "filled": true,
 "in": "2026-11-19",
 "entry": 3000.0,
-"days": 7,
+"days": 8,
 "open": true,
-"last": 3094.0
+"last": 3155.0
 },
 {
 "asof": "2026-11-19",
@@ -3507,9 +3553,9 @@
 "filled": true,
 "in": "2026-11-20",
 "entry": 4147.36,
-"days": 6,
+"days": 7,
 "open": true,
-"last": 4412.0
+"last": 4399.0
 },
 {
 "asof": "2026-11-19",
@@ -3523,9 +3569,9 @@
 "filled": true,
 "in": "2026-11-20",
 "entry": 6452.0,
-"days": 6,
+"days": 7,
 "open": true,
-"last": 6771.0
+"last": 6866.0
 },
 {
 "asof": "2026-11-19",
@@ -3539,9 +3585,9 @@
 "filled": true,
 "in": "2026-11-20",
 "entry": 1714.0,
-"days": 6,
+"days": 7,
 "open": true,
-"last": 1842.0
+"last": 1862.5
 },
 {
 "asof": "2026-11-19",
@@ -3555,9 +3601,9 @@
 "filled": true,
 "in": "2026-11-20",
 "entry": 4236.32,
-"days": 6,
+"days": 7,
 "open": true,
-"last": 4326.0
+"last": 4403.0
 },
 {
 "asof": "2026-11-20",
@@ -3645,7 +3691,7 @@
 "big_loss": 61,
 "fill": 49,
 "open": 14,
-"open_avg": 10.59,
+"open_avg": 11.28,
 "open_up": 14,
 "issued": 102,
 "since": "2026-10-01"
