@@ -3000,9 +3000,9 @@
 "filled": true,
 "in": "2026-10-29",
 "entry": 3512.93,
-"days": 22,
+"days": 23,
 "open": true,
-"last": 4173.0
+"last": 4280.0
 },
 {
 "asof": "2026-10-29",
@@ -3753,7 +3753,7 @@
 "big_loss": 61,
 "fill": 49,
 "open": 14,
-"open_avg": 12.64,
+"open_avg": 12.86,
 "open_up": 14,
 "issued": 102,
 "since": "2026-10-01"
