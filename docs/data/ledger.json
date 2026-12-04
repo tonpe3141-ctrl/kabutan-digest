@@ -9052,8 +9052,8 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
-   "note_url": null,
+   "notes": "場中の09:50に今期経常を11.3%上方修正し、最高益見通しを上乗せ。配当も4円増額した（開示）。",
+   "note_url": "https://finance.yahoo.co.jp/news/detail/882259119e20b30793c93984b99e5c128f2f543b",
    "tracked_by": "日足"
   },
   {
@@ -9081,7 +9081,7 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
+   "notes": "引け後に業績予想の修正を開示した。引っかかった数字は上方修正と増配だが、中身は今回の要約に無く、記事での裏付けなし。",
    "note_url": null,
    "tracked_by": "日足"
   },
@@ -9110,8 +9110,8 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
-   "note_url": null,
+   "notes": "引け後の15:30に、前期の配当を増額し、今期は20円増配の140円とする方針。今期経常は7.9%増で2期連続の最高益見通し（開示）。",
+   "note_url": "https://finance.yahoo.co.jp/news/detail/d10140f7957bfe16916373fc2d916c21a202e651",
    "tracked_by": "日足"
   },
   {
@@ -9139,8 +9139,8 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
-   "note_url": null,
+   "notes": "場中の12:00に、今期の期末配当を40円から44円に増額修正した（開示）。自己株式の取得で配当対象の株式数が減ったため。",
+   "note_url": "https://finance.yahoo.co.jp/news/detail/f71ebc323756dddbdea58c447d3111ffaa076631",
    "tracked_by": "日足"
   }
  ],
