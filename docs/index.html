@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>マーケット</title>
-<meta name="description" content="日本株の市況の振り返り・注文・保有銘柄・業種・ニュースを1つにまとめたスマホ向けの売買デスク">
-<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta name="description" content="日本株の今日の相場を1枚で。寄り前・前場・大引の総覧と、読みやすい分析">
+<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0f13" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,113 +14,57 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%233d4ba8'/%3E%3Cpath d='M20 68 L40 44 L56 58 L80 28' stroke='white' stroke-width='9' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css?v=9a8aee64">
+<link rel="stylesheet" href="style.css?v=f2f08208">
 </head>
 <body>
 
-<header class="appbar">
-  <div class="appbar__row">
-    <div class="appbar__lead">
-      <button class="backbtn" id="backBtn" type="button" hidden aria-label="章を閉じて戻る">‹ 分析</button>
-      <h1 class="appbar__title" id="viewTitle">今日</h1>
-      <div class="appbar__date" id="headDate">読み込み中…</div>
+<header class="top">
+  <div class="top__row">
+    <button class="top__back" id="backBtn" type="button" hidden aria-label="戻る">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="top__title">
+      <h1 id="viewTitle">総覧</h1>
+      <span class="top__date" id="headDate">読み込み中…</span>
     </div>
-    <div class="appbar__meta">
-      <span class="dot" id="freshDot"></span>
-      <span id="headUpdated">—</span>
-      <button class="iconbtn" id="searchBtn" aria-label="銘柄を探す" title="銘柄を探す">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
-      <button class="iconbtn" id="reloadBtn" aria-label="再読み込み" title="再読み込み">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.66-5.66L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.66 5.66L4 15.5M4 20v-4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="top__tools">
+      <span class="fresh" id="fresh"><i class="fresh__dot"></i><span id="freshText">—</span></span>
+      <button class="iconbtn" id="searchBtn" type="button" aria-label="銘柄を探す">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
     </div>
   </div>
-  <nav class="jump" id="jumpBar" aria-label="章・節へ移動"></nav>
+  <div class="slots" id="slotBar" role="tablist" aria-label="区分"></div>
 </header>
 
-<main id="main">
-  <section class="view" id="view-today" data-view="today"></section>
-  <section class="view" id="view-trade" data-view="trade" hidden></section>
-  <section class="view" id="view-analysis" data-view="analysis" hidden></section>
-  <section class="view" id="view-chapter" data-view="chapter" hidden></section>
-</main>
+<main id="main" class="main"></main>
 
 <footer class="foot">
-  <p>
-    出典: CNBC（指数・為替・金利・商品）／Yahoo!ファイナンス（ランキング・市況記事）／
-    TDnet 適時開示（決算・業績修正）／日経（225採用銘柄・PER）／CNBC 日足（四本値・相場温度計）。数値は各サイトの掲載値を自動取得したもので、
-    正確性・即時性は保証されません。想定オープン・注文の指値・保有銘柄の判定・業種の強弱・相場温度・買う前／売る前チェックは予測ではなく、決めた規則と外部環境の並び順を機械的に整理したものです。
-    投資判断はご自身の責任でお願いします。
-  </p>
+  <p>出典: CNBC（指数・為替・金利・商品）／Yahoo!ファイナンス（ランキング・市況記事）／TDnet（適時開示）／日経（225採用銘柄）／株探・報道各社・公的機関（ニュース）。
+  数値は各サイトの掲載値を自動で集めたもので、正確性・即時性は保証されません。寄りの目安・温度・局面・連想は予測ではなく、決めた規則で機械的に並べたものです。投資判断はご自身の責任でお願いします。</p>
   <p id="footMeta"></p>
 </footer>
 
-<nav class="bottomnav" aria-label="メイン">
-  <button class="bottomnav__btn" data-view="today" aria-current="page">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.5 14.5l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span>今日</span>
+<nav class="tabs" aria-label="メイン">
+  <button class="tabs__btn" data-view="overview" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>
+    <span>総覧</span>
   </button>
-  <button class="bottomnav__btn" data-view="trade">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    <span>売買</span>
-  </button>
-  <button class="bottomnav__btn" data-view="analysis">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 3.5L20 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 6h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 21h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  <button class="tabs__btn" data-view="analysis" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 3.5L20 6"/><path d="M15 6h5v5"/><path d="M3 21h18"/></svg>
     <span>分析</span>
+  </button>
+  <button class="tabs__btn" data-view="news" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7 9h10M7 12.5h10M7 16h6"/></svg>
+    <span>ニュース</span>
   </button>
 </nav>
 
-<dialog class="sheet sheet--stock" id="stockSheet" aria-label="銘柄">
-  <div class="sheet__inner" id="stockBody"></div>
+<dialog class="sheet" id="sheet" aria-label="銘柄">
+  <div class="sheet__grip" aria-hidden="true"></div>
+  <div class="sheet__body" id="sheetBody"></div>
 </dialog>
 
-<dialog class="sheet" id="wlSheet">
-  <form method="dialog" class="sheet__inner">
-    <div class="sheet__head">
-      <h2 class="sheet__title">ウォッチリストを編集</h2>
-      <button class="btn btn--ghost" value="close" aria-label="閉じる">✕</button>
-    </div>
-
-    <div class="field">
-      <input id="wlInput" type="text" inputmode="numeric" autocomplete="off"
-             placeholder="証券コード（例: 7203）" maxlength="5">
-      <button type="button" class="btn btn--primary" id="wlAdd">追加</button>
-    </div>
-    <div class="editlist" id="wlList"></div>
-
-    <div style="display:flex;gap:8px;margin-top:14px">
-      <button type="button" class="btn btn--primary" id="wlSave" style="flex:1">保存して反映</button>
-      <button type="button" class="btn" id="wlSettings">連携設定</button>
-    </div>
-    <div class="status" id="wlStatus"></div>
-
-    <div id="wlSettingsBox" hidden>
-      <hr style="border:0;border-top:1px solid var(--border);margin:16px 0">
-      <h3 style="font-size:13px;margin:0 0 6px">GitHub 連携（任意）</h3>
-      <p class="hint">
-        トークンを登録すると、このページから直接ウォッチリストを保存でき、
-        保存と同時にデータ再取得が走ります。未登録だと編集内容は<b>この端末にだけ</b>保存され、
-        サーバ側は登録を知らないため、自動更新を待っても開示・ランキングの突き合わせには載りません
-        （株価は手元のデータから分かる範囲だけ表示します）。<br>
-        推奨は <b>Fine-grained personal access token</b>／対象リポジトリを
-        <code>kabutan-digest</code> のみに限定／権限は <code>Contents: Read and write</code> だけ。
-        トークンはこの端末のブラウザ内にのみ保存されます。
-      </p>
-      <div class="field">
-        <input id="wlRepo" type="text" autocomplete="off" placeholder="owner/repo">
-      </div>
-      <div class="field">
-        <input id="wlToken" type="password" autocomplete="off" placeholder="github_pat_...">
-      </div>
-      <div style="display:flex;gap:8px">
-        <button type="button" class="btn btn--primary" id="wlTokenSave">トークンを保存</button>
-        <button type="button" class="btn btn--danger" id="wlTokenClear">削除</button>
-      </div>
-    </div>
-  </form>
-</dialog>
-
-<script src="app.js?v=bd9bdd80"></script>
+<script src="app.js?v=f213a6bf"></script>
 </body>
 </html>
