@@ -2550,6 +2550,15 @@
 "stop": 3760,
 "done": false,
 "earn": "none"
+},
+{
+"asof": "2026-12-08",
+"code": "7453",
+"name": "良品計画",
+"limit": 4540,
+"stop": 4075,
+"done": false,
+"earn": "none"
 }
 ],
 "stats": {
@@ -2573,7 +2582,7 @@
 "open": 6,
 "open_avg": -0.33,
 "open_up": 3,
-"issued": 201,
+"issued": 202,
 "since": "2026-09-25"
 },
 "mid": {
@@ -4029,6 +4038,16 @@
 "done": false,
 "low": 488.4,
 "earn": "up"
+},
+{
+"asof": "2026-12-08",
+"code": "2801",
+"name": "キッコマン",
+"limit": 1669,
+"stop": 1605,
+"done": false,
+"low": 1664.5,
+"earn": "up"
 }
 ],
 "stats": {
@@ -4052,7 +4071,7 @@
 "open": 13,
 "open_avg": 12.14,
 "open_up": 12,
-"issued": 103,
+"issued": 104,
 "since": "2026-10-01"
 }
 }
