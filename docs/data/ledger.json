@@ -2268,7 +2268,7 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
+   "notes": "上昇率と売買代金が上位に入った。ITサービスの仲間のNEC、富士通、野村総研は下がり、動かなかった。個別の材料は要約に無く、記事での裏付けなし。",
    "note_url": null,
    "tracked_by": "日足"
   },
@@ -9199,8 +9199,8 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
-   "note_url": null,
+   "notes": "場中の14:30に決算を発表し、非開示だった通期の経常を3.8倍の22.5億円とし、配当も60円とした（開示）。出来高が急増して上昇した。",
+   "note_url": "https://finance.yahoo.co.jp/news/detail/51ffdcbb35bf38ab643e8888d6243da06ac6dc87",
    "tracked_by": "日足"
   },
   {
@@ -9233,7 +9233,7 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
+   "notes": "順位の急上昇と上昇率が目立った。半導体製造装置の買い戻しに沿った動きで、個別の材料は要約に無く、記事での裏付けなし。",
    "note_url": null,
    "tracked_by": "日足"
   },
@@ -9262,8 +9262,8 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
-   "note_url": null,
+   "notes": "引け後の15:30に、今期経常を3.2%上方修正し、最高益見通しを上乗せした（開示）。",
+   "note_url": "https://finance.yahoo.co.jp/news/detail/d8d3d2fee306b47020c1a0cd57d02a7d5e2fdfb4",
    "tracked_by": "日足"
   }
  ],
