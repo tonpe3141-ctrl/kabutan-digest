@@ -9301,8 +9301,8 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
-   "note_url": null,
+   "notes": "サービス業の上げを主導し、売買代金の新顔に入った。日経のプラス寄与にも入り、ITサービスの仲間のNECや富士通も上げた。個別の材料は要約に無し。",
+   "note_url": "https://finance.yahoo.co.jp/news/detail/12a4c00f4ed292c0fcc35be76a0af23030f6ccc9",
    "tracked_by": "日足"
   },
   {
@@ -9333,8 +9333,8 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
-   "note_url": null,
+   "notes": "引け後に、26年12月期の年間配当を44円から50円に増額修正した（開示）。反応は翌営業日。",
+   "note_url": "https://finance.yahoo.co.jp/news/detail/0168e45b21711a4bd279e21b3b4caa8aa5def07f",
    "tracked_by": "日足"
   },
   {
@@ -9360,7 +9360,7 @@
     "days": 0
    },
    "status": "watching",
-   "notes": null,
+   "notes": "年初来高値を更新し、出来高も急増した。個別の材料は要約に無く、記事での裏付けなし。",
    "note_url": null
   },
   {
@@ -9388,7 +9388,7 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
+   "notes": "出来高が急増して年初来高値圏に入ったが、今日は12.1%下げ、下落率の上位に入った。個別の材料は要約に無く、記事での裏付けなし。",
    "note_url": null,
    "tracked_by": "日足"
   }
