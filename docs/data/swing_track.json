@@ -2518,8 +2518,9 @@
 "name": "キッコマン",
 "limit": 1669,
 "stop": 1491,
-"done": false,
-"earn": "up"
+"done": true,
+"earn": "up",
+"filled": false
 },
 {
 "asof": "2026-12-08",
@@ -4107,9 +4108,10 @@
 "name": "キッコマン",
 "limit": 1669,
 "stop": 1605,
-"done": false,
+"done": true,
 "low": 1664.5,
-"earn": "up"
+"earn": "up",
+"filled": false
 }
 ],
 "stats": {
@@ -4129,7 +4131,7 @@
 "times": 0,
 "small": 0,
 "big_loss": 59,
-"fill": 49,
+"fill": 48,
 "open": 13,
 "open_avg": 9.88,
 "open_up": 10,
