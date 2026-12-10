@@ -2446,14 +2446,16 @@
 "name": "リコー",
 "limit": 1617,
 "stop": 1503.0,
-"done": false,
+"done": true,
 "earn": "up",
 "filled": true,
 "in": "2026-12-08",
 "entry": 1617.0,
-"days": 2,
-"open": true,
-"last": 1623.5
+"days": 3,
+"out": "2026-12-10",
+"exit": 1631.0,
+"why": "sell",
+"ret": 0.77
 },
 {
 "asof": "2026-12-07",
@@ -2488,14 +2490,16 @@
 "name": "ＯＬＣ",
 "limit": 3625,
 "stop": 3256.0,
-"done": false,
+"done": true,
 "earn": "up",
 "filled": true,
 "in": "2026-12-08",
 "entry": 3628.86,
-"days": 2,
-"open": true,
-"last": 3632.0
+"days": 3,
+"out": "2026-12-10",
+"exit": 3665.0,
+"why": "sell",
+"ret": 0.9
 },
 {
 "asof": "2026-12-07",
@@ -2503,14 +2507,16 @@
 "name": "Ｊフロント",
 "limit": 3005,
 "stop": 2636.0,
-"done": false,
+"done": true,
 "earn": "mixed",
 "filled": true,
 "in": "2026-12-08",
 "entry": 3008.86,
-"days": 2,
-"open": true,
-"last": 3057.0
+"days": 3,
+"out": "2026-12-10",
+"exit": 3084.75,
+"why": "sell",
+"ret": 2.42
 },
 {
 "asof": "2026-12-08",
@@ -2563,9 +2569,9 @@
 "filled": true,
 "in": "2026-12-09",
 "entry": 4125.57,
-"days": 1,
+"days": 2,
 "open": true,
-"last": 4200.0
+"last": 4118.0
 },
 {
 "asof": "2026-12-08",
@@ -2583,8 +2589,9 @@
 "name": "第一ライフ",
 "limit": 1750,
 "stop": 1615,
-"done": false,
-"earn": "up"
+"done": true,
+"earn": "up",
+"filled": false
 },
 {
 "asof": "2026-12-09",
@@ -2592,8 +2599,9 @@
 "name": "Ｔ＆Ｄ",
 "limit": 4725,
 "stop": 4355,
-"done": false,
-"earn": "up"
+"done": true,
+"earn": "up",
+"filled": false
 },
 {
 "asof": "2026-12-09",
@@ -2601,8 +2609,9 @@
 "name": "日本郵政",
 "limit": 2307,
 "stop": 2145,
-"done": false,
-"earn": "none"
+"done": true,
+"earn": "none",
+"filled": false
 },
 {
 "asof": "2026-12-09",
@@ -2610,8 +2619,9 @@
 "name": "トヨタ",
 "limit": 3325,
 "stop": 3095,
-"done": false,
-"earn": "none"
+"done": true,
+"earn": "none",
+"filled": false
 },
 {
 "asof": "2026-12-09",
@@ -2619,32 +2629,51 @@
 "name": "三越伊勢丹",
 "limit": 1771,
 "stop": 1558,
+"done": true,
+"earn": "up",
+"filled": false
+},
+{
+"asof": "2026-12-10",
+"code": "6758",
+"name": "ソニーＧ",
+"limit": 4055,
+"stop": 3705,
 "done": false,
-"earn": "up"
+"earn": "none"
+},
+{
+"asof": "2026-12-10",
+"code": "7272",
+"name": "ヤマハ発",
+"limit": 1762,
+"stop": 1645,
+"done": false,
+"earn": "none"
 }
 ],
 "stats": {
-"n": 81,
-"win": 75,
-"avg": -1.55,
-"med": 1.0,
-"pf": 0.51,
-"avg_win": 2.17,
+"n": 84,
+"win": 76,
+"avg": -1.44,
+"med": 0.95,
+"pf": 0.53,
+"avg_win": 2.13,
 "avg_loss": -12.87,
 "worst": -25.95,
-"days": 4.3,
-"d2": 21,
-"per_day": -0.36,
-"stops": 16,
-"sells": 75,
-"times": 9,
-"small": 20,
-"big_loss": 22,
-"fill": 42,
-"open": 4,
-"open_avg": 0.97,
-"open_up": 4,
-"issued": 207,
+"days": 4.2,
+"d2": 20,
+"per_day": -0.34,
+"stops": 15,
+"sells": 76,
+"times": 8,
+"small": 19,
+"big_loss": 21,
+"fill": 41,
+"open": 1,
+"open_avg": -0.18,
+"open_up": 0,
+"issued": 209,
 "since": "2026-09-25"
 },
 "mid": {
@@ -3358,9 +3387,9 @@
 "filled": true,
 "in": "2026-10-29",
 "entry": 3512.93,
-"days": 28,
+"days": 29,
 "open": true,
-"last": 4150.0
+"last": 4185.0
 },
 {
 "asof": "2026-10-29",
@@ -3616,9 +3645,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 20030.0,
-"days": 23,
+"days": 24,
 "open": true,
-"last": 25890.0
+"last": 24700.0
 },
 {
 "asof": "2026-11-05",
@@ -3632,9 +3661,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 4340.0,
-"days": 23,
+"days": 24,
 "open": true,
-"last": 5940.0
+"last": 6200.0
 },
 {
 "asof": "2026-11-05",
@@ -3648,9 +3677,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 6970.0,
-"days": 23,
+"days": 24,
 "open": true,
-"last": 8430.0
+"last": 8660.0
 },
 {
 "asof": "2026-11-05",
@@ -3664,9 +3693,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 25485.0,
-"days": 23,
+"days": 24,
 "open": true,
-"last": 26760.0
+"last": 27015.0
 },
 {
 "asof": "2026-11-05",
@@ -3680,9 +3709,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 4165.0,
-"days": 23,
+"days": 24,
 "open": true,
-"last": 4378.0
+"last": 4535.0
 },
 {
 "asof": "2026-11-05",
@@ -3907,9 +3936,9 @@
 "filled": true,
 "in": "2026-11-18",
 "entry": 2415.64,
-"days": 15,
+"days": 16,
 "open": true,
-"last": 2362.0
+"last": 2373.5
 },
 {
 "asof": "2026-11-17",
@@ -3923,9 +3952,9 @@
 "filled": true,
 "in": "2026-11-18",
 "entry": 3078.79,
-"days": 15,
+"days": 16,
 "open": true,
-"last": 3041.0
+"last": 3055.0
 },
 {
 "asof": "2026-11-18",
@@ -3957,9 +3986,9 @@
 "filled": true,
 "in": "2026-11-19",
 "entry": 3000.0,
-"days": 14,
+"days": 15,
 "open": true,
-"last": 3041.0
+"last": 3055.0
 },
 {
 "asof": "2026-11-19",
@@ -3973,9 +4002,9 @@
 "filled": true,
 "in": "2026-11-20",
 "entry": 4147.36,
-"days": 13,
+"days": 14,
 "open": true,
-"last": 4378.0
+"last": 4535.0
 },
 {
 "asof": "2026-11-19",
@@ -3989,9 +4018,9 @@
 "filled": true,
 "in": "2026-11-20",
 "entry": 6452.0,
-"days": 13,
+"days": 14,
 "open": true,
-"last": 6952.0
+"last": 6862.0
 },
 {
 "asof": "2026-11-19",
@@ -4005,9 +4034,9 @@
 "filled": true,
 "in": "2026-11-20",
 "entry": 1714.0,
-"days": 13,
+"days": 14,
 "open": true,
-"last": 1772.5
+"last": 1795.0
 },
 {
 "asof": "2026-11-19",
@@ -4112,6 +4141,16 @@
 "low": 1664.5,
 "earn": "up",
 "filled": false
+},
+{
+"asof": "2026-12-10",
+"code": "6178",
+"name": "日本郵政",
+"limit": 2298,
+"stop": 2197,
+"done": false,
+"low": 2251.5,
+"earn": "none"
 }
 ],
 "stats": {
@@ -4133,9 +4172,9 @@
 "big_loss": 59,
 "fill": 48,
 "open": 13,
-"open_avg": 9.88,
+"open_avg": 10.97,
 "open_up": 10,
-"issued": 104,
+"issued": 105,
 "since": "2026-10-01"
 }
 }
