@@ -9516,8 +9516,8 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
-   "note_url": null,
+   "notes": "場中に+25.8%と急騰し、値上がり3位に入った。引け後に26年10月期の決算を開示し、経常は黒字浮上も従来予想を下回り、今期見通しは非開示（決算速報）。決算を前にした期待買いと報じられた（DZH）。",
+   "note_url": "https://finance.yahoo.co.jp/news/detail/25126188e72c4a97cf13cfc22580aeae251a7231",
    "tracked_by": "日足"
   },
   {
@@ -9543,7 +9543,7 @@
     "days": 0
    },
    "status": "watching",
-   "notes": null,
+   "notes": "引け後の15:30に業績予想の修正を開示した（向きは上方修正）。内容は要約に無く、反応は翌営業日に出る。",
    "note_url": null
   },
   {
@@ -9571,8 +9571,8 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
-   "note_url": null,
+   "notes": "場中13:00に今期最終を7億円から11億円へ57%上方修正した（決算速報）。一方で、立会外分売の実施が伝わり、後場に下げ幅が広がった（DZH）。",
+   "note_url": "https://finance.yahoo.co.jp/news/detail/465243c21c9fed6b0c8feee00a87f97e811c2c76",
    "tracked_by": "日足"
   }
  ],
