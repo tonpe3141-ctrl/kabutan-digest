@@ -2569,9 +2569,9 @@
 "filled": true,
 "in": "2026-12-09",
 "entry": 4125.57,
-"days": 2,
+"days": 3,
 "open": true,
-"last": 4118.0
+"last": 4091.0
 },
 {
 "asof": "2026-12-08",
@@ -2639,15 +2639,67 @@
 "name": "ソニーＧ",
 "limit": 4055,
 "stop": 3705,
-"done": false,
-"earn": "none"
+"done": true,
+"earn": "none",
+"filled": false
 },
 {
 "asof": "2026-12-10",
 "code": "7272",
 "name": "ヤマハ発",
 "limit": 1762,
-"stop": 1645,
+"stop": 1623.61,
+"done": false,
+"earn": "none",
+"filled": true,
+"in": "2026-12-11",
+"entry": 1740.5,
+"days": 1,
+"open": true,
+"last": 1723.0
+},
+{
+"asof": "2026-12-11",
+"code": "6758",
+"name": "ソニーＧ",
+"limit": 4030,
+"stop": 3685,
+"done": false,
+"earn": "none"
+},
+{
+"asof": "2026-12-11",
+"code": "7272",
+"name": "ヤマハ発",
+"limit": 1704,
+"stop": 1593,
+"done": false,
+"earn": "none"
+},
+{
+"asof": "2026-12-11",
+"code": "4543",
+"name": "テルモ",
+"limit": 2425,
+"stop": 2188,
+"done": false,
+"earn": "none"
+},
+{
+"asof": "2026-12-11",
+"code": "5401",
+"name": "日本製鉄",
+"limit": 663,
+"stop": 623,
+"done": false,
+"earn": "up"
+},
+{
+"asof": "2026-12-11",
+"code": "9147",
+"name": "ＮＸＨＤ",
+"limit": 5610,
+"stop": 5190,
 "done": false,
 "earn": "none"
 }
@@ -2670,10 +2722,10 @@
 "small": 19,
 "big_loss": 21,
 "fill": 41,
-"open": 1,
-"open_avg": -0.18,
+"open": 2,
+"open_avg": -0.92,
 "open_up": 0,
-"issued": 209,
+"issued": 214,
 "since": "2026-09-25"
 },
 "mid": {
@@ -3387,9 +3439,9 @@
 "filled": true,
 "in": "2026-10-29",
 "entry": 3512.93,
-"days": 29,
+"days": 30,
 "open": true,
-"last": 4185.0
+"last": 4072.0
 },
 {
 "asof": "2026-10-29",
@@ -3645,9 +3697,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 20030.0,
-"days": 24,
+"days": 25,
 "open": true,
-"last": 24700.0
+"last": 23830.0
 },
 {
 "asof": "2026-11-05",
@@ -3661,9 +3713,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 4340.0,
-"days": 24,
+"days": 25,
 "open": true,
-"last": 6200.0
+"last": 5870.0
 },
 {
 "asof": "2026-11-05",
@@ -3677,9 +3729,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 6970.0,
-"days": 24,
+"days": 25,
 "open": true,
-"last": 8660.0
+"last": 8240.0
 },
 {
 "asof": "2026-11-05",
@@ -3693,9 +3745,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 25485.0,
-"days": 24,
+"days": 25,
 "open": true,
-"last": 27015.0
+"last": 25500.0
 },
 {
 "asof": "2026-11-05",
@@ -3709,9 +3761,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 4165.0,
-"days": 24,
+"days": 25,
 "open": true,
-"last": 4535.0
+"last": 4309.0
 },
 {
 "asof": "2026-11-05",
@@ -3930,15 +3982,17 @@
 "name": "千葉銀",
 "limit": 2415,
 "stop": 2262.79,
-"done": false,
+"done": true,
 "low": 2371.5,
 "earn": "up",
 "filled": true,
 "in": "2026-11-18",
 "entry": 2415.64,
-"days": 16,
-"open": true,
-"last": 2373.5
+"days": 17,
+"out": "2026-12-11",
+"exit": 2262.79,
+"why": "stop",
+"ret": -6.43
 },
 {
 "asof": "2026-11-17",
@@ -3952,9 +4006,9 @@
 "filled": true,
 "in": "2026-11-18",
 "entry": 3078.79,
-"days": 16,
+"days": 17,
 "open": true,
-"last": 3055.0
+"last": 2920.5
 },
 {
 "asof": "2026-11-18",
@@ -3986,9 +4040,9 @@
 "filled": true,
 "in": "2026-11-19",
 "entry": 3000.0,
-"days": 15,
+"days": 16,
 "open": true,
-"last": 3055.0
+"last": 2920.5
 },
 {
 "asof": "2026-11-19",
@@ -4002,9 +4056,9 @@
 "filled": true,
 "in": "2026-11-20",
 "entry": 4147.36,
-"days": 14,
+"days": 15,
 "open": true,
-"last": 4535.0
+"last": 4309.0
 },
 {
 "asof": "2026-11-19",
@@ -4018,9 +4072,9 @@
 "filled": true,
 "in": "2026-11-20",
 "entry": 6452.0,
-"days": 14,
+"days": 15,
 "open": true,
-"last": 6862.0
+"last": 6629.0
 },
 {
 "asof": "2026-11-19",
@@ -4034,9 +4088,9 @@
 "filled": true,
 "in": "2026-11-20",
 "entry": 1714.0,
-"days": 14,
+"days": 15,
 "open": true,
-"last": 1795.0
+"last": 1733.0
 },
 {
 "asof": "2026-11-19",
@@ -4147,34 +4201,100 @@
 "code": "6178",
 "name": "日本郵政",
 "limit": 2298,
-"stop": 2197,
+"stop": 2197.54,
 "done": false,
 "low": 2251.5,
+"earn": "none",
+"filled": true,
+"in": "2026-12-11",
+"entry": 2287.0,
+"days": 1,
+"open": true,
+"last": 2212.0
+},
+{
+"asof": "2026-12-11",
+"code": "6098",
+"name": "リクルート",
+"limit": 15710,
+"stop": 14970,
+"done": false,
+"low": 16080.0,
+"earn": "mixed"
+},
+{
+"asof": "2026-12-11",
+"code": "6178",
+"name": "日本郵政",
+"limit": 2184,
+"stop": 2128,
+"done": false,
+"low": 2212.0,
+"earn": "none"
+},
+{
+"asof": "2026-12-11",
+"code": "9101",
+"name": "郵船",
+"limit": 6550,
+"stop": 6400,
+"done": false,
+"low": 6543.0,
+"earn": "up"
+},
+{
+"asof": "2026-12-11",
+"code": "9107",
+"name": "川崎汽",
+"limit": 3035,
+"stop": 2918,
+"done": false,
+"low": 2994.0,
+"earn": "none"
+},
+{
+"asof": "2026-12-11",
+"code": "9104",
+"name": "商船三井",
+"limit": 6550,
+"stop": 6280,
+"done": false,
+"low": 6440.0,
+"earn": "up"
+},
+{
+"asof": "2026-12-11",
+"code": "2737",
+"name": "トーメンデバイス",
+"limit": 23030,
+"stop": 19360,
+"done": false,
+"low": 20950.0,
 "earn": "none"
 }
 ],
 "stats": {
-"n": 37,
+"n": 38,
 "win": 0,
-"avg": -9.33,
+"avg": -9.25,
 "med": -6.76,
 "pf": 0.0,
 "avg_win": null,
-"avg_loss": -9.33,
+"avg_loss": -9.25,
 "worst": -30.39,
-"days": 6.3,
-"d2": 30,
-"per_day": -1.49,
+"days": 6.6,
+"d2": 29,
+"per_day": -1.41,
 "stops": 100,
 "sells": 0,
 "times": 0,
 "small": 0,
-"big_loss": 59,
-"fill": 48,
+"big_loss": 61,
+"fill": 49,
 "open": 13,
-"open_avg": 10.97,
-"open_up": 10,
-"issued": 105,
+"open_avg": 6.7,
+"open_up": 9,
+"issued": 111,
 "since": "2026-10-01"
 }
 }
