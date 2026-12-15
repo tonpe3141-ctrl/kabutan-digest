@@ -9672,8 +9672,8 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
-   "note_url": null,
+   "notes": "引け後に3Q累計の最終が赤字拡大と開示した（決算速報）。+14.7%は開示前の値動きで、反応は翌営業日に出る。上昇の理由は要約に無い。",
+   "note_url": "https://finance.yahoo.co.jp/news/detail/0793c91cce52a3c45c3500535216314b1d451b8c",
    "tracked_by": "日足"
   },
   {
@@ -9701,8 +9701,8 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
-   "note_url": null,
+   "notes": "場中13:00に今期経常を11%上方修正し、上期の赤字幅も従来予想から縮小した（開示）。年初来高値をつけたが、引けは-1.5%だった。",
+   "note_url": "https://finance.yahoo.co.jp/news/detail/7b16b861022ea7b481d9fe837da40dc9c52701c3",
    "tracked_by": "日足"
   },
   {
@@ -9730,8 +9730,8 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
-   "note_url": null,
+   "notes": "引け後の16:00に1Qの最終が赤字に転落と開示した（決算速報）。+14.4%は開示前の値動きで、反応は翌営業日に出る。上昇の理由は要約に無い。",
+   "note_url": "https://finance.yahoo.co.jp/news/detail/8d876b460b661a828c22fa9af06a11e412f755ee",
    "tracked_by": "日足"
   },
   {
@@ -9759,8 +9759,8 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
-   "note_url": null,
+   "notes": "引け後に通期の営業を34%上方修正した（開示）。反応は翌営業日に出る。",
+   "note_url": "https://finance.yahoo.co.jp/news/detail/48cf5c955e9374a420a319466d0df79c3b17658e",
    "tracked_by": "日足"
   }
  ],
