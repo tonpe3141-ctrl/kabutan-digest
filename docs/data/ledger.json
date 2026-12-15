@@ -1637,9 +1637,9 @@
     "d1": -6.1,
     "d5": -7.6,
     "d20": -13.7,
-    "last": -16.5,
-    "last_date": "2026-12-11",
-    "excess": 0.12,
+    "last": -16.8,
+    "last_date": "2026-12-14",
+    "excess": -1.8,
     "days": 44,
     "x5": -2.22,
     "x20": 1.17,
@@ -8257,9 +8257,9 @@
     "d1": -5.56,
     "d5": -10.9,
     "d20": null,
-    "last": 2.56,
-    "last_date": "2026-12-11",
-    "excess": 6.08,
+    "last": 5.88,
+    "last_date": "2026-12-14",
+    "excess": 7.52,
     "days": 19,
     "x5": -9.19,
     "x20": null,
@@ -8514,9 +8514,9 @@
     "d1": -3.68,
     "d5": -3.51,
     "d20": null,
-    "last": 8.77,
-    "last_date": "2026-12-11",
-    "excess": 11.93,
+    "last": 8.42,
+    "last_date": "2026-12-14",
+    "excess": 9.7,
     "days": 16,
     "worst": -4.91,
     "x5": -2.28,
@@ -8606,9 +8606,9 @@
     "d1": -0.78,
     "d5": 3.58,
     "d20": null,
-    "last": 18.38,
-    "last_date": "2026-12-11",
-    "excess": 20.22,
+    "last": 23.83,
+    "last_date": "2026-12-14",
+    "excess": 23.76,
     "days": 14,
     "x5": 0.66,
     "x20": null,
@@ -9357,9 +9357,9 @@
     "d1": 1.16,
     "d5": null,
     "d20": null,
-    "last": 5.98,
-    "last_date": "2026-12-11",
-    "excess": 9.0,
+    "last": 5.71,
+    "last_date": "2026-12-14",
+    "excess": 6.84,
     "days": 3,
     "worst": 1.16,
     "x5": null,
@@ -9544,9 +9544,9 @@
     "d5": null,
     "d20": null,
     "last": 0.0,
-    "last_date": "2026-12-14",
-    "excess": -1.94,
-    "days": 1,
+    "last_date": "2026-12-15",
+    "excess": -1.25,
+    "days": 2,
     "worst": 0.0
    },
    "status": "watching",
@@ -9602,12 +9602,13 @@
     "d1": null,
     "d5": null,
     "d20": null,
-    "last": null,
-    "last_date": "2026-12-14",
-    "excess": null,
+    "last": -0.67,
+    "last_date": "2026-12-15",
+    "excess": 0.01,
     "days": 0,
     "x5": null,
-    "x20": null
+    "x20": null,
+    "worst": -0.67
    },
    "status": "watching",
    "notes": "前営業日の引け後に10月期の決算短信を開示し、出来高が急増して+18.2%上がり、年初来高値圏に入った。決算の中身は要約に無く、記事での裏付けは話題株に挙がった点だけ。",
@@ -9631,17 +9632,72 @@
     "d1": null,
     "d5": null,
     "d20": null,
-    "last": null,
-    "last_date": "2026-12-14",
-    "excess": null,
+    "last": 0.0,
+    "last_date": "2026-12-15",
+    "excess": 0.68,
     "days": 0,
     "x5": null,
-    "x20": null
+    "x20": null,
+    "worst": 0.0
    },
    "status": "watching",
    "notes": "引け後に1Qの経常が18.3%増と発表し、今期配当を24円増額修正した（決算速報）。反応は翌営業日に出る。",
    "note_url": "https://finance.yahoo.co.jp/news/detail/a0f180bf5c02f75b8f2d8f5a0a1d98b9c68efa09",
    "tracked_by": "日足"
+  },
+  {
+   "code": "3070",
+   "name": "Ｇ－ジェリービーンズ",
+   "first_seen": "2026-12-15",
+   "signals": [
+    "決算で商い"
+   ],
+   "why": [
+    "決算短信の当日に売買代金／上昇率上位"
+   ],
+   "themes": [
+    "小売"
+   ],
+   "price_at_flag": 40.0,
+   "nikkei_at_flag": 58283.31,
+   "track": {
+    "d1": null,
+    "d5": null,
+    "d20": null,
+    "last": null,
+    "last_date": "2026-12-15",
+    "excess": null,
+    "days": 0
+   },
+   "status": "watching",
+   "notes": null,
+   "note_url": null
+  },
+  {
+   "code": "7604",
+   "name": "梅の花グループ",
+   "first_seen": "2026-12-15",
+   "signals": [
+    "上方修正・増配"
+   ],
+   "why": [
+    "13:00 2027年４月期第２四半期（中間期）連結業績予想と実績値との差異及び通期連結業績予想の修正（上方修正）に関するお知らせ"
+   ],
+   "themes": [],
+   "price_at_flag": 884.0,
+   "nikkei_at_flag": 58283.31,
+   "track": {
+    "d1": null,
+    "d5": null,
+    "d20": null,
+    "last": null,
+    "last_date": "2026-12-15",
+    "excess": null,
+    "days": 0
+   },
+   "status": "watching",
+   "notes": null,
+   "note_url": null
   }
  ],
  "stats": {
@@ -9757,9 +9813,9 @@
   },
   "min_count": 10
  },
- "updated_at": "2026-12-14",
+ "updated_at": "2026-12-15",
  "added_today": [
-  "7827",
-  "6037"
+  "3070",
+  "7604"
  ]
 }
