@@ -1474,9 +1474,9 @@
     "d1": -8.89,
     "d5": -11.11,
     "d20": -12.34,
-    "last": -14.56,
-    "last_date": "2026-12-14",
-    "excess": 1.54,
+    "last": -14.48,
+    "last_date": "2026-12-15",
+    "excess": 2.32,
     "days": 48,
     "x5": -8.01,
     "x20": -1.25,
@@ -2472,7 +2472,8 @@
     "年初来高値を更新し、売買代金上位または出来高急増",
     "売買代金 22位に新規ランクイン（-2.13%）",
     "売買代金 30位に新規ランクイン（-0.63%）",
-    "売買代金 30位 → 20位"
+    "売買代金 30位 → 20位",
+    "売買代金 30位に新規ランクイン（-2.68%）"
    ],
    "themes": [
     "医薬品"
@@ -8606,9 +8607,9 @@
     "d1": -0.78,
     "d5": 3.58,
     "d20": null,
-    "last": 23.83,
-    "last_date": "2026-12-14",
-    "excess": 23.76,
+    "last": 26.79,
+    "last_date": "2026-12-15",
+    "excess": 27.55,
     "days": 15,
     "x5": 0.66,
     "x20": null,
@@ -8979,9 +8980,9 @@
     "d1": 1.47,
     "d5": null,
     "d20": null,
-    "last": -6.62,
-    "last_date": "2026-12-14",
-    "excess": -3.41,
+    "last": -0.44,
+    "last_date": "2026-12-15",
+    "excess": 3.58,
     "days": 9,
     "worst": -6.62,
     "x5": null,
@@ -9544,9 +9545,9 @@
     "d5": null,
     "d20": null,
     "last": 0.0,
-    "last_date": "2026-12-15",
-    "excess": -1.1,
-    "days": 2,
+    "last_date": "2026-12-16",
+    "excess": -1.0,
+    "days": 3,
     "worst": 0.0
    },
    "status": "watching",
@@ -9664,12 +9665,13 @@
     "d1": null,
     "d5": null,
     "d20": null,
-    "last": null,
-    "last_date": "2026-12-15",
-    "excess": null,
+    "last": -7.5,
+    "last_date": "2026-12-16",
+    "excess": -7.25,
     "days": 0,
     "x5": null,
-    "x20": null
+    "x20": null,
+    "worst": -7.5
    },
    "status": "watching",
    "notes": "引け後に3Q累計の最終が赤字拡大と開示した（決算速報）。+14.7%は開示前の値動きで、反応は翌営業日に出る。上昇の理由は要約に無い。",
@@ -9693,12 +9695,13 @@
     "d1": null,
     "d5": null,
     "d20": null,
-    "last": null,
-    "last_date": "2026-12-15",
-    "excess": null,
+    "last": -0.11,
+    "last_date": "2026-12-16",
+    "excess": 0.14,
     "days": 0,
     "x5": null,
-    "x20": null
+    "x20": null,
+    "worst": -0.11
    },
    "status": "watching",
    "notes": "場中13:00に今期経常を11%上方修正し、上期の赤字幅も従来予想から縮小した（開示）。年初来高値をつけたが、引けは-1.5%だった。",
@@ -9722,12 +9725,13 @@
     "d1": null,
     "d5": null,
     "d20": null,
-    "last": null,
-    "last_date": "2026-12-15",
-    "excess": null,
+    "last": -14.02,
+    "last_date": "2026-12-16",
+    "excess": -13.92,
     "days": 0,
     "x5": null,
-    "x20": null
+    "x20": null,
+    "worst": -14.02
    },
    "status": "watching",
    "notes": "引け後の16:00に1Qの最終が赤字に転落と開示した（決算速報）。+14.4%は開示前の値動きで、反応は翌営業日に出る。上昇の理由は要約に無い。",
@@ -9751,17 +9755,48 @@
     "d1": null,
     "d5": null,
     "d20": null,
-    "last": null,
-    "last_date": "2026-12-15",
-    "excess": null,
+    "last": -2.44,
+    "last_date": "2026-12-16",
+    "excess": -2.34,
     "days": 0,
     "x5": null,
-    "x20": null
+    "x20": null,
+    "worst": -2.44
    },
    "status": "watching",
    "notes": "引け後に通期の営業を34%上方修正した（開示）。反応は翌営業日に出る。",
    "note_url": "https://finance.yahoo.co.jp/news/detail/48cf5c955e9374a420a319466d0df79c3b17658e",
    "tracked_by": "日足"
+  },
+  {
+   "code": "9984",
+   "name": "ソフトバンクグループ",
+   "first_seen": "2026-12-16",
+   "signals": [
+    "上昇率×売買代金"
+   ],
+   "why": [
+    "上昇率 17位、かつ売買代金上位"
+   ],
+   "themes": [
+    "AI",
+    "データセンター",
+    "投資会社"
+   ],
+   "price_at_flag": 3804.0,
+   "nikkei_at_flag": 58139.74,
+   "track": {
+    "d1": null,
+    "d5": null,
+    "d20": null,
+    "last": null,
+    "last_date": "2026-12-16",
+    "excess": null,
+    "days": 0
+   },
+   "status": "watching",
+   "notes": null,
+   "note_url": null
   }
  ],
  "stats": {
@@ -9877,11 +9912,8 @@
   },
   "min_count": 10
  },
- "updated_at": "2026-12-15",
+ "updated_at": "2026-12-16",
  "added_today": [
-  "3070",
-  "7604",
-  "3988",
-  "3823"
+  "9984"
  ]
 }
