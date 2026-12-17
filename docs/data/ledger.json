@@ -2087,8 +2087,8 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
-   "note_url": null,
+   "notes": "朝8時40分に期末配当を5.5円から6.2円へ増額修正した（開示）。+11.2%と上がり、4日続伸と報じられた（株探）。",
+   "note_url": "https://finance.yahoo.co.jp/news/detail/09b19bf5baf735835736e188b763210cdb4429c0",
    "tracked_by": "日足"
   },
   {
@@ -9832,7 +9832,7 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
+   "notes": "出来高が急増して+34.1%上がり、値上がり率の2位に入った。個別の材料は要約に無く、記事での裏付けなし。",
    "note_url": null,
    "tracked_by": "日足"
   },
@@ -9861,8 +9861,8 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
-   "note_url": null,
+   "notes": "引け後に今期経常を2%上方修正し、最高益予想を上乗せ、配当を28円増額した（開示）。反応は翌営業日に出る。",
+   "note_url": "https://finance.yahoo.co.jp/news/detail/8727d9cd1a28b80cd23d7d7f375f1a4bdf9c3ccf",
    "tracked_by": "日足"
   },
   {
@@ -9894,7 +9894,7 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
+   "notes": "今日は-4.8%と売られた。B型慢性肝炎治療薬の中国での新薬承認に関する開示があったが、内容は要約に無く、値動きとの関係は未確認。",
    "note_url": null,
    "tracked_by": "日足"
   }
