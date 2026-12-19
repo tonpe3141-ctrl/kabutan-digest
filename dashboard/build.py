@@ -15,7 +15,7 @@ import traceback
 from datetime import date, datetime, timedelta
 from statistics import median
 
-from . import analyze, attrib, bars as bars_mod, commentary, earnings as earnings_mod, indicators as ind_mod, ledger as ledger_mod, macro as macro_mod, macro_flow, names, newsflow, overnight, phase as phase_mod, picks as picks_mod, store, technical, themes as themes_mod, thermo_run, trend
+from . import analyze, attrib, bars as bars_mod, commentary, earnings as earnings_mod, indicators as ind_mod, ledger as ledger_mod, macro as macro_mod, macro_flow, names, newsflow, overnight, phase as phase_mod, picks as picks_mod, recap as recap_mod, store, technical, themes as themes_mod, thermo_run, trend
 from .config import (
     INTRADAY_SYMBOLS, JP_INDICES, MACRO_SYMBOLS, OVERNIGHT_FUTURES, OVERNIGHT_NAMES, RANKING_PAGES, SLOTS, SPARK_POINTS, SWING_TRACK_PATH,
     THERMO_PATH, US_INDICES, US_SECTOR_ETFS, WORLD_INDICES,
@@ -587,6 +587,13 @@ def run(slot: str, target_date: date | None = None) -> dict:
                           for t in ((payload.get("theme_flow") or {}).get("top") or [])],
             "breadth": payload.get("breadth"),
         }}
+
+    # 市況のまとめ記事（総覧の「なぜこう動いたか」の土台。記事を選び、書き出し・本日のポイント・個別の材料を取り出すだけ。
+    # 文章は Routine が ai_commentary の points・views に書く。DESIGN.md 40章）
+    payload["recap"] = _safe("市況のまとめ記事", lambda: recap_mod.build(
+        slot, payload.get("kabutan"), payload.get("press"), target_date.isoformat()))
+    if payload["recap"]:
+        print(f"    ✅ まとめ記事 {payload['recap']['n']} 本・個別の材料 {len(payload['recap']['stocks'])} 銘柄")
 
     # ニュースから読む（動いた銘柄の材料・話題の銘柄・テーマの話題）。照合と数え上げだけで、文章は Routine が ai_news に書く
     print("  [ニュース] 値動きと開示・見出しを突き合わせ中...")

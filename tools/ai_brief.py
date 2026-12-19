@@ -23,7 +23,7 @@ LATEST = os.path.join(ROOT, "docs", "data", "latest.json")
 
 import re  # noqa: E402
 
-from dashboard import attrib as attrib_mod, indicators as ind_mod, names as names_mod  # noqa: E402（行を作るだけ。取得はしない）
+from dashboard import attrib as attrib_mod, indicators as ind_mod, names as names_mod, recap as recap_mod  # noqa: E402（行を作るだけ。取得はしない）
 from dashboard.config import MACRO_TOPICS, OVERNIGHT_TOPICS  # noqa: E402
 REFS = "/tmp/ai_refs_{slot}.json"
 
@@ -517,13 +517,14 @@ def rank_headlines(rows: list[dict]) -> list[dict]:
                                     key=lambda x: (x[0], x[1]))]
 
 
-def articles(b: Brief, d: dict, slot: str):
+def articles(b: Brief, d: dict, slot: str, skip: set | None = None):
+    skip = skip or set()
     kb = d.get("kabutan") or {}
     b.h("株探（本文。相場の記事は長め）")
     # 決算の節に載せた決算速報は重ねない（同じ本文を2回読ませない）
     flashes = {(it.get("flash") or {}).get("headline") for it in (d.get("earnings") or {}).get("items") or []}
     for i, a in enumerate(kb.get("articles") or []):
-        if (a.get("headline") or "").replace("【決算速報】", "") in flashes:
+        if (a.get("headline") or "").replace("【決算速報】", "") in flashes or a.get("url") in skip:
             continue
         long = any(k in (a.get("headline") or "") for k in ("大引け", "前引け", "マーケット日報", "明日の株式", "注目すべき", "業種"))
         b.add(f"- {a.get('timestamp')} {cut(a.get('headline'), 70)}{b.ref('K', a.get('headline'), a.get('url'), '株探')}"
@@ -542,7 +543,7 @@ def articles(b: Brief, d: dict, slot: str):
     heads = [x for x in p.get("headlines") or [] if not any(k in (x.get("title") or "") for k in _SKIP_HEAD)]
     for x in rank_headlines(heads)[:32]:
         b.add(f"見出し {x.get('source')}: {cut(x.get('title'), 70)}{b.ref('P', x.get('title'), x.get('url'), x.get('source'))}")
-    for x in (p.get("articles") or [])[:12]:
+    for x in [x for x in p.get("articles") or [] if x.get("url") not in skip][:12]:
         b.add(f"- {x.get('provider')}: {cut(x.get('headline'), 70)}{b.ref('A', x.get('headline'), x.get('url'), x.get('provider'))}"
               + ("（有料部分の手前まで）" if x.get("partial") else "") + f"\n  {cut(x.get('body'), 420)}")
     for x in (p.get("overseas") or [])[:8]:
@@ -559,6 +560,38 @@ def articles(b: Brief, d: dict, slot: str):
     nw = d.get("news") or []
     if nw:
         b.add("Yahoo AIトピックス（AI生成。裏付けに使わない）: " + "／".join(cut(x.get("headline"), 50) for x in nw[:6]))
+
+
+# まとめ記事の本文の長さ（字）。値動きの説明の土台なので、ほかの記事より長く読ませる
+RECAP_LEN = {"大引け": 2200, "前引け": 900, "大引け概況": 1400, "前引け概況": 1000, "明日の戦略": 1600,
+             "マーケット日報": 900, "東京株式": 700, "米株式": 1100, "NY市場概況": 1000, "今日の株式見通し": 900,
+             "明日の株式相場": 1000}
+
+
+def recap(b: Brief, d: dict, slot: str, date: str) -> set:
+    """市況のまとめ記事（recap.py が選んだもの）を長めに。ai_commentary の points・views の土台。読んだ URL を返す。"""
+    try:
+        arts = recap_mod.select(d.get("kabutan"), d.get("press"), slot, date)
+    except Exception:
+        arts = []
+    if not arts:
+        return set()
+    b.h("市況のまとめ記事（ai_commentary の sections・points・views の土台。各社が値動きをどう説明したか）")
+    used = set()
+    for a in arts:
+        used.add(a.get("url"))
+        kb = a["_outlet"] == "株探"
+        ref = b.ref("K" if kb else "A", a.get("headline"), a.get("url"), a["_outlet"])
+        text = recap_mod.clean(a.get("body"))
+        if a["_kind"] == "話題株":
+            rows = recap_mod.stocks(text, "話題株")
+            b.add(f"- {a['_outlet']}「{a['_kind']}」{(a.get('published_at') or '')[11:16]} {cut(a.get('headline'), 60)}{ref}")
+            for x in rows[:10]:
+                b.add(f"  ・{x['name']}({x['code']}) {pct(x['pct'])}: {x['why']}")
+            continue
+        b.add(f"- {a['_outlet']}「{a['_kind']}」{(a.get('published_at') or '')[11:16]} {cut(a.get('headline'), 70)}{ref}"
+              f"\n  {cut(text, RECAP_LEN.get(a['_kind'], 900))}")
+    return used
 
 
 def phase(b: Brief, d: dict, slot: str):
@@ -722,7 +755,8 @@ def build(slot: str, limit: int) -> tuple[str, dict]:
     thermo(b, d, d.get("picks") or {})
     earnings(b, d)
     newsflow(b, d)
-    articles(b, d, slot)
+    used = recap(b, d, slot, latest.get("date") or "")
+    articles(b, d, slot, used)
     extras(b, d, slot, latest.get("date") or "")
     text = "\n".join(b.lines)
     if len(text) > limit:

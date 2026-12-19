@@ -393,12 +393,14 @@ PRESS_YAHOO_PROVIDERS = {
 PRESS_YAHOO_CATEGORIES = ("market", "stocks", "world", "fx")
 # 本文を読む価値の高い記事の型（上ほど優先）。数表の羅列は後回し
 PRESS_ARTICLE_PRIORITY = [
+    # 市況のまとめ記事（recap.py が総覧の「なぜこう動いたか」に使う）を先に
+    r"大引け概況|前引け概況|明日の戦略|今日の株式見通し|＝[0-9０-９]+日(大引け|前引け)$|〔米株式〕|NY(市場)?概況|NYマーケットダイジェスト",
     r"〔東京株式|〔NY株式|〔ＮＹ株式|〔東京外為|〔NY外為|〔ＮＹ外為|〔債券|〔米国金融証券|〔金利",
     r"東証|日経平均|日本株|NY株|ＮＹ株|NYダウ|米国株|米株",
     r"ハイライト銘柄|注目銘柄|決算|上方修正|下方修正",
     r"為替|ドル|円相場|金利|原油",
 ]
-PRESS_ARTICLE_LIMIT = 10          # 本文を取る本数
+PRESS_ARTICLE_LIMIT = 12          # 本文を取る本数（まとめ記事の分を2本足した）
 PRESS_BODY_MAX = 2500             # 1本あたりの本文の上限（文字）
 
 _GN = "https://news.google.com/rss/search?hl=ja&gl=JP&ceid=JP:ja&q="
