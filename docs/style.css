@@ -290,6 +290,25 @@ a { color: var(--accent); text-decoration: none; }
 .kpi__val { font-size: 17px; font-weight: 800; line-height: 1.3; white-space: nowrap; }
 .kpi__sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+/* なぜこう動いたか（総覧。DESIGN.md 40章） */
+.story { scroll-margin-top: 136px; }
+.story__head { font-size: 17px; font-weight: 800; line-height: 1.5; margin: 0 0 6px; }
+.story__rule { border-top: 1px solid var(--line); margin: 14px 0; }
+.story__sub { font-size: 12.5px; font-weight: 800; color: var(--accent); letter-spacing: .04em; margin: 22px 0 4px; padding-top: 14px; border-top: 2px solid var(--line); }
+.pts, .views { display: flex; flex-direction: column; }
+.pt, .view { padding: 12px 0; border-top: 1px solid var(--line); }
+.pt:first-child, .view:first-child { border-top: 0; padding-top: 6px; }
+.pt__title { font-size: 15px; font-weight: 800; line-height: 1.5; margin: 0; }
+.pt__body, .view__text { margin: 6px 0 0; color: var(--text-2); font-size: 14.5px; line-height: 1.75; }
+.view__text { margin-top: 4px; }
+.pt__body b, .view__text b { color: var(--text); font-weight: 800; }
+.pt__body b.up, .view__text b.up { color: var(--up); }
+.pt__body b.down, .view__text b.down { color: var(--down); }
+.pt .stockchips { margin-top: 8px; }
+.pt__src { display: inline-block; margin-top: 6px; font-size: 12px; color: var(--muted); text-decoration: none; }
+.view__who { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.view__who a { color: var(--muted); text-decoration: none; }
+.view__title { display: block; margin-top: 4px; font-size: 14.5px; font-weight: 800; line-height: 1.5; color: var(--text); text-decoration: none; }
 .read { display: flex; flex-direction: column; }
 .read__sec { padding: 14px 0; border-top: 1px solid var(--line); }
 .read__sec:first-child { border-top: 0; padding-top: 0; }

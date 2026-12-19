@@ -6,7 +6,9 @@ Routine は中身だけを1つの JSON に書く。決まった形（method・ge
   python tools/ai_write.py taibike /tmp/ai_out.json
 
 入力（あるキーだけ書く）:
-  {"ai_commentary": {"headline": "...", "gist": "要は…", "sections": [{"title": "...", "body": "..."}], "sources": ["K1", "P3"]},
+  {"ai_commentary": {"headline": "...", "gist": "要は…", "sections": [{"title": "...", "body": "..."}], "sources": ["K1", "P3"],
+                     "points": [{"title": "...", "body": "...", "codes": ["6857"], "src": "K4"}],
+                     "views": [{"src": "A2", "text": "..."}]},
    "ai_macro":      {同じ形},
    "ai_earnings":   {"headline", "winds": [...], "items": [...], "sources": [...]},
    "ai_picks":      {"items": [{"code": "4478", "why": "..."}]},
@@ -49,6 +51,40 @@ def resolve(src, refs: dict) -> list[dict]:
             seen.add(r["url"])
             out.append(r)
     return out
+
+
+def shape_story(v: dict, refs: dict) -> tuple[dict, list[str]]:
+    """ai_commentary の points（注目ポイント）と views（各社の見方）を整える。形の崩れた項目は捨てて警告だけ出す
+    （見立て全体を書き込まないより、崩れた1項目を落とす方がよい）。src の参照番号は媒体名・見出し・URL に戻す。"""
+    warn, pts, views = [], [], []
+    for p in v.get("points") or []:
+        if not (isinstance(p, dict) and isinstance(p.get("title"), str) and isinstance(p.get("body"), str)
+                and p["title"].strip() and p["body"].strip()):
+            warn.append("points: title と body の無い項目を捨てました")
+            continue
+        x = {"title": p["title"].strip(), "body": p["body"].strip(),
+             "codes": [str(c) for c in (p.get("codes") if isinstance(p.get("codes"), list) else []) if c][:4]}
+        src = resolve([p["src"]], refs) if p.get("src") else []
+        if src:
+            x["source"] = src[0]
+        pts.append(x)
+    for w in v.get("views") or []:
+        text = w.get("text") if isinstance(w, dict) else None
+        if not (isinstance(text, str) and text.strip()):
+            warn.append("views: text の無い項目を捨てました")
+            continue
+        x = {"text": text.strip()}
+        src = resolve([w["src"]], refs) if w.get("src") else []
+        if src:
+            t = src[0]["title"]
+            x.update(outlet=t.split(": ", 1)[0] if ": " in t else "", title=t.split(": ", 1)[-1], url=src[0]["url"])
+        views.append(x)
+    out = {k: val for k, val in v.items() if k not in ("points", "views")}
+    if pts:
+        out["points"] = pts
+    if views:
+        out["views"] = views
+    return out, warn
 
 
 def check(key: str, v: dict) -> list[str]:
@@ -115,6 +151,10 @@ def main() -> int:
         if not v:
             continue
         v = {**v, "method": METHOD[k], "generated_at": now}
+        if k == "ai_commentary":
+            v, warn = shape_story(v, refs)
+            for w in sorted(set(warn)):
+                print("⚠️  " + w)
         if k == "ai_picks":                 # どの日の引けの注文に書いた理由か（アプリは注文の日付と合うときだけ出す）
             v["asof"] = (((data.get("thermo") or {}).get("swing")) or {}).get("asof")
         if "sources" in v or k != "ai_picks":
