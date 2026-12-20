@@ -437,6 +437,7 @@ function renderOverview() {
     ['相場の状態', () => stateCard(slot)],
     ['業種', () => (slot === 'preopen' ? usSectorCard(slot) : sectorHeatCard(slot))],
     ['動いた銘柄', () => moversCard(slot)],
+    ['買い候補', () => candidatesCard(slot)],
     ['ニュースの要点', () => newsTopicsCard(slot)],
     ['これからの予定', () => scheduleCard(slot)],
     ['分析を読む', () => chapterListCard(slot)],
@@ -826,6 +827,41 @@ function chapterListCard(slot) {
   }).filter(Boolean);
   if (!rows.length) return null;
   return card('分析を読む', h('div', { class: 'rows' }, rows));
+}
+
+/* 買い候補: 2つの仕組み（押し目と225の形）を並べる。1か月比べてから絞る（DESIGN.md 41章） */
+function candidatesCard(slot) {
+  const d = sd(slot);
+  const c = d && d.compare;
+  if (!c || !c.asof) return null;
+  const osh = arr(c.oshime), n225 = arr(c.n225);
+  const inN = new Set(n225.map((p) => p.code)), inO = new Set(osh.map((p) => p.code));
+  const aiWhy = {};
+  // 押し目の理由（ai_picks）は、候補と同じ日の分だけ使う。前場は寄り前に書いた分を見る（区分より後の値は混ぜない）
+  SLOTS.slice(0, SLOTS.indexOf(slot) + 1).forEach((s) => {
+    const a = (sd(s) || {}).ai_picks;
+    if (a && a.asof === c.asof) arr(a.items).forEach((p) => { aiWhy[p.code] = p.why; });
+  });
+  const rows = (list, whyOf, other) => h('div', { class: 'rows' }, list.map((p) => {
+    const info = stockInfo(p.code);
+    const why = whyOf(p);
+    return h('button', { class: 'row', type: 'button', onclick: () => openStock(p.code, p.name) }, [
+      h('div', { class: 'row__name' }, [info.name || clean(p.name || '') || p.code, h('span', { class: 'row__code', text: p.code })]),
+      h('div', { class: 'row__right' }, [other.has(p.code) ? h('span', { class: 'tag tag--grp', text: '両方', style: 'margin-right:4px' }) : null,
+        h('span', { class: 'tag', text: p.term === 'mid' ? '中期' : '短期' })]),
+      why ? h('div', { class: 'row__why', text: trunc(why, 72) }) : null]);
+  }));
+  const block = (title, list, whyOf, other, none) => h('div', { class: 'cand' }, [
+    h('h3', { class: 'cand__title', text: `${title}　${list.length}銘柄` }),
+    list.length ? rows(list, whyOf, other) : empty(none)]);
+  const s = c.summary || {};
+  const line = (label, x) => (x && x.n ? `${label} ${x.n}件・平均${pct(x.avg, 1)}・勝ち${x.win}%` : `${label} 結果はまだ`);
+  return card('買い候補', [
+    block('押し目', osh, (p) => aiWhy[p.code] || '', inN, 'この日は候補なし'),
+    block('225の形', n225, (p) => p.pattern_name || '', inO, c.n225_recorded ? 'この日は候補なし' : 'この日の記録なし'),
+    h('p', { class: 'note', text: `2つの仕組みを${md(c.start)}から比べています。翌日の寄りで買い5営業日目の引けで売ると、${line('押し目', (s.oshime || {}).h5)}、${line('225の形', (s.n225 || {}).h5)}。` }),
+  ], { meta: `${md(c.asof)}の引けで出た候補`, more: ['比べた成績', () => go('analysis', 'stocks')],
+    foot: `どちらも機械がルールで選んだ銘柄で、売買の推奨ではありません。${md(c.decide_on)}ごろに成績を比べて、どちらを残すか決めます。` });
 }
 
 /* ==================== 分析（章） ==================== */
@@ -1398,21 +1434,40 @@ function stocksBody(slot) {
   };
   return [
     ['売買代金', () => tableCard('value', '売買代金の上位')],
-    ['押し目の候補', () => picksCard(d)],
+    ['買い候補の成績', () => compareCard(d)],
     ['年初来高値', () => tableCard('ytd_high', '年初来高値を更新', `${arr(t.ytd_high && t.ytd_high.rows).length}銘柄`)],
     ['出来高急増', () => tableCard('vol_surge', '出来高が急に増えた')],
   ];
 }
-function picksCard(d) {
-  const items = arr(d.ai_picks && d.ai_picks.items);
-  if (!items.length) return null;
-  return card('押し目の候補', h('div', { class: 'rows' }, items.map((p) => {
-    const info = stockInfo(p.code);
-    return h('button', { class: 'row', type: 'button', onclick: () => openStock(p.code) }, [
-      h('div', { class: 'row__name' }, [info.name || p.code, h('span', { class: 'row__code', text: p.code })]),
-      h('div', { class: 'row__right num ' + tone(info.pct), text: isNum(info.pct) ? pct(info.pct) : '' }),
-      h('div', { class: 'row__why', text: p.why })]);
-  })), { foot: '短期の押し目買いのルール（swing.py）が機械で選んだ銘柄と、その押した理由。売買の推奨ではありません。' });
+/* 買い候補を出す2つの仕組み（押し目と225の形）を同じ物差しで比べた成績。候補そのものは総覧の「買い候補」に置く（DESIGN.md 41章） */
+function compareCard(d) {
+  const c = d && d.compare;
+  const s = c && c.summary;
+  if (!s || !s.oshime || !s.n225) return null;
+  const o = s.oshime, n = s.n225;
+  const cell = (v, f) => h('td', { class: 'num ' + (f === 'pct' ? tone(v) : ''), text: v == null ? '—' : f === 'pct' ? pct(v, 2) : f === 'rate' ? `${v}%` : String(v) });
+  const row = (label, a, b, f) => h('tr', {}, [h('td', { class: 'l', text: label }), cell(a, f), cell(b, f)]);
+  const sub = (label) => h('tr', {}, [h('td', { class: 'l', style: 'font-weight:800;padding-top:14px', text: label }), h('td', {}), h('td', {})]);
+  const hz = (k, label) => {
+    const x = o[k] || {}, y = n[k] || {};
+    return [sub(label), row('結果が出た候補', x.n, y.n), row('勝ち（プラス）の割合', x.win, y.win, 'rate'), row('平均', x.avg, y.avg, 'pct'),
+      row('中央値', x.med, y.med, 'pct'), row('いちばん悪い回', x.worst, y.worst, 'pct'), row('225の平均との差', x.excess, y.excess, 'pct')];
+  };
+  const ow = o.own || {}, nw = n.own || {};
+  return card('2つの買い候補の成績', [
+    h('table', { class: 'table' }, [
+      h('thead', {}, h('tr', {}, [h('th', { text: '' }), h('th', { text: '押し目' }), h('th', { text: '225の形' })])),
+      h('tbody', {}, [
+        row('候補を出した日', o.days, n.days), row('候補の数（短期）', o.short, n.short), row('候補の数（中期）', o.mid, n.mid),
+        ...hz('h5', '翌日の寄りで買い、5営業日目の引けで売る'),
+        ...hz('h10', '同じく10営業日目の引けで売る'),
+        sub('それぞれのルールどおり（参考）'), row('手仕舞いまで済んだ回', ow.n, nw.n), row('勝ちの割合', ow.win, nw.win, 'rate'),
+        row('平均', ow.avg, nw.avg, 'pct'), row('まだ持っている回', ow.open, nw.open), row('注文が約定した割合', ow.fill, null, 'rate'),
+      ]),
+    ]),
+    h('p', { class: 'note', text: `同じ日に両方の候補に出た銘柄は${s.overlap || 0}回。${md(c.start)}の候補から数えて、${md(c.decide_on)}ごろにどちらを残すか決めます。225の形の判定に使う形の一覧は${md(c.patterns_updated_at)}に探し直したものです。` }),
+  ], { meta: `${md(c.last_bar)}の引けまで`,
+    foot: '上の2つの物差しは両方に同じものを当てています（売買コスト0.1%を引く。225の平均は採用銘柄を同じ金額ずつ持った場合）。ルールどおりの成績は、押し目は翌日だけ有効の指値・損切り・売り指値で、225の形はページの手仕舞いの目安どおりに候補の引けの値段から測ったもので、物差しが違うので並べて比べません。押し目は225以外の銘柄からも選びます。' });
 }
 
 /* ---- 9. 週報 ---- */
