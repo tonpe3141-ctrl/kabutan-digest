@@ -1,0 +1,721 @@
+{
+"version": 1,
+"start": "2026-12-10",
+"decide_on": "2027-01-20",
+"note": "2026-12-10〜12-17 の225の形は、ページ（朝7時版）が実際に出した買いの候補を写したもの（src: page）。12-18 以降はこのリポジトリでエンジンを動かした分（src: engine）",
+"n225": [
+{
+"asof": "2026-12-10",
+"code": "6758",
+"name": "ソニーＧ",
+"term": "short",
+"pattern": "S2d9a36",
+"pattern_name": "下ヒゲ陽線",
+"close": 4118.0,
+"exit": "s10_10",
+"src": "page",
+"own": {
+"ret": -0.83,
+"days": 6,
+"closed": false
+}
+},
+{
+"asof": "2026-12-11",
+"code": "6098",
+"name": "リクルート",
+"term": "short",
+"pattern": "S6fdb77",
+"pattern_name": "安値引け",
+"close": 16080.0,
+"exit": "s10_10",
+"src": "page",
+"own": {
+"ret": 5.85,
+"days": 4,
+"closed": true
+}
+},
+{
+"asof": "2026-12-16",
+"code": "9766",
+"name": "コナミＧ",
+"term": "short",
+"pattern": "Sad13c8",
+"pattern_name": "売られすぎ（RSI2<5）",
+"close": 30190.0,
+"exit": "fixed5",
+"src": "page",
+"own": {
+"ret": 4.37,
+"days": 2,
+"closed": false
+}
+},
+{
+"asof": "2026-12-16",
+"code": "4911",
+"name": "資生堂",
+"term": "short",
+"pattern": "S6fdb77",
+"pattern_name": "安値引け",
+"close": 3981.0,
+"exit": "s10_10",
+"src": "page",
+"own": {
+"ret": 0.65,
+"days": 2,
+"closed": false
+}
+},
+{
+"asof": "2026-12-16",
+"code": "7974",
+"name": "任天堂",
+"term": "short",
+"pattern": "S2d9a36",
+"pattern_name": "下ヒゲ陽線",
+"close": 8328.0,
+"exit": "s10_10",
+"src": "page",
+"own": {
+"ret": 8.07,
+"days": 2,
+"closed": true
+}
+},
+{
+"asof": "2026-12-16",
+"code": "8309",
+"name": "三井住友トラ",
+"term": "short",
+"pattern": "S2d9a36",
+"pattern_name": "下ヒゲ陽線",
+"close": 1563.0,
+"exit": "s10_10",
+"src": "page",
+"own": {
+"ret": 3.29,
+"days": 2,
+"closed": false
+}
+},
+{
+"asof": "2026-12-17",
+"code": "4503",
+"name": "アステラス",
+"term": "short",
+"pattern": "S2d9a36",
+"pattern_name": "下ヒゲ陽線",
+"close": 2635.0,
+"exit": "s10_10",
+"src": "page",
+"own": {
+"ret": 1.65,
+"days": 1,
+"closed": false
+}
+},
+{
+"code": "2002",
+"name": "日清粉Ｇ",
+"term": "short",
+"pattern": "S2d9a36",
+"pattern_name": "下ヒゲ陽線",
+"close": 2343.5,
+"rank": 1,
+"exit": "s10_10",
+"asof": "2026-12-18",
+"src": "engine",
+"own": {
+"ret": 0.0,
+"days": 0,
+"closed": false
+}
+},
+{
+"code": "4502",
+"name": "武田",
+"term": "short",
+"pattern": "S2d9a36",
+"pattern_name": "下ヒゲ陽線",
+"close": 6787.0,
+"rank": 2,
+"exit": "s10_10",
+"asof": "2026-12-18",
+"src": "engine",
+"own": {
+"ret": 0.0,
+"days": 0,
+"closed": false
+}
+},
+{
+"code": "6758",
+"name": "ソニーＧ",
+"term": "mid",
+"pattern": "Ma3b274",
+"pattern_name": "調整明けの反転",
+"close": 4084.0,
+"rank": 1,
+"exit": "fixed20",
+"asof": "2026-12-18",
+"src": "engine",
+"own": {
+"ret": 0.0,
+"days": 0,
+"closed": false
+}
+},
+{
+"code": "8725",
+"name": "ＭＳ＆ＡＤ",
+"term": "mid",
+"pattern": "Ma3b274",
+"pattern_name": "調整明けの反転",
+"close": 5032.0,
+"rank": 2,
+"exit": "fixed20",
+"asof": "2026-12-18",
+"src": "engine",
+"own": {
+"ret": 0.0,
+"days": 0,
+"closed": false
+}
+},
+{
+"code": "8766",
+"name": "東京海上",
+"term": "mid",
+"pattern": "Ma3b274",
+"pattern_name": "調整明けの反転",
+"close": 560.8,
+"rank": 3,
+"exit": "fixed20",
+"asof": "2026-12-18",
+"src": "engine",
+"own": {
+"ret": 0.0,
+"days": 0,
+"closed": false
+}
+},
+{
+"code": "4503",
+"name": "アステラス",
+"term": "mid",
+"pattern": "Ma3b274",
+"pattern_name": "調整明けの反転",
+"close": 2678.5,
+"rank": 4,
+"exit": "fixed20",
+"asof": "2026-12-18",
+"src": "engine",
+"own": {
+"ret": 0.0,
+"days": 0,
+"closed": false
+}
+},
+{
+"code": "3086",
+"name": "Ｊフロント",
+"term": "mid",
+"pattern": "Ma3b274",
+"pattern_name": "調整明けの反転",
+"close": 2911.0,
+"rank": 5,
+"exit": "fixed20",
+"asof": "2026-12-18",
+"src": "engine",
+"own": {
+"ret": 0.0,
+"days": 0,
+"closed": false
+}
+}
+],
+"n225_empty": [
+"2026-12-14",
+"2026-12-15"
+],
+"patterns_updated_at": "2026-12-19T10:44:22+09:00",
+"updated_at": "2026-12-18",
+"last_bar": "2026-12-18",
+"horizons": [
+5,
+10
+],
+"cost": 0.1,
+"summary": {
+"oshime": {
+"issued": 44,
+"days": 7,
+"short": 32,
+"mid": 12,
+"h5": {
+"n": 14,
+"win": 21,
+"avg": -0.46,
+"med": -0.9,
+"worst": -4.52,
+"excess": -1.6,
+"pending": 30
+},
+"h10": {
+"n": 0,
+"pending": 44
+},
+"own": {
+"n": 8,
+"win": 75,
+"avg": 0.22,
+"med": 0.28,
+"worst": -4.01,
+"fill": 31,
+"open": 4
+}
+},
+"n225": {
+"issued": 14,
+"days": 7,
+"short": 9,
+"mid": 5,
+"h5": {
+"n": 2,
+"win": 50,
+"avg": -0.16,
+"med": -0.16,
+"worst": -0.96,
+"excess": -1.38,
+"pending": 12
+},
+"h10": {
+"n": 0,
+"pending": 14
+},
+"own": {
+"n": 2,
+"win": 100,
+"avg": 6.96,
+"med": 6.96,
+"worst": 5.85,
+"open": 12
+}
+},
+"overlap": 6
+},
+"results": {
+"oshime": [
+{
+"asof": "2026-12-10",
+"code": "6758",
+"term": "short",
+"r5": -0.96,
+"r10": null
+},
+{
+"asof": "2026-12-10",
+"code": "7272",
+"term": "short",
+"r5": -1.05,
+"r10": null
+},
+{
+"asof": "2026-12-10",
+"code": "6178",
+"term": "mid",
+"r5": -4.52,
+"r10": null
+},
+{
+"asof": "2026-12-11",
+"code": "6758",
+"term": "short",
+"r5": -0.97,
+"r10": null
+},
+{
+"asof": "2026-12-11",
+"code": "7272",
+"term": "short",
+"r5": -0.99,
+"r10": null
+},
+{
+"asof": "2026-12-11",
+"code": "4543",
+"term": "short",
+"r5": 2.86,
+"r10": null
+},
+{
+"asof": "2026-12-11",
+"code": "5401",
+"term": "short",
+"r5": -0.73,
+"r10": null
+},
+{
+"asof": "2026-12-11",
+"code": "9147",
+"term": "short",
+"r5": -0.84,
+"r10": null
+},
+{
+"asof": "2026-12-11",
+"code": "6098",
+"term": "mid",
+"r5": 0.63,
+"r10": null
+},
+{
+"asof": "2026-12-11",
+"code": "6178",
+"term": "mid",
+"r5": -0.42,
+"r10": null
+},
+{
+"asof": "2026-12-11",
+"code": "9101",
+"term": "mid",
+"r5": -1.03,
+"r10": null
+},
+{
+"asof": "2026-12-11",
+"code": "9107",
+"term": "mid",
+"r5": -1.55,
+"r10": null
+},
+{
+"asof": "2026-12-11",
+"code": "9104",
+"term": "mid",
+"r5": -0.14,
+"r10": null
+},
+{
+"asof": "2026-12-11",
+"code": "2737",
+"term": "mid",
+"r5": 3.33,
+"r10": null
+},
+{
+"asof": "2026-12-14",
+"code": "7550",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-14",
+"code": "8766",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-14",
+"code": "8795",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-14",
+"code": "3697",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-14",
+"code": "2702",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-14",
+"code": "2737",
+"term": "mid",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-15",
+"code": "9843",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-15",
+"code": "8766",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-15",
+"code": "8725",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-15",
+"code": "4503",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-15",
+"code": "8058",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-15",
+"code": "9107",
+"term": "mid",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-16",
+"code": "4324",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-16",
+"code": "3086",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-16",
+"code": "4661",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-16",
+"code": "9843",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-16",
+"code": "7974",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-16",
+"code": "8309",
+"term": "mid",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-16",
+"code": "9107",
+"term": "mid",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-16",
+"code": "9104",
+"term": "mid",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-17",
+"code": "4661",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-17",
+"code": "4503",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-17",
+"code": "4911",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-17",
+"code": "7269",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-17",
+"code": "4502",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-18",
+"code": "4324",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-18",
+"code": "4502",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-18",
+"code": "7453",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-18",
+"code": "2702",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-18",
+"code": "2502",
+"term": "short",
+"r5": null,
+"r10": null
+}
+],
+"n225": [
+{
+"asof": "2026-12-10",
+"code": "6758",
+"term": "short",
+"r5": -0.96,
+"r10": null
+},
+{
+"asof": "2026-12-11",
+"code": "6098",
+"term": "short",
+"r5": 0.63,
+"r10": null
+},
+{
+"asof": "2026-12-16",
+"code": "9766",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-16",
+"code": "4911",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-16",
+"code": "7974",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-16",
+"code": "8309",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-17",
+"code": "4503",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-18",
+"code": "2002",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-18",
+"code": "4502",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-18",
+"code": "6758",
+"term": "mid",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-18",
+"code": "8725",
+"term": "mid",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-18",
+"code": "8766",
+"term": "mid",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-18",
+"code": "4503",
+"term": "mid",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-18",
+"code": "3086",
+"term": "mid",
+"r5": null,
+"r10": null
+}
+]
+}
+}

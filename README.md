@@ -330,6 +330,7 @@ docs/                GitHub Pages のルート（そのまま公開される）
   data/thermo.json   相場温度計（各スロットで更新）
   data/earnings.json 読んだ決算の記録（業種の風向き・株価の反応の材料。約70日）と決算発表予定
   data/thermo_track.json  温度計の判定の記録と成績（大引で更新）
+  data/compare.json  買い候補の2つの仕組み（押し目と225の形）の候補と、同じ物差しの成績（各スロットで更新。DESIGN.md 41章）
   data/cache/        日足・PER のキャッシュ
   data/trigger/      Routine の合図（時刻1行）
 tools/probe*.py      データ源の疎通診断（取得が壊れたときの切り分け用）

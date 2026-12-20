@@ -15,7 +15,7 @@ import traceback
 from datetime import date, datetime, timedelta
 from statistics import median
 
-from . import analyze, attrib, bars as bars_mod, commentary, earnings as earnings_mod, indicators as ind_mod, ledger as ledger_mod, macro as macro_mod, macro_flow, names, newsflow, overnight, phase as phase_mod, picks as picks_mod, recap as recap_mod, store, technical, themes as themes_mod, thermo_run, trend
+from . import analyze, attrib, bars as bars_mod, commentary, compare as compare_mod, earnings as earnings_mod, indicators as ind_mod, ledger as ledger_mod, macro as macro_mod, macro_flow, names, newsflow, overnight, phase as phase_mod, picks as picks_mod, recap as recap_mod, store, technical, themes as themes_mod, thermo_run, trend
 from .config import (
     INTRADAY_SYMBOLS, JP_INDICES, MACRO_SYMBOLS, OVERNIGHT_FUTURES, OVERNIGHT_NAMES, RANKING_PAGES, SLOTS, SPARK_POINTS, SWING_TRACK_PATH,
     THERMO_PATH, US_INDICES, US_SECTOR_ETFS, WORLD_INDICES,
@@ -700,6 +700,9 @@ def run(slot: str, target_date: date | None = None) -> dict:
 
     # 売買タブの買う候補に、決算の材料（自社の決算・類似銘柄の決算・次の決算日）を添える。注文は変えない（DESIGN.md 23章）
     payload["picks"] = _safe("決算の材料（売買）", lambda: _build_picks(target_date, payload.get("newsflow")))
+
+    # 買い候補の2つの仕組み（押し目と225の形）を並べ、同じ物差しで1か月比べる。候補・注文は変えない（DESIGN.md 41章）
+    payload["compare"] = _safe("買い候補の比べ", lambda: compare_mod.run(slot, target_date.isoformat()))
 
     # 信用残（週1回の残高。Yahoo の信用残の時系列）。同じホストに続けて取りに行くので、ほかの収集が済んでから（DESIGN.md 26章）
     if slot == "taibike":

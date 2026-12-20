@@ -2651,6 +2651,37 @@ def test_recap():
     check("記事が無ければ None", recap.build("preopen", {}, {}, "2026-12-18"), None)
 
 
+def test_compare():
+    """買い候補の2つの仕組みを同じ物差しで測る（DESIGN.md 41章）。翌営業日の寄りで買い、h 営業日目の引けで売る。"""
+    print("\n[買い候補の比べ]")
+    from dashboard import compare as CP
+    dates = [f"2026-12-{d:02d}" for d in range(1, 16)]
+    # A: 寄り100・毎日+1の引け、B: 寄り100・引け99、225の平均用に C を100銘柄
+    stocks = {"A": [[100, 0, 0, 100 + i, 1] for i in range(15)], "B": [[100, 0, 0, 99, 1] for _ in range(15)]}
+    for k in range(100):
+        stocks[f"C{k}"] = [[100, 0, 0, 100, 1] for _ in range(15)]
+    bars = CP.Bars({"dates": dates, "stocks": stocks})
+    # 12/01 の引けで出た候補 → 12/02 の寄り100で買い、5営業日目＝12/06 の引け 105 で売る（コスト0.1%）
+    check("5営業日目の引けで売る", round(CP.forward(bars, "A", "2026-12-01", 5), 2), 4.9)
+    check("日足が足りなければ測らない", CP.forward(bars, "A", "2026-12-12", 5), None)
+    members = [f"C{k}" for k in range(100)]
+    ev = CP.evaluate(bars, members,
+                     [{"asof": "2026-12-01", "code": "A", "term": "short"}, {"asof": "2026-12-01", "code": "B", "term": "short"}],
+                     [{"asof": "2026-12-01", "code": "B", "term": "mid"}, {"asof": "2026-12-12", "code": "A", "term": "short"}])
+    o, n = ev["summary"]["oshime"]["h5"], ev["summary"]["n225"]["h5"]
+    check("押し目: 2件のうち1勝", (o["n"], o["win"]), (2, 50))
+    check("225の平均（横ばい）との差", o["excess"], round(((4.9) + (-1.1)) / 2, 2))
+    check("225の形: 結果の出ていない候補は待ち", (n["n"], n["pending"]), (1, 1))
+    check("両方に出た銘柄（同じ日・同じコード）", ev["summary"]["overlap"], 1)
+    track = {"orders": [{"asof": "2026-12-09", "code": "X"}, {"asof": "2026-12-10", "code": "A", "done": True, "filled": True, "ret": 2.0},
+                        {"asof": "2026-12-11", "code": "B", "done": True, "filled": False}],
+             "mid": {"orders": [{"asof": "2026-12-11", "code": "C0", "filled": True, "done": False}]}}
+    rows = CP.oshime_rows(track, "2026-12-10")
+    check("押し目の候補は比べ始めた日から", [(r["code"], r["term"]) for r in rows], [("A", "short"), ("B", "short"), ("C0", "mid")])
+    own = CP.oshime_own(track, "2026-12-10")
+    check("押し目のルールどおり: 約定率と保有中", (own["n"], own["fill"], own["open"]), (1, 67, 1))
+
+
 if __name__ == "__main__":
     test_names()
     test_ranking()
@@ -2688,6 +2719,7 @@ if __name__ == "__main__":
     test_technical()
     test_primary_more()
     test_recap()
+    test_compare()
     print()
     if failures:
         print(f"❌ {len(failures)} 件失敗: {', '.join(failures)}")

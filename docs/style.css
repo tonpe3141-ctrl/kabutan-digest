@@ -466,3 +466,7 @@ a { color: var(--accent); text-decoration: none; }
   .tiles { grid-template-columns: repeat(2, 1fr); }
   .heat { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* 買い候補（2つの仕組みを並べる。DESIGN.md 41章） */
+.cand + .cand { margin-top: 14px; }
+.cand__title { font-size: 13px; color: var(--muted); margin: 0 0 4px; font-weight: 800; letter-spacing: .04em; }
