@@ -10,6 +10,7 @@
        docs/data/ledger.json         発掘台帳（候補の理由づけ）
        docs/data/weekly.json         週報
        docs/index.html               stamp_assets によるハッシュの打ち直し
+       dashboard/n225/patterns.json  225の形の一覧の写し（土曜の「日経225 勝ちパターン探索」が写す。DESIGN.md 41章）
   3. latest.json を変えている場合、その date フィールドが変わっていないこと
      （別日のデータの混入を防ぐ）
   4. 変更後の JSON がすべて正しく読めること
@@ -29,6 +30,7 @@ ALLOWED = [
     "docs/data/ledger.json",
     "docs/data/weekly.json",
     "docs/index.html",
+    "dashboard/n225/patterns.json",
 ]
 
 
@@ -69,6 +71,10 @@ def main() -> int:
             after = json.loads(sh("git", "show", f"origin/{branch}:{path}"))
         except (subprocess.CalledProcessError, json.JSONDecodeError) as e:
             print(f"見送り: {path} が JSON として読めません（{e}）")
+            return 1
+        if path == "dashboard/n225/patterns.json" and not (isinstance(after, dict) and isinstance(after.get("adopted"), list)
+                                                           and after.get("updated_at")):
+            print("見送り: dashboard/n225/patterns.json に adopted（形の一覧）か updated_at がありません")
             return 1
         if path == "docs/data/latest.json":
             try:
