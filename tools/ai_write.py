@@ -6,7 +6,8 @@ Routine は中身だけを1つの JSON に書く。決まった形（method・ge
   python tools/ai_write.py taibike /tmp/ai_out.json
 
 入力（あるキーだけ書く）:
-  {"ai_commentary": {"headline": "...", "gist": "要は…", "sections": [{"title": "...", "body": "..."}], "sources": ["K1", "P3"],
+  {"ai_commentary": {"headline": "...", "gist": "要は…", "sections": [{"kind": "flow", "title": "...", "body": "..."}], "sources": ["K1", "P3"],
+                     "factors": {"up": ["支えになる材料"], "down": ["重しになる材料"]},
                      "points": [{"title": "...", "body": "...", "codes": ["6857"], "src": "K4"}],
                      "views": [{"src": "A2", "text": "..."}]},
    "ai_macro":      {同じ形},
@@ -22,6 +23,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -53,8 +55,11 @@ def resolve(src, refs: dict) -> list[dict]:
     return out
 
 
+STORY_KINDS = ("flow", "drivers", "sectors", "view", "ahead")   # 相場の解説の節の種類（DESIGN.md 42章）
+
+
 def shape_story(v: dict, refs: dict) -> tuple[dict, list[str]]:
-    """ai_commentary の points（注目ポイント）と views（各社の見方）を整える。形の崩れた項目は捨てて警告だけ出す
+    """ai_commentary の節の種類（kind）・支え／重し（factors）・points（注目銘柄）・views（各社の見方）を整える。形の崩れた項目は捨てて警告だけ出す
     （見立て全体を書き込まないより、崩れた1項目を落とす方がよい）。src の参照番号は媒体名・見出し・URL に戻す。"""
     warn, pts, views = [], [], []
     for p in v.get("points") or []:
@@ -79,7 +84,35 @@ def shape_story(v: dict, refs: dict) -> tuple[dict, list[str]]:
             t = src[0]["title"]
             x.update(outlet=t.split(": ", 1)[0] if ": " in t else "", title=t.split(": ", 1)[-1], url=src[0]["url"])
         views.append(x)
-    out = {k: val for k, val in v.items() if k not in ("points", "views")}
+    secs = []
+    for sec in v.get("sections") or []:
+        x = dict(sec)
+        if x.get("kind") not in STORY_KINDS:
+            if x.get("kind"):
+                warn.append(f"sections: kind {x['kind']!r} は {'/'.join(STORY_KINDS)} のどれでもないので外しました")
+            x.pop("kind", None)
+        secs.append(x)
+    kinds = [x.get("kind") for x in secs if x.get("kind")]
+    if not kinds:
+        warn.append("sections: kind（flow/drivers/sectors/view/ahead）が無いので、アプリは節の札を出しません")
+    elif len(kinds) != len(set(kinds)):
+        warn.append("sections: 同じ kind の節が2つあります")
+    for x in secs:
+        if re.search(r"(^|。)\s*だから", x.get("body") or ""):
+            warn.append("sections: 本文に「だから〜」の文があります（この1枚では書かない。見出しが結論を言う）")
+            break
+    fac, f = {}, v.get("factors")
+    if isinstance(f, dict):
+        for side in ("up", "down"):
+            items = [str(t).strip() for t in (f.get(side) or []) if isinstance(t, str) and t.strip()][:4]
+            if items:
+                fac[side] = items
+    elif f:
+        warn.append("factors: {up: [...], down: [...]} の形でないので捨てました")
+    out = {k: val for k, val in v.items() if k not in ("points", "views", "factors", "sections")}
+    out["sections"] = secs
+    if fac:
+        out["factors"] = fac
     if pts:
         out["points"] = pts
     if views:
