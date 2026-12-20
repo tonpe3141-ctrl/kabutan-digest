@@ -176,3 +176,24 @@ jobs:
           done
           echo "push に失敗しました" >&2
           exit 1
+
+      # 2026-12-20 追加: 前場のデータを main に公開できたら、Claude の定時タスク
+      # 「日経225 いま買い場・売り場」をすぐ起動する（API トリガー）。12:00 の予約を待たない。
+      # シークレット未設定のときや起動に失敗したときは何もしない（タスク側の予備の予約で動く）。
+      - name: 日経225の昼版を起動する
+        if: success() && steps.slot.outputs.slot == 'zenba'
+        env:
+          FIRE_URL: ${{ secrets.CLAUDE_FIRE_225_URL }}
+          FIRE_TOKEN: ${{ secrets.CLAUDE_FIRE_225_TOKEN }}
+        run: |
+          if [ -z "$FIRE_URL" ] || [ -z "$FIRE_TOKEN" ]; then
+            echo "CLAUDE_FIRE_225_URL / CLAUDE_FIRE_225_TOKEN が未設定のため起動しません。"
+            exit 0
+          fi
+          curl -sS --fail-with-body -X POST "$FIRE_URL" \
+            -H "Authorization: Bearer $FIRE_TOKEN" \
+            -H "anthropic-beta: experimental-cc-routine-2026-04-01" \
+            -H "anthropic-version: 2023-06-01" \
+            -H "Content-Type: application/json" \
+            -d '{"text": "event=zenba_data_ready source=kabutan-digest/dashboard.yml"}' \
+            || echo "起動に失敗しました（タスク側の予備の予約で動きます）"
