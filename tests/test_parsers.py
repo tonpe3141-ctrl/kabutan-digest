@@ -2651,6 +2651,29 @@ def test_recap():
     check("記事が無ければ None", recap.build("preopen", {}, {}, "2026-12-18"), None)
 
 
+def test_story_shape():
+    """相場の解説（ai_commentary）の差し込み: 節の種類・支え／重し・注目銘柄・各社の見方の整え方と警告（DESIGN.md 42章）。"""
+    print("\n[相場の解説の差し込み]")
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+    import ai_write
+    refs = {"K1": {"title": "株探: 日経平均大引け", "url": "https://example.com/k1"}}
+    v = {"headline": "見出し", "gist": "要は",
+         "sections": [{"kind": "flow", "title": "概況", "body": "寄りから上げた。\n後場は伸び悩んだ。"},
+                      {"kind": "bogus", "title": "謎", "body": "本文。だから様子を見る。"}],
+         "factors": {"up": ["米株高", ""], "down": ["海外勢の売り"], "x": ["捨てる"]},
+         "points": [{"title": "アドテスト高", "body": "理由", "codes": ["6857"], "src": "K1"}, {"title": "", "body": ""}],
+         "views": [{"src": "K1", "text": "米株高が主因と見た"}]}
+    out, warn = ai_write.shape_story(v, refs)
+    check("知らない kind は外す", [x.get("kind") for x in out["sections"]], ["flow", None])
+    check("支え／重しは空を落とす", out["factors"], {"up": ["米株高"], "down": ["海外勢の売り"]})
+    check("注目銘柄の崩れた項目を捨てる", len(out["points"]), 1)
+    check("各社の見方に媒体名", out["views"][0]["outlet"], "株探")
+    check("だからの文を警告", any("だから" in w for w in warn), True)
+    check("知らない kind を警告", any("bogus" in w for w in warn), True)
+    _, warn2 = ai_write.shape_story({"sections": [{"title": "a", "body": "b"}]}, {})
+    check("kind が無ければ警告", any("kind" in w for w in warn2), True)
+
+
 def test_compare():
     """買い候補の2つの仕組みを同じ物差しで測る（DESIGN.md 41章）。翌営業日の寄りで買い、h 営業日目の引けで売る。"""
     print("\n[買い候補の比べ]")
@@ -2720,6 +2743,7 @@ if __name__ == "__main__":
     test_primary_more()
     test_recap()
     test_compare()
+    test_story_shape()
     print()
     if failures:
         print(f"❌ {len(failures)} 件失敗: {', '.join(failures)}")

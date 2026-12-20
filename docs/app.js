@@ -432,7 +432,7 @@ function renderOverview() {
   const cards = [
     ['ひとこと', () => heroCard(slot)],
     ['日経平均', () => (slot === 'preopen' ? openCard(slot) : indexCard(slot))],
-    ['なぜこう動いたか', () => storyCard(slot)],
+    ['相場の解説', () => storyCard(slot)],
     ['世界の市場', () => worldCard(slot)],
     ['相場の状態', () => stateCard(slot)],
     ['業種', () => (slot === 'preopen' ? usSectorCard(slot) : sectorHeatCard(slot))],
@@ -471,7 +471,7 @@ function heroCard(slot) {
     soLine(so),
     chips.length ? h('div', { class: 'chips' }, chips) : null,
     t.ch === 'summary' ? h('button', { class: 'linkbtn', type: 'button', text: '振り返りを読む', onclick: () => go('analysis', t.ch) })
-      : sd(slot).ai_commentary === t.src || d.recap ? h('button', { class: 'linkbtn', type: 'button', text: 'なぜこう動いたかを読む', onclick: scrollToStory })
+      : sd(slot).ai_commentary === t.src || d.recap ? h('button', { class: 'linkbtn', type: 'button', text: '相場の解説を読む', onclick: scrollToStory })
         : h('button', { class: 'linkbtn', type: 'button', text: '値動きの読みを読む', onclick: () => go('analysis', t.ch) }),
   ]);
 }
@@ -569,13 +569,41 @@ function openCard(slot) {
   return h('section', { class: 'card' }, kids);
 }
 
-/* なぜこう動いたか（DESIGN.md 40章）: この1枚を読めば、その日の値動きを人に説明できるように。
-   Routine の ai_commentary を全文で（読みの節 → 注目ポイント → 各社の見方）。まだ無ければ、各社の市況記事（recap.py が選んだもの）の
-   書き出し・株探の本日のポイント・記事が挙げた材料株を、記事の言葉のまま出所つきで並べる。どちらも無ければルールベースの要約。 */
-const STORY_TITLE = { preopen: '夜間と前日の値動き', zenba: '前場はなぜこう動いたか', taibike: '今日はなぜこう動いたか' };
+/* 相場の解説（DESIGN.md 40・42章）: 証券会社の引け後レポートの形。この1枚を読めば、その日の相場で何が起き、なぜ起き、
+   何を意味し、次に何が控えているかを人に説明できるように。Routine の ai_commentary を全文で
+   （相場概況 → 材料と背景 → 物色とテーマ＋注目銘柄 → 各社の見方 → アナリストの視点＋支え／重し → 今後の焦点）。
+   まだ無ければ、各社の市況記事の書き出し・株探の本日のポイント・記事が挙げた材料株を、記事の言葉のまま出所つきで並べる。
+   どちらも無ければルールベースの要約。 */
+const STORY_TITLE = { preopen: '寄り前の解説', zenba: '前場の解説', taibike: '今日の相場の解説' };
+/* 節の種類（Routine が kind で書く）と区分ごとの名前。この順に並べる */
+const STORY_KINDS = ['flow', 'drivers', 'sectors', 'view', 'ahead'];
+const STORY_KIND_LABEL = {
+  taibike: { flow: '相場概況', drivers: '材料と背景', sectors: '物色とテーマ', view: 'アナリストの視点', ahead: '今後の焦点' },
+  zenba: { flow: '前場の概況', drivers: '材料と背景', sectors: '物色とテーマ', view: 'アナリストの視点', ahead: '後場の焦点' },
+  preopen: { flow: '海外市場', drivers: '材料と背景', sectors: '日本株への響き', view: 'アナリストの視点', ahead: '今日の焦点' },
+};
 function scrollToStory() {
   const el = document.getElementById('story');
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+/* レポートの1節: 種類の札 → 見出し（節の結論）→ 段落。「だから」の枠は出さない（見出しが結論を言う。42章） */
+function reportSec(s, label) {
+  const paras = String(s.body || s.text || '').split(/\n+/).map((x) => x.trim()).filter(Boolean);
+  return h('div', { class: 'rpt' }, [
+    label ? h('div', { class: 'rpt__kind', text: label }) : null,
+    s.title ? h('h3', { class: 'rpt__title', text: s.title }) : null,
+    ...paras.map((x) => h('p', { class: 'rpt__body' }, rich(x))),
+    s.codes ? stockChips(s.codes) : null,
+  ]);
+}
+/* 支えになる材料／重しになる材料（レポートの強気材料・弱気材料の欄） */
+function storyFactors(f) {
+  const col = (list, title, cls) => (arr(list).length ? h('div', { class: 'sfac sfac--' + cls }, [
+    h('div', { class: 'sfac__title', text: title }),
+    h('ul', { class: 'sfac__list' }, arr(list).map((x) => h('li', {}, rich(x)))),
+  ]) : null);
+  const kids = [col(f && f.up, '支えになる材料', 'up'), col(f && f.down, '重しになる材料', 'down')].filter(Boolean);
+  return kids.length ? h('div', { class: 'sfacs' }, kids) : null;
 }
 function storyCard(slot) {
   const d = sd(slot);
@@ -587,20 +615,43 @@ function storyCard(slot) {
   let meta = '', foot = '';
   if (ac) {
     const hero = heroText(slot);
-    if (!hero || hero.src !== ac) {
-      const [gist, so] = splitSo(ac.gist || '');
-      kids.push(h('h3', { class: 'story__head', text: ac.headline }));
-      if (gist) kids.push(h('p', { class: 'hero__gist', style: 'margin:0 0 4px' }, rich(gist)));
-      kids.push(soLine(so));
-      kids.push(h('div', { class: 'story__rule' }));
-    }
-    kids.push(readList(ac.sections));
-    if (arr(ac.points).length) kids.push(sub('注目ポイント'), storyPoints(ac.points));
-    if (arr(ac.views).length) kids.push(sub('各社はこう伝えた'), storyViews(ac.views));
-    else if (arts.length) kids.push(sub('各社の市況記事'), h('div', {}, arts.map((a) => newsRow({ title: a.title, url: a.url, t: a.at, source: `${a.outlet}・${a.kind}` }))));
+    // 見出しだけ（要は・だからは出さない。寄り前・前場はひとことが同じ見出しなので出さない）
+    if (!hero || hero.src !== ac) kids.push(h('h3', { class: 'story__head', text: ac.headline }));
+    const labels = STORY_KIND_LABEL[slot] || STORY_KIND_LABEL.taibike;
+    const rank = (s) => { const i = STORY_KINDS.indexOf(s.kind); return i < 0 ? 2.5 : i; };
+    const secs = arr(ac.sections).map((s, i) => ({ s, i })).sort((x, y) => rank(x.s) - rank(y.s) || x.i - y.i).map((x) => x.s);
+    const hasKind = secs.some((s) => STORY_KINDS.includes(s.kind));
+    let viewsDone = false;
+    const addViews = () => {
+      if (viewsDone) return;
+      viewsDone = true;
+      if (arr(ac.views).length) kids.push(sub('各社の見方'), storyViews(ac.views));
+      else if (arts.length) kids.push(sub('各社の市況記事'), h('div', {}, arts.map((a) => newsRow({ title: a.title, url: a.url, t: a.at, source: `${a.outlet}・${a.kind}` }))));
+    };
+    let pointsDone = false;
+    const addPoints = () => {
+      if (pointsDone) return;
+      pointsDone = true;
+      if (arr(ac.points).length) kids.push(sub('注目銘柄'), storyPoints(ac.points));
+    };
+    let factorsDone = false;
+    const addFactors = () => {
+      if (factorsDone) return;
+      factorsDone = true;
+      const f = storyFactors(ac.factors);
+      if (f) kids.push(f);
+    };
+    secs.forEach((s) => {
+      if (s.kind === 'view' || s.kind === 'ahead') { addPoints(); addViews(); }
+      if (s.kind === 'ahead') addFactors();
+      kids.push(reportSec(s, hasKind ? labels[s.kind] : null));
+      if (s.kind === 'sectors') addPoints();
+      if (s.kind === 'view') addFactors();
+    });
+    addPoints(); addViews(); addFactors();
     kids.push(sourcesBlock(ac.sources));
-    meta = `Claude の読み・${hm(ac.generated_at) || slotTime(slot)}`;
-    foot = '各社の市況記事と取得したデータをもとに Claude が書いた読みです。理由は記事が伝えたもので、予測ではありません。';
+    meta = `Claude の解説・${hm(ac.generated_at) || slotTime(slot)}`;
+    foot = '各社の市況記事・報道・取得したデータを Claude が突き合わせて書いた解説です。理由は記事が伝えたもの、読みは Claude の見方で、予測ではありません。';
   } else if (arts.length) {
     kids.push(h('p', { class: 'note', style: 'margin:0 0 4px', text: 'Claude の読みはまだありません。各社の市況記事の書き出しを、記事の言葉のまま並べています。' }));
     kids.push(h('div', { class: 'views' }, arts.map((a) => h('div', { class: 'view' }, [
@@ -619,7 +670,7 @@ function storyCard(slot) {
     kids.push(readList(secs));
     meta = '自動の要約';
   }
-  return card(STORY_TITLE[slot] || 'なぜこう動いたか', kids, { id: 'story', cls: 'story', meta, foot });
+  return card(STORY_TITLE[slot] || '相場の解説', kids, { id: 'story', cls: 'story', meta, foot });
 }
 function storyPoints(points) {
   return h('div', { class: 'pts' }, arr(points).map((p) => h('div', { class: 'pt' }, [
@@ -1025,16 +1076,16 @@ function moveBody(slot) {
     ['世界', () => worldTable(why.world)],
   ];
 }
-/* 値動きの読みは総覧の「なぜこう動いたか」に1か所だけ置き、章からはそこへ跳ぶ（1つの情報は1か所。DESIGN.md 40章） */
+/* 値動きの読みは総覧の「相場の解説」に1か所だけ置き、章からはそこへ跳ぶ（1つの情報は1か所。DESIGN.md 40章） */
 function storyLink(slot) {
   const d = sd(slot);
   const ac = d.ai_commentary || {};
   const n = arr(ac.sections).length, np = arr(ac.points).length, nv = arr(ac.views).length;
-  const what = n ? [`読み ${n}節`, np ? `注目ポイント ${np}` : '', nv ? `各社の見方 ${nv}` : ''].filter(Boolean).join('・')
+  const what = n ? [`解説 ${n}節`, np ? `注目銘柄 ${np}` : '', nv ? `各社の見方 ${nv}` : ''].filter(Boolean).join('・')
     : arr(d.recap && d.recap.articles).length ? `各社の市況記事 ${d.recap.articles.length}本` : '';
   if (!what) return null;
   return card('読み', [
-    h('p', { class: 'read__body', style: 'margin:0', text: `${what}は、総覧の「${STORY_TITLE[slot] || 'なぜこう動いたか'}」にまとめています。` }),
+    h('p', { class: 'read__body', style: 'margin:0', text: `${what}は、総覧の「${STORY_TITLE[slot] || '相場の解説'}」にまとめています。` }),
     h('button', { class: 'linkbtn', type: 'button', text: '総覧で読む', onclick: () => { S.jump = 'story'; go('overview'); } }),
   ]);
 }
