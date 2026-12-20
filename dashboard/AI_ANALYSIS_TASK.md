@@ -367,6 +367,45 @@ git push --force origin "HEAD:refs/heads/claude/routine-{SLOT}" || echo "force p
 `preopen` / `zenba` / `taibike` の 3 つが揃っているかを見る。欠けていれば
 STEP 6 の通知に「昨日の {欠けた区分} が未取得」と添える。修復は試みない。
 
+
+## STEP 8: 225の形の一覧を写す（大引のみ・STEP 6 の後）
+
+買い候補の比べ（DESIGN.md 41章）は、別ページ「日経225 いま買い場・売り場」の形の一覧の写し `dashboard/n225/patterns.json` で
+225の形を判定する。ページは毎週土曜に形を探し直すので、大引のたびに新しくなっていないかを見て、新しければ写す。
+収集と通知が済んでから行う（ここで失敗しても今日の収集・分析には響かない）。触ってよいのはこの1ファイルだけ。
+
+1. `Artifact` ツールの action "read" で `https://claude.ai/artifact/PhRMsawJzz7LrUXHYLxh2k` を、path "engine/patterns.json"・
+   out_dir "/tmp/n225" で読む。読めなければ「225の形の写し: 読めず」と報告に書いて終わる（ページは触らない）。
+2. 新しいかを確かめ、新しければ写してコミットし、main に push する:
+
+```bash
+git fetch -q origin main && git reset -q --hard origin/main
+NEW=$(ls /tmp/n225/engine/patterns.json /tmp/n225/patterns.json 2>/dev/null | head -1)
+python3 - "$NEW" <<'PY' || exit 0
+import json, sys
+new = json.load(open(sys.argv[1], encoding="utf-8"))
+old = json.load(open("dashboard/n225/patterns.json", encoding="utf-8"))
+assert isinstance(new.get("adopted"), list) and new["adopted"] and new.get("updated_at"), "形の一覧の形が違う"
+if new["updated_at"] <= (old.get("updated_at") or ""):
+    print("225の形の写し: 変わりなし"); sys.exit(1)
+print(f"225の形の写し: {old.get('updated_at')} → {new['updated_at']}")
+PY
+cp "$NEW" dashboard/n225/patterns.json
+git add dashboard/n225/patterns.json
+test "$(git diff --cached --name-only)" = "dashboard/n225/patterns.json" || { git reset -q --hard origin/main; echo "写すファイル以外が入った。push しない"; exit 0; }
+git commit -q -m "225の形の一覧を写す（$(TZ=Asia/Tokyo date +%F)）"
+for i in 1 2 3 4; do git fetch -q origin main && git rebase -q origin/main && git push origin HEAD:main && break; sleep $((2 ** i)); done
+git fetch -q origin main
+if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+  # main に届かなかった（このセッションのブランチに置き換えられた）。そのブランチを main に戻し、次の合図を巻き込まない
+  git push --force origin "origin/main:refs/heads/claude/routine-taibike" || true
+  echo "225の形の写し: main に届かず見送り"
+fi
+```
+
+- 「変わりなし」「形が違う」「読めず」「見送り」は報告に1行書くだけ。通知は送り直さない。
+- `dashboard/n225/screen.py`（エンジン）や、ほかのファイルは写さない。main に force push しない。
+
 ---
 
 ## STEP W: 週報（`{SLOT}` = `weekly`）
