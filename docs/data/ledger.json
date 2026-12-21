@@ -368,8 +368,8 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
-   "note_url": null,
+   "notes": "引け後の15:31に、通期経常を2.0%上方修正し、期末配当を54.27円に増額した（開示）。反応は翌営業日に出る。",
+   "note_url": "https://finance.yahoo.co.jp/news/detail/e90fd2c21830db809e93949b68b6a8a84c52540a",
    "tracked_by": "日足"
   },
   {
@@ -10085,7 +10085,7 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
+   "notes": "朝8:45に中間決算短信を開示し、+3.0%上がった。銀行業は+1.7%と上位に入り、同業の三菱UFJ、三井住友も上がった。個別の材料は要約に無く、業種ぐるみの動き。",
    "note_url": null,
    "tracked_by": "日足"
   },
@@ -10114,8 +10114,8 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
-   "note_url": null,
+   "notes": "引け後に期末配当を3円から4円へ増額修正した（開示）。反応は翌営業日に出る。",
+   "note_url": "https://finance.yahoo.co.jp/news/detail/c1ee95b077381e395dcbc13923cda06c1edd16f9",
    "tracked_by": "日足"
   }
  ],
