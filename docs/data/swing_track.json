@@ -2656,9 +2656,9 @@
 "filled": true,
 "in": "2026-12-11",
 "entry": 1740.5,
-"days": 6,
+"days": 7,
 "open": true,
-"last": 1719.5
+"last": 1725.0
 },
 {
 "asof": "2026-12-11",
@@ -2831,14 +2831,16 @@
 "name": "アステラス",
 "limit": 2690,
 "stop": 2452.62,
-"done": false,
+"done": true,
 "earn": "none",
 "filled": true,
 "in": "2026-12-16",
 "entry": 2690.38,
-"days": 3,
-"open": true,
-"last": 2678.5
+"days": 4,
+"out": "2026-12-21",
+"exit": 2695.76,
+"why": "sell",
+"ret": 0.1
 },
 {
 "asof": "2026-12-15",
@@ -2958,9 +2960,9 @@
 "filled": true,
 "in": "2026-12-18",
 "entry": 6701.75,
-"days": 1,
+"days": 2,
 "open": true,
-"last": 6787.0
+"last": 6861.0
 },
 {
 "asof": "2026-12-18",
@@ -2968,8 +2970,9 @@
 "name": "電通グループ",
 "limit": 3315,
 "stop": 3020,
-"done": false,
-"earn": "mixed"
+"done": true,
+"earn": "mixed",
+"filled": false
 },
 {
 "asof": "2026-12-18",
@@ -2977,8 +2980,9 @@
 "name": "武田",
 "limit": 6690,
 "stop": 6110,
-"done": false,
-"earn": "none"
+"done": true,
+"earn": "none",
+"filled": false
 },
 {
 "asof": "2026-12-18",
@@ -2986,50 +2990,99 @@
 "name": "良品計画",
 "limit": 4520,
 "stop": 4050,
-"done": false,
-"earn": "up"
+"done": true,
+"earn": "up",
+"filled": false
 },
 {
 "asof": "2026-12-18",
 "code": "2702",
 "name": "日本マクドナルドホールディングス",
 "limit": 9430,
-"stop": 8610,
+"stop": 8623.75,
 "done": false,
-"earn": "up"
+"earn": "up",
+"filled": true,
+"in": "2026-12-21",
+"entry": 9434.82,
+"days": 1,
+"open": true,
+"last": 9575.0
 },
 {
 "asof": "2026-12-18",
 "code": "2502",
 "name": "アサヒ",
 "limit": 1773,
-"stop": 1662,
+"stop": 1663.12,
+"done": false,
+"earn": "up",
+"filled": true,
+"in": "2026-12-21",
+"entry": 1773.16,
+"days": 1,
+"open": true,
+"last": 1778.5
+},
+{
+"asof": "2026-12-21",
+"code": "7550",
+"name": "ゼンショーホールディングス",
+"limit": 11390,
+"stop": 9970,
+"done": false,
+"earn": "mixed"
+},
+{
+"asof": "2026-12-21",
+"code": "3092",
+"name": "ＺＯＺＯ",
+"limit": 1137,
+"stop": 1045,
+"done": false,
+"earn": "none"
+},
+{
+"asof": "2026-12-21",
+"code": "4523",
+"name": "エーザイ",
+"limit": 5070,
+"stop": 4680,
+"done": false,
+"earn": "none"
+},
+{
+"asof": "2026-12-21",
+"code": "2502",
+"name": "アサヒ",
+"limit": 1761,
+"stop": 1656,
 "done": false,
 "earn": "up"
 }
 ],
 "stats": {
-"n": 91,
+"n": 92,
 "win": 78,
-"avg": -1.23,
-"med": 0.9,
+"avg": -1.22,
+"med": 0.89,
 "pf": 0.56,
-"avg_win": 2.05,
+"avg_win": 2.02,
 "avg_loss": -12.87,
 "worst": -25.95,
 "days": 4.2,
-"d2": 19,
-"per_day": -0.3,
+"d2": 18,
+"per_day": -0.29,
 "stops": 14,
 "sells": 78,
 "times": 8,
-"small": 22,
+"small": 23,
 "big_loss": 20,
 "fill": 40,
-"open": 3,
-"open_avg": -0.13,
-"open_up": 1,
-"issued": 239,
+"open": 4,
+"open_avg": 0.82,
+"open_up": 3,
+"issued": 243,
 "since": "2026-09-25"
 },
 "mid": {
@@ -3743,9 +3796,9 @@
 "filled": true,
 "in": "2026-10-29",
 "entry": 3512.93,
-"days": 35,
+"days": 36,
 "open": true,
-"last": 4094.0
+"last": 4080.0
 },
 {
 "asof": "2026-10-29",
@@ -4001,9 +4054,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 20030.0,
-"days": 30,
+"days": 31,
 "open": true,
-"last": 25000.0
+"last": 24990.0
 },
 {
 "asof": "2026-11-05",
@@ -4017,9 +4070,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 4340.0,
-"days": 30,
+"days": 31,
 "open": true,
-"last": 5080.0
+"last": 5850.0
 },
 {
 "asof": "2026-11-05",
@@ -4033,9 +4086,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 6970.0,
-"days": 30,
+"days": 31,
 "open": true,
-"last": 9180.0
+"last": 9210.0
 },
 {
 "asof": "2026-11-05",
@@ -4049,9 +4102,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 25485.0,
-"days": 30,
+"days": 31,
 "open": true,
-"last": 29285.0
+"last": 29975.0
 },
 {
 "asof": "2026-11-05",
@@ -4065,9 +4118,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 4165.0,
-"days": 30,
+"days": 31,
 "open": true,
-"last": 4544.0
+"last": 4622.0
 },
 {
 "asof": "2026-11-05",
@@ -4364,9 +4417,9 @@
 "filled": true,
 "in": "2026-11-20",
 "entry": 4147.36,
-"days": 20,
+"days": 21,
 "open": true,
-"last": 4544.0
+"last": 4622.0
 },
 {
 "asof": "2026-11-19",
@@ -4380,9 +4433,9 @@
 "filled": true,
 "in": "2026-11-20",
 "entry": 6452.0,
-"days": 20,
+"days": 21,
 "open": true,
-"last": 6635.0
+"last": 6784.0
 },
 {
 "asof": "2026-11-19",
@@ -4620,9 +4673,9 @@
 "filled": true,
 "in": "2026-12-16",
 "entry": 2978.32,
-"days": 3,
+"days": 4,
 "open": true,
-"last": 3055.0
+"last": 3139.0
 },
 {
 "asof": "2026-12-16",
@@ -4677,7 +4730,7 @@
 "big_loss": 56,
 "fill": 46,
 "open": 10,
-"open_avg": 12.76,
+"open_avg": 15.69,
 "open_up": 9,
 "issued": 116,
 "since": "2026-10-01"

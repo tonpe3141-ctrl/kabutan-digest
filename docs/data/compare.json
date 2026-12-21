@@ -15,9 +15,9 @@
 "exit": "s10_10",
 "src": "page",
 "own": {
-"ret": -0.83,
-"days": 6,
-"closed": false
+"ret": 1.99,
+"days": 7,
+"closed": true
 }
 },
 {
@@ -47,8 +47,8 @@
 "exit": "fixed5",
 "src": "page",
 "own": {
-"ret": 4.37,
-"days": 2,
+"ret": 6.33,
+"days": 3,
 "closed": false
 }
 },
@@ -63,8 +63,8 @@
 "exit": "s10_10",
 "src": "page",
 "own": {
-"ret": 0.65,
-"days": 2,
+"ret": 3.29,
+"days": 3,
 "closed": false
 }
 },
@@ -95,8 +95,8 @@
 "exit": "s10_10",
 "src": "page",
 "own": {
-"ret": 3.29,
-"days": 2,
+"ret": 3.93,
+"days": 3,
 "closed": false
 }
 },
@@ -111,8 +111,8 @@
 "exit": "s10_10",
 "src": "page",
 "own": {
-"ret": 1.65,
-"days": 1,
+"ret": 1.23,
+"days": 2,
 "closed": false
 }
 },
@@ -128,8 +128,8 @@
 "asof": "2026-12-18",
 "src": "engine",
 "own": {
-"ret": 0.0,
-"days": 0,
+"ret": -0.15,
+"days": 1,
 "closed": false
 }
 },
@@ -145,8 +145,8 @@
 "asof": "2026-12-18",
 "src": "engine",
 "own": {
-"ret": 0.0,
-"days": 0,
+"ret": 1.09,
+"days": 1,
 "closed": false
 }
 },
@@ -162,8 +162,8 @@
 "asof": "2026-12-18",
 "src": "engine",
 "own": {
-"ret": 0.0,
-"days": 0,
+"ret": 2.84,
+"days": 1,
 "closed": false
 }
 },
@@ -179,8 +179,8 @@
 "asof": "2026-12-18",
 "src": "engine",
 "own": {
-"ret": 0.0,
-"days": 0,
+"ret": 2.01,
+"days": 1,
 "closed": false
 }
 },
@@ -196,8 +196,8 @@
 "asof": "2026-12-18",
 "src": "engine",
 "own": {
-"ret": 0.0,
-"days": 0,
+"ret": 1.87,
+"days": 1,
 "closed": false
 }
 },
@@ -213,8 +213,8 @@
 "asof": "2026-12-18",
 "src": "engine",
 "own": {
-"ret": 0.0,
-"days": 0,
+"ret": -0.41,
+"days": 1,
 "closed": false
 }
 },
@@ -230,6 +230,91 @@
 "asof": "2026-12-18",
 "src": "engine",
 "own": {
+"ret": 0.33,
+"days": 1,
+"closed": false
+}
+},
+{
+"code": "4502",
+"name": "武田",
+"term": "mid",
+"pattern": "Ma3b274",
+"pattern_name": "調整明けの反転",
+"close": 6861.0,
+"rank": 1,
+"exit": "fixed20",
+"asof": "2026-12-21",
+"src": "engine",
+"own": {
+"ret": 0.0,
+"days": 0,
+"closed": false
+}
+},
+{
+"code": "9983",
+"name": "ファストリ",
+"term": "mid",
+"pattern": "Ma3b274",
+"pattern_name": "調整明けの反転",
+"close": 77580.0,
+"rank": 2,
+"exit": "fixed20",
+"asof": "2026-12-21",
+"src": "engine",
+"own": {
+"ret": 0.0,
+"days": 0,
+"closed": false
+}
+},
+{
+"code": "4911",
+"name": "資生堂",
+"term": "mid",
+"pattern": "Ma3b274",
+"pattern_name": "調整明けの反転",
+"close": 4112.0,
+"rank": 3,
+"exit": "fixed20",
+"asof": "2026-12-21",
+"src": "engine",
+"own": {
+"ret": 0.0,
+"days": 0,
+"closed": false
+}
+},
+{
+"code": "9434",
+"name": "ＳＢ",
+"term": "mid",
+"pattern": "M53e132",
+"pattern_name": "GC後の初押し",
+"close": 249.2,
+"rank": 4,
+"exit": "fixed10",
+"asof": "2026-12-21",
+"src": "engine",
+"own": {
+"ret": 0.0,
+"days": 0,
+"closed": false
+}
+},
+{
+"code": "9697",
+"name": "カプコン",
+"term": "mid",
+"pattern": "M53e132",
+"pattern_name": "GC後の初押し",
+"close": 4659.0,
+"rank": 5,
+"exit": "fixed10",
+"asof": "2026-12-21",
+"src": "engine",
+"own": {
 "ret": 0.0,
 "days": 0,
 "closed": false
@@ -242,7 +327,7 @@
 ],
 "patterns_updated_at": "2026-12-19T10:44:22+09:00",
 "updated_at": "2026-12-21",
-"last_bar": "2026-12-18",
+"last_bar": "2026-12-21",
 "horizons": [
 5,
 10
@@ -250,38 +335,38 @@
 "cost": 0.1,
 "summary": {
 "oshime": {
-"issued": 44,
-"days": 7,
-"short": 32,
+"issued": 48,
+"days": 8,
+"short": 36,
 "mid": 12,
 "h5": {
-"n": 14,
-"win": 21,
-"avg": -0.46,
-"med": -0.9,
-"worst": -4.52,
-"excess": -1.6,
-"pending": 30
+"n": 20,
+"win": 35,
+"avg": 0.66,
+"med": -0.79,
+"worst": -4.97,
+"excess": -0.91,
+"pending": 28
 },
 "h10": {
 "n": 0,
-"pending": 44
+"pending": 48
 },
 "own": {
-"n": 8,
-"win": 75,
-"avg": 0.22,
-"med": 0.28,
+"n": 9,
+"win": 78,
+"avg": 0.21,
+"med": 0.1,
 "worst": -4.01,
-"fill": 31,
-"open": 4
+"fill": 32,
+"open": 5
 }
 },
 "n225": {
-"issued": 14,
-"days": 7,
+"issued": 19,
+"days": 8,
 "short": 9,
-"mid": 5,
+"mid": 10,
 "h5": {
 "n": 2,
 "win": 50,
@@ -289,19 +374,19 @@
 "med": -0.16,
 "worst": -0.96,
 "excess": -1.38,
-"pending": 12
+"pending": 17
 },
 "h10": {
 "n": 0,
-"pending": 14
+"pending": 19
 },
 "own": {
-"n": 2,
+"n": 3,
 "win": 100,
-"avg": 6.96,
-"med": 6.96,
-"worst": 5.85,
-"open": 12
+"avg": 5.3,
+"med": 5.85,
+"worst": 1.99,
+"open": 16
 }
 },
 "overlap": 6
@@ -410,42 +495,42 @@
 "asof": "2026-12-14",
 "code": "7550",
 "term": "short",
-"r5": null,
+"r5": -4.97,
 "r10": null
 },
 {
 "asof": "2026-12-14",
 "code": "8766",
 "term": "short",
-"r5": null,
+"r5": 2.76,
 "r10": null
 },
 {
 "asof": "2026-12-14",
 "code": "8795",
 "term": "short",
-"r5": null,
+"r5": 1.86,
 "r10": null
 },
 {
 "asof": "2026-12-14",
 "code": "3697",
 "term": "short",
-"r5": null,
+"r5": 14.88,
 "r10": null
 },
 {
 "asof": "2026-12-14",
 "code": "2702",
 "term": "short",
-"r5": null,
+"r5": -2.42,
 "r10": null
 },
 {
 "asof": "2026-12-14",
 "code": "2737",
 "term": "mid",
-"r5": null,
+"r5": 7.48,
 "r10": null
 },
 {
@@ -615,6 +700,34 @@
 "term": "short",
 "r5": null,
 "r10": null
+},
+{
+"asof": "2026-12-21",
+"code": "7550",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-21",
+"code": "3092",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-21",
+"code": "4523",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-21",
+"code": "2502",
+"term": "short",
+"r5": null,
+"r10": null
 }
 ],
 "n225": [
@@ -712,6 +825,41 @@
 {
 "asof": "2026-12-18",
 "code": "3086",
+"term": "mid",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-21",
+"code": "4502",
+"term": "mid",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-21",
+"code": "9983",
+"term": "mid",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-21",
+"code": "4911",
+"term": "mid",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-21",
+"code": "9434",
+"term": "mid",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-21",
+"code": "9697",
 "term": "mid",
 "r5": null,
 "r10": null
