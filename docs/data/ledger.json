@@ -969,8 +969,8 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
-   "note_url": null,
+   "notes": "後場13:00に通期経常を9億円から13億円へ上方修正し、21期ぶりの最高益見通しとした（決算速報）。出来高が急増して+10.9%と上がった。",
+   "note_url": "https://finance.yahoo.co.jp/news/detail/a1965feeb4102894e93131617e9e5c09ee74490a",
    "tracked_by": "日足"
   },
   {
@@ -3218,7 +3218,7 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
+   "notes": "年初来高値のあと、今日は-1.8%と反落した（前日は+19.1%）。置き去りの側に入った。個別の材料は要約に無く、記事での裏付けなし。",
    "note_url": null,
    "tracked_by": "日足"
   },
