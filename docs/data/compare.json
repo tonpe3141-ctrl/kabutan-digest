@@ -47,8 +47,8 @@
 "exit": "fixed5",
 "src": "page",
 "own": {
-"ret": 6.33,
-"days": 3,
+"ret": 7.98,
+"days": 4,
 "closed": false
 }
 },
@@ -63,8 +63,8 @@
 "exit": "s10_10",
 "src": "page",
 "own": {
-"ret": 3.29,
-"days": 3,
+"ret": 3.22,
+"days": 4,
 "closed": false
 }
 },
@@ -95,9 +95,9 @@
 "exit": "s10_10",
 "src": "page",
 "own": {
-"ret": 3.93,
-"days": 3,
-"closed": false
+"ret": 3.65,
+"days": 4,
+"closed": true
 }
 },
 {
@@ -111,8 +111,8 @@
 "exit": "s10_10",
 "src": "page",
 "own": {
-"ret": 1.23,
-"days": 2,
+"ret": 2.22,
+"days": 3,
 "closed": false
 }
 },
@@ -128,8 +128,8 @@
 "asof": "2026-12-18",
 "src": "engine",
 "own": {
-"ret": -0.15,
-"days": 1,
+"ret": 0.87,
+"days": 2,
 "closed": false
 }
 },
@@ -145,8 +145,8 @@
 "asof": "2026-12-18",
 "src": "engine",
 "own": {
-"ret": 1.09,
-"days": 1,
+"ret": 3.04,
+"days": 2,
 "closed": false
 }
 },
@@ -162,8 +162,8 @@
 "asof": "2026-12-18",
 "src": "engine",
 "own": {
-"ret": 2.84,
-"days": 1,
+"ret": 4.26,
+"days": 2,
 "closed": false
 }
 },
@@ -179,8 +179,8 @@
 "asof": "2026-12-18",
 "src": "engine",
 "own": {
-"ret": 2.01,
-"days": 1,
+"ret": 3.32,
+"days": 2,
 "closed": false
 }
 },
@@ -196,8 +196,8 @@
 "asof": "2026-12-18",
 "src": "engine",
 "own": {
-"ret": 1.87,
-"days": 1,
+"ret": 3.42,
+"days": 2,
 "closed": false
 }
 },
@@ -213,8 +213,8 @@
 "asof": "2026-12-18",
 "src": "engine",
 "own": {
-"ret": -0.41,
-"days": 1,
+"ret": 0.56,
+"days": 2,
 "closed": false
 }
 },
@@ -230,8 +230,8 @@
 "asof": "2026-12-18",
 "src": "engine",
 "own": {
-"ret": 0.33,
-"days": 1,
+"ret": 0.27,
+"days": 2,
 "closed": false
 }
 },
@@ -247,8 +247,8 @@
 "asof": "2026-12-21",
 "src": "engine",
 "own": {
-"ret": 0.0,
-"days": 0,
+"ret": 1.92,
+"days": 1,
 "closed": false
 }
 },
@@ -264,8 +264,8 @@
 "asof": "2026-12-21",
 "src": "engine",
 "own": {
-"ret": 0.0,
-"days": 0,
+"ret": -0.43,
+"days": 1,
 "closed": false
 }
 },
@@ -281,8 +281,8 @@
 "asof": "2026-12-21",
 "src": "engine",
 "own": {
-"ret": 0.0,
-"days": 0,
+"ret": -0.07,
+"days": 1,
 "closed": false
 }
 },
@@ -298,8 +298,8 @@
 "asof": "2026-12-21",
 "src": "engine",
 "own": {
-"ret": 0.0,
-"days": 0,
+"ret": 0.88,
+"days": 1,
 "closed": false
 }
 },
@@ -315,6 +315,91 @@
 "asof": "2026-12-21",
 "src": "engine",
 "own": {
+"ret": 0.67,
+"days": 1,
+"closed": false
+}
+},
+{
+"code": "4506",
+"name": "住友ファーマ",
+"term": "mid",
+"pattern": "Ma3b274",
+"pattern_name": "調整明けの反転",
+"close": 1838.0,
+"rank": 1,
+"exit": "fixed20",
+"asof": "2026-12-22",
+"src": "engine",
+"own": {
+"ret": 0.0,
+"days": 0,
+"closed": false
+}
+},
+{
+"code": "4523",
+"name": "エーザイ",
+"term": "mid",
+"pattern": "Ma3b274",
+"pattern_name": "調整明けの反転",
+"close": 5254.0,
+"rank": 2,
+"exit": "fixed20",
+"asof": "2026-12-22",
+"src": "engine",
+"own": {
+"ret": 0.0,
+"days": 0,
+"closed": false
+}
+},
+{
+"code": "4578",
+"name": "大塚ＨＤ",
+"term": "mid",
+"pattern": "Ma3b274",
+"pattern_name": "調整明けの反転",
+"close": 12410.0,
+"rank": 3,
+"exit": "fixed20",
+"asof": "2026-12-22",
+"src": "engine",
+"own": {
+"ret": 0.0,
+"days": 0,
+"closed": false
+}
+},
+{
+"code": "4661",
+"name": "ＯＬＣ",
+"term": "mid",
+"pattern": "Ma3b274",
+"pattern_name": "調整明けの反転",
+"close": 3544.0,
+"rank": 4,
+"exit": "fixed20",
+"asof": "2026-12-22",
+"src": "engine",
+"own": {
+"ret": 0.0,
+"days": 0,
+"closed": false
+}
+},
+{
+"code": "9434",
+"name": "ＳＢ",
+"term": "mid",
+"pattern": "M53e132",
+"pattern_name": "GC後の初押し",
+"close": 251.4,
+"rank": 5,
+"exit": "fixed10",
+"asof": "2026-12-22",
+"src": "engine",
+"own": {
 "ret": 0.0,
 "days": 0,
 "closed": false
@@ -327,7 +412,7 @@
 ],
 "patterns_updated_at": "2026-12-19T10:44:22+09:00",
 "updated_at": "2026-12-22",
-"last_bar": "2026-12-21",
+"last_bar": "2026-12-22",
 "horizons": [
 5,
 10
@@ -335,38 +420,38 @@
 "cost": 0.1,
 "summary": {
 "oshime": {
-"issued": 48,
-"days": 8,
-"short": 36,
+"issued": 51,
+"days": 9,
+"short": 39,
 "mid": 12,
 "h5": {
-"n": 20,
-"win": 35,
-"avg": 0.66,
-"med": -0.79,
+"n": 26,
+"win": 42,
+"avg": 1.35,
+"med": -0.32,
 "worst": -4.97,
-"excess": -0.91,
-"pending": 28
+"excess": -0.92,
+"pending": 25
 },
 "h10": {
 "n": 0,
-"pending": 48
+"pending": 51
 },
 "own": {
-"n": 9,
-"win": 78,
-"avg": 0.21,
-"med": 0.1,
+"n": 13,
+"win": 85,
+"avg": 0.61,
+"med": 0.47,
 "worst": -4.01,
-"fill": 32,
-"open": 5
+"fill": 31,
+"open": 2
 }
 },
 "n225": {
-"issued": 19,
-"days": 8,
+"issued": 24,
+"days": 9,
 "short": 9,
-"mid": 10,
+"mid": 15,
 "h5": {
 "n": 2,
 "win": 50,
@@ -374,19 +459,19 @@
 "med": -0.16,
 "worst": -0.96,
 "excess": -1.38,
-"pending": 17
+"pending": 22
 },
 "h10": {
 "n": 0,
-"pending": 19
+"pending": 24
 },
 "own": {
-"n": 3,
+"n": 4,
 "win": 100,
-"avg": 5.3,
-"med": 5.85,
+"avg": 4.89,
+"med": 4.75,
 "worst": 1.99,
-"open": 16
+"open": 20
 }
 },
 "overlap": 6
@@ -537,42 +622,42 @@
 "asof": "2026-12-15",
 "code": "9843",
 "term": "short",
-"r5": null,
+"r5": -0.22,
 "r10": null
 },
 {
 "asof": "2026-12-15",
 "code": "8766",
 "term": "short",
-"r5": null,
+"r5": 8.39,
 "r10": null
 },
 {
 "asof": "2026-12-15",
 "code": "8725",
 "term": "short",
-"r5": null,
+"r5": 5.94,
 "r10": null
 },
 {
 "asof": "2026-12-15",
 "code": "4503",
 "term": "short",
-"r5": null,
+"r5": -0.51,
 "r10": null
 },
 {
 "asof": "2026-12-15",
 "code": "8058",
 "term": "short",
-"r5": null,
+"r5": 2.03,
 "r10": null
 },
 {
 "asof": "2026-12-15",
 "code": "9107",
 "term": "mid",
-"r5": null,
+"r5": 6.28,
 "r10": null
 },
 {
@@ -728,6 +813,27 @@
 "term": "short",
 "r5": null,
 "r10": null
+},
+{
+"asof": "2026-12-22",
+"code": "3092",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-22",
+"code": "9843",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-22",
+"code": "4588",
+"term": "short",
+"r5": null,
+"r10": null
 }
 ],
 "n225": [
@@ -860,6 +966,41 @@
 {
 "asof": "2026-12-21",
 "code": "9697",
+"term": "mid",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-22",
+"code": "4506",
+"term": "mid",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-22",
+"code": "4523",
+"term": "mid",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-22",
+"code": "4578",
+"term": "mid",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-22",
+"code": "4661",
+"term": "mid",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-22",
+"code": "9434",
 "term": "mid",
 "r5": null,
 "r10": null
