@@ -3053,9 +3053,9 @@
 "filled": true,
 "in": "2026-12-22",
 "entry": 1137.21,
-"days": 1,
+"days": 2,
 "open": true,
-"last": 1134.0
+"last": 1130.0
 },
 {
 "asof": "2026-12-21",
@@ -3083,8 +3083,9 @@
 "name": "ＺＯＺＯ",
 "limit": 1118,
 "stop": 1026,
-"done": false,
-"earn": "none"
+"done": true,
+"earn": "none",
+"filled": false
 },
 {
 "asof": "2026-12-22",
@@ -3100,9 +3101,33 @@
 "code": "4588",
 "name": "オンコリスバイオファーマ",
 "limit": 7730,
-"stop": 5120,
+"stop": 5125.0,
+"done": false,
+"earn": "mixed",
+"filled": true,
+"in": "2026-12-23",
+"entry": 7735.0,
+"days": 1,
+"open": true,
+"last": 6670.0
+},
+{
+"asof": "2026-12-23",
+"code": "4588",
+"name": "オンコリスバイオファーマ",
+"limit": 6220,
+"stop": 3540,
 "done": false,
 "earn": "mixed"
+},
+{
+"asof": "2026-12-23",
+"code": "2503",
+"name": "キリンＨＤ",
+"limit": 2950,
+"stop": 2745,
+"done": false,
+"earn": "none"
 }
 ],
 "stats": {
@@ -3123,10 +3148,10 @@
 "small": 23,
 "big_loss": 19,
 "fill": 40,
-"open": 1,
-"open_avg": -0.28,
+"open": 2,
+"open_avg": -7.2,
 "open_up": 0,
-"issued": 246,
+"issued": 248,
 "since": "2026-09-25"
 },
 "mid": {
@@ -3840,9 +3865,9 @@
 "filled": true,
 "in": "2026-10-29",
 "entry": 3512.93,
-"days": 37,
+"days": 38,
 "open": true,
-"last": 4200.0
+"last": 4158.0
 },
 {
 "asof": "2026-10-29",
@@ -4098,9 +4123,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 20030.0,
-"days": 32,
+"days": 33,
 "open": true,
-"last": 24490.0
+"last": 24650.0
 },
 {
 "asof": "2026-11-05",
@@ -4114,9 +4139,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 4340.0,
-"days": 32,
+"days": 33,
 "open": true,
-"last": 5870.0
+"last": 5910.0
 },
 {
 "asof": "2026-11-05",
@@ -4130,9 +4155,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 6970.0,
-"days": 32,
+"days": 33,
 "open": true,
-"last": 8710.0
+"last": 8690.0
 },
 {
 "asof": "2026-11-05",
@@ -4146,9 +4171,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 25485.0,
-"days": 32,
+"days": 33,
 "open": true,
-"last": 28885.0
+"last": 27155.0
 },
 {
 "asof": "2026-11-05",
@@ -4477,9 +4502,9 @@
 "filled": true,
 "in": "2026-11-20",
 "entry": 6452.0,
-"days": 22,
+"days": 23,
 "open": true,
-"last": 6900.0
+"last": 6979.0
 },
 {
 "asof": "2026-11-19",
@@ -4717,9 +4742,9 @@
 "filled": true,
 "in": "2026-12-16",
 "entry": 2978.32,
-"days": 5,
+"days": 6,
 "open": true,
-"last": 3185.0
+"last": 3241.0
 },
 {
 "asof": "2026-12-16",
@@ -4774,7 +4799,7 @@
 "big_loss": 56,
 "fill": 46,
 "open": 10,
-"open_avg": 15.08,
+"open_avg": 14.74,
 "open_up": 9,
 "issued": 116,
 "since": "2026-10-01"
