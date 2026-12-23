@@ -264,8 +264,8 @@
 "asof": "2026-12-21",
 "src": "engine",
 "own": {
-"ret": -0.43,
-"days": 1,
+"ret": -1.68,
+"days": 2,
 "closed": false
 }
 },
@@ -383,8 +383,8 @@
 "asof": "2026-12-22",
 "src": "engine",
 "own": {
-"ret": 0.0,
-"days": 0,
+"ret": -1.13,
+"days": 1,
 "closed": false
 }
 },
@@ -421,22 +421,22 @@
 "cost": 0.1,
 "summary": {
 "oshime": {
-"issued": 53,
+"issued": 54,
 "days": 10,
-"short": 41,
+"short": 42,
 "mid": 12,
 "h5": {
-"n": 31,
-"win": 52,
-"avg": 2.13,
-"med": 0.63,
+"n": 34,
+"win": 50,
+"avg": 1.91,
+"med": 0.24,
 "worst": -4.97,
-"excess": -0.28,
-"pending": 22
+"excess": -0.55,
+"pending": 20
 },
 "h10": {
 "n": 0,
-"pending": 53
+"pending": 54
 },
 "own": {
 "n": 13,
@@ -444,7 +444,7 @@
 "avg": 0.61,
 "med": 0.47,
 "worst": -4.01,
-"fill": 32,
+"fill": 31,
 "open": 3
 }
 },
@@ -459,7 +459,7 @@
 "avg": 3.33,
 "med": 1.81,
 "worst": -0.96,
-"excess": 0.81,
+"excess": 0.88,
 "pending": 18
 },
 "h10": {
@@ -665,7 +665,7 @@
 "asof": "2026-12-16",
 "code": "4324",
 "term": "short",
-"r5": null,
+"r5": 1.16,
 "r10": null
 },
 {
@@ -679,14 +679,14 @@
 "asof": "2026-12-16",
 "code": "4661",
 "term": "short",
-"r5": null,
+"r5": -0.21,
 "r10": null
 },
 {
 "asof": "2026-12-16",
 "code": "9843",
 "term": "short",
-"r5": null,
+"r5": -2.23,
 "r10": null
 },
 {
@@ -846,6 +846,13 @@
 {
 "asof": "2026-12-23",
 "code": "2503",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-23",
+"code": "9843",
 "term": "short",
 "r5": null,
 "r10": null

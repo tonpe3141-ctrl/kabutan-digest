@@ -3093,8 +3093,9 @@
 "name": "ニトリＨＤ",
 "limit": 3230,
 "stop": 2900,
-"done": false,
-"earn": "up"
+"done": true,
+"earn": "up",
+"filled": false
 },
 {
 "asof": "2026-12-22",
@@ -3128,6 +3129,15 @@
 "stop": 2745,
 "done": false,
 "earn": "none"
+},
+{
+"asof": "2026-12-23",
+"code": "9843",
+"name": "ニトリＨＤ",
+"limit": 3200,
+"stop": 2878,
+"done": false,
+"earn": "up"
 }
 ],
 "stats": {
@@ -3151,7 +3161,7 @@
 "open": 2,
 "open_avg": -7.2,
 "open_up": 0,
-"issued": 248,
+"issued": 249,
 "since": "2026-09-25"
 },
 "mid": {
@@ -4187,9 +4197,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 4165.0,
-"days": 32,
+"days": 33,
 "open": true,
-"last": 4636.0
+"last": 4603.0
 },
 {
 "asof": "2026-11-05",
@@ -4486,9 +4496,9 @@
 "filled": true,
 "in": "2026-11-20",
 "entry": 4147.36,
-"days": 22,
+"days": 23,
 "open": true,
-"last": 4636.0
+"last": 4603.0
 },
 {
 "asof": "2026-11-19",
@@ -4799,7 +4809,7 @@
 "big_loss": 56,
 "fill": 46,
 "open": 10,
-"open_avg": 14.74,
+"open_avg": 14.58,
 "open_up": 9,
 "issued": 116,
 "since": "2026-10-01"
