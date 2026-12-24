@@ -3053,9 +3053,9 @@
 "filled": true,
 "in": "2026-12-22",
 "entry": 1137.21,
-"days": 2,
+"days": 3,
 "open": true,
-"last": 1130.0
+"last": 1136.0
 },
 {
 "asof": "2026-12-21",
@@ -3108,18 +3108,24 @@
 "filled": true,
 "in": "2026-12-23",
 "entry": 7735.0,
-"days": 1,
+"days": 2,
 "open": true,
-"last": 6670.0
+"last": 5670.0
 },
 {
 "asof": "2026-12-23",
 "code": "4588",
 "name": "オンコリスバイオファーマ",
 "limit": 6220,
-"stop": 3540,
+"stop": 3093.57,
 "done": false,
-"earn": "mixed"
+"earn": "mixed",
+"filled": true,
+"in": "2026-12-24",
+"entry": 5770.0,
+"days": 1,
+"open": true,
+"last": 5670.0
 },
 {
 "asof": "2026-12-23",
@@ -3127,8 +3133,9 @@
 "name": "キリンＨＤ",
 "limit": 2950,
 "stop": 2745,
-"done": false,
-"earn": "none"
+"done": true,
+"earn": "none",
+"filled": false
 },
 {
 "asof": "2026-12-23",
@@ -3136,8 +3143,27 @@
 "name": "ニトリＨＤ",
 "limit": 3200,
 "stop": 2878,
+"done": true,
+"earn": "up",
+"filled": false
+},
+{
+"asof": "2026-12-24",
+"code": "4588",
+"name": "オンコリスバイオファーマ",
+"limit": 5220,
+"stop": 2569,
 "done": false,
-"earn": "up"
+"earn": "mixed"
+},
+{
+"asof": "2026-12-24",
+"code": "2503",
+"name": "キリンＨＤ",
+"limit": 2942,
+"stop": 2754,
+"done": false,
+"earn": "none"
 }
 ],
 "stats": {
@@ -3158,10 +3184,10 @@
 "small": 23,
 "big_loss": 19,
 "fill": 40,
-"open": 2,
-"open_avg": -7.2,
+"open": 3,
+"open_avg": -9.51,
 "open_up": 0,
-"issued": 249,
+"issued": 251,
 "since": "2026-09-25"
 },
 "mid": {
@@ -3875,9 +3901,9 @@
 "filled": true,
 "in": "2026-10-29",
 "entry": 3512.93,
-"days": 38,
+"days": 39,
 "open": true,
-"last": 4158.0
+"last": 4179.0
 },
 {
 "asof": "2026-10-29",
@@ -4133,9 +4159,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 20030.0,
-"days": 33,
+"days": 34,
 "open": true,
-"last": 24650.0
+"last": 24910.0
 },
 {
 "asof": "2026-11-05",
@@ -4149,9 +4175,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 4340.0,
-"days": 33,
+"days": 34,
 "open": true,
-"last": 5910.0
+"last": 6450.0
 },
 {
 "asof": "2026-11-05",
@@ -4165,9 +4191,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 6970.0,
-"days": 33,
+"days": 34,
 "open": true,
-"last": 8690.0
+"last": 8850.0
 },
 {
 "asof": "2026-11-05",
@@ -4181,9 +4207,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 25485.0,
-"days": 33,
+"days": 34,
 "open": true,
-"last": 27155.0
+"last": 27225.0
 },
 {
 "asof": "2026-11-05",
@@ -4197,9 +4223,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 4165.0,
-"days": 33,
+"days": 34,
 "open": true,
-"last": 4603.0
+"last": 4688.0
 },
 {
 "asof": "2026-11-05",
@@ -4496,9 +4522,9 @@
 "filled": true,
 "in": "2026-11-20",
 "entry": 4147.36,
-"days": 23,
+"days": 24,
 "open": true,
-"last": 4603.0
+"last": 4688.0
 },
 {
 "asof": "2026-11-19",
@@ -4512,9 +4538,9 @@
 "filled": true,
 "in": "2026-11-20",
 "entry": 6452.0,
-"days": 23,
+"days": 24,
 "open": true,
-"last": 6979.0
+"last": 6978.0
 },
 {
 "asof": "2026-11-19",
@@ -4752,9 +4778,9 @@
 "filled": true,
 "in": "2026-12-16",
 "entry": 2978.32,
-"days": 6,
+"days": 7,
 "open": true,
-"last": 3241.0
+"last": 3249.0
 },
 {
 "asof": "2026-12-16",
@@ -4809,7 +4835,7 @@
 "big_loss": 56,
 "fill": 46,
 "open": 10,
-"open_avg": 14.58,
+"open_avg": 16.71,
 "open_up": 9,
 "issued": 116,
 "since": "2026-10-01"
