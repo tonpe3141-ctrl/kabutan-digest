@@ -10311,8 +10311,8 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
-   "note_url": null,
+   "notes": "上期の大幅な増益と実質の増配を後場に発表し、急騰した。薄商いの中で数字がはっきりした決算に資金が集まった。",
+   "note_url": "https://finance.yahoo.co.jp/news/detail/0ec2369f516d0ac3b58b8624a99641db73a25470",
    "tracked_by": "日足"
   },
   {
@@ -10340,8 +10340,8 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
-   "note_url": null,
+   "notes": "今期の連結最終を2.1倍に上方修正した（引け後の開示）。中国のEC販売と国内の店舗の好調が理由で、反応は翌営業日。",
+   "note_url": "https://finance.yahoo.co.jp/news/detail/81c837d8343e3f23805e00acc209982fb2e0745c",
    "tracked_by": "日足"
   },
   {
@@ -10369,7 +10369,7 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
+   "notes": "場中に配当予想の修正を開示した。内容と材料は要約に無く、記事での裏付けなし。",
    "note_url": null,
    "tracked_by": "日足"
   },
@@ -10398,7 +10398,7 @@
     "x20": null
    },
    "status": "watching",
-   "notes": null,
+   "notes": "場中に配当予想の修正を開示した。内容と材料は要約に無く、記事での裏付けなし。",
    "note_url": null,
    "tracked_by": "日足"
   }
