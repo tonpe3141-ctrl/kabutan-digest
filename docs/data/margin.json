@@ -3198,14 +3198,6 @@
 "4052": {
 "hist": [
 {
-"date": "2026-06-19",
-"buy": 178300,
-"sell": 0,
-"buy_chg": -2700,
-"sell_chg": 0,
-"ratio": null
-},
-{
 "date": "2026-06-26",
 "buy": 175400,
 "sell": 0,
@@ -3404,9 +3396,17 @@
 "buy_chg": 8300,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 376700,
+"sell": 0,
+"buy_chg": -18400,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "2160": {
 "hist": [
@@ -63128,14 +63128,6 @@
 "4440": {
 "hist": [
 {
-"date": "2026-06-19",
-"buy": 136800,
-"sell": 6900,
-"buy_chg": -2100,
-"sell_chg": 100,
-"ratio": 19.83
-},
-{
 "date": "2026-06-26",
 "buy": 142700,
 "sell": 6800,
@@ -63334,9 +63326,17 @@
 "buy_chg": 5500,
 "sell_chg": -400,
 "ratio": 4.27
+},
+{
+"date": "2026-12-18",
+"buy": 166500,
+"sell": 38200,
+"buy_chg": 10500,
+"sell_chg": 1700,
+"ratio": 4.36
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "3042": {
 "hist": [
@@ -70692,14 +70692,6 @@
 "3927": {
 "hist": [
 {
-"date": "2026-06-19",
-"buy": 872000,
-"sell": 0,
-"buy_chg": -8300,
-"sell_chg": 0,
-"ratio": null
-},
-{
 "date": "2026-06-26",
 "buy": 863700,
 "sell": 0,
@@ -70898,9 +70890,17 @@
 "buy_chg": -30400,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 751700,
+"sell": 0,
+"buy_chg": 6200,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "6668": {
 "hist": [
@@ -71331,14 +71331,6 @@
 "4075": {
 "hist": [
 {
-"date": "2026-06-19",
-"buy": 122700,
-"sell": 0,
-"buy_chg": -26500,
-"sell_chg": 0,
-"ratio": null
-},
-{
 "date": "2026-06-26",
 "buy": 118600,
 "sell": 0,
@@ -71537,9 +71529,17 @@
 "buy_chg": -2500,
 "sell_chg": 300,
 "ratio": 496.33
+},
+{
+"date": "2026-12-18",
+"buy": 165600,
+"sell": 0,
+"buy_chg": 16700,
+"sell_chg": -300,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "4894": {
 "hist": [
@@ -75804,14 +75804,6 @@
 "6904": {
 "hist": [
 {
-"date": "2026-06-19",
-"buy": 144800,
-"sell": 0,
-"buy_chg": 2500,
-"sell_chg": 0,
-"ratio": null
-},
-{
 "date": "2026-06-26",
 "buy": 145300,
 "sell": 0,
@@ -76010,20 +76002,20 @@
 "buy_chg": -11700,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 426200,
+"sell": 0,
+"buy_chg": 200,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "476A": {
 "hist": [
-{
-"date": "2026-06-19",
-"buy": 87300,
-"sell": 0,
-"buy_chg": -1200,
-"sell_chg": 0,
-"ratio": null
-},
 {
 "date": "2026-06-26",
 "buy": 86700,
@@ -76223,9 +76215,17 @@
 "buy_chg": 3500,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 128900,
+"sell": 0,
+"buy_chg": 1600,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "3968": {
 "hist": [
@@ -77444,14 +77444,6 @@
 "4714": {
 "hist": [
 {
-"date": "2026-06-19",
-"buy": 1555700,
-"sell": 134600,
-"buy_chg": 23900,
-"sell_chg": -13800,
-"ratio": 11.56
-},
-{
 "date": "2026-06-26",
 "buy": 1369800,
 "sell": 182000,
@@ -77650,9 +77642,17 @@
 "buy_chg": -46700,
 "sell_chg": 0,
 "ratio": 56.83
+},
+{
+"date": "2026-12-18",
+"buy": 66100,
+"sell": 900,
+"buy_chg": -2100,
+"sell_chg": -300,
+"ratio": 73.44
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "7711": {
 "hist": [
@@ -79329,14 +79329,6 @@
 "4174": {
 "hist": [
 {
-"date": "2026-06-19",
-"buy": 170900,
-"sell": 0,
-"buy_chg": 27900,
-"sell_chg": -1700,
-"ratio": null
-},
-{
 "date": "2026-06-26",
 "buy": 205300,
 "sell": 0,
@@ -79535,9 +79527,17 @@
 "buy_chg": 17200,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 139300,
+"sell": 0,
+"buy_chg": -10100,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "7713": {
 "hist": [
@@ -80181,14 +80181,6 @@
 "4240": {
 "hist": [
 {
-"date": "2026-06-19",
-"buy": 353400,
-"sell": 0,
-"buy_chg": -17400,
-"sell_chg": 0,
-"ratio": null
-},
-{
 "date": "2026-06-26",
 "buy": 338000,
 "sell": 0,
@@ -80387,20 +80379,20 @@
 "buy_chg": 1600,
 "sell_chg": -700,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 319900,
+"sell": 0,
+"buy_chg": 11800,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "3753": {
 "hist": [
-{
-"date": "2026-06-19",
-"buy": 1091000,
-"sell": 0,
-"buy_chg": 246900,
-"sell_chg": 0,
-"ratio": null
-},
 {
 "date": "2026-06-26",
 "buy": 990400,
@@ -80600,9 +80592,17 @@
 "buy_chg": 9700,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 1040800,
+"sell": 0,
+"buy_chg": -68900,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "9348": {
 "hist": [
@@ -81632,14 +81632,6 @@
 "3967": {
 "hist": [
 {
-"date": "2026-06-19",
-"buy": 204000,
-"sell": 0,
-"buy_chg": -7900,
-"sell_chg": 0,
-"ratio": null
-},
-{
 "date": "2026-06-26",
 "buy": 207400,
 "sell": 0,
@@ -81838,9 +81830,17 @@
 "buy_chg": -4300,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 190400,
+"sell": 0,
+"buy_chg": -6700,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "3915": {
 "hist": [
@@ -82058,14 +82058,6 @@
 "4176": {
 "hist": [
 {
-"date": "2026-06-19",
-"buy": 1341000,
-"sell": 168000,
-"buy_chg": -14900,
-"sell_chg": -19500,
-"ratio": 7.98
-},
-{
 "date": "2026-06-26",
 "buy": 1359300,
 "sell": 162600,
@@ -82264,9 +82256,17 @@
 "buy_chg": 56200,
 "sell_chg": -39200,
 "ratio": 9.92
+},
+{
+"date": "2026-12-18",
+"buy": 1534800,
+"sell": 138300,
+"buy_chg": 62400,
+"sell_chg": -10100,
+"ratio": 11.1
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "5367": {
 "hist": [
@@ -82443,14 +82443,6 @@
 },
 "4446": {
 "hist": [
-{
-"date": "2026-06-19",
-"buy": 588900,
-"sell": 227000,
-"buy_chg": 13000,
-"sell_chg": -31600,
-"ratio": 2.59
-},
 {
 "date": "2026-06-26",
 "buy": 555200,
@@ -82650,9 +82642,17 @@
 "buy_chg": 13500,
 "sell_chg": -4300,
 "ratio": 5.88
+},
+{
+"date": "2026-12-18",
+"buy": 802700,
+"sell": 118100,
+"buy_chg": 32700,
+"sell_chg": -12800,
+"ratio": 6.8
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "6505": {
 "hist": [
@@ -84148,14 +84148,6 @@
 "4436": {
 "hist": [
 {
-"date": "2026-06-19",
-"buy": 791800,
-"sell": 116100,
-"buy_chg": 18300,
-"sell_chg": -2200,
-"ratio": 6.82
-},
-{
 "date": "2026-06-26",
 "buy": 779200,
 "sell": 101600,
@@ -84354,9 +84346,17 @@
 "buy_chg": -48200,
 "sell_chg": -6800,
 "ratio": 6.95
+},
+{
+"date": "2026-12-18",
+"buy": 690200,
+"sell": 105400,
+"buy_chg": -8600,
+"sell_chg": 4900,
+"ratio": 6.55
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "6255": {
 "hist": [
@@ -87625,14 +87625,6 @@
 "173A": {
 "hist": [
 {
-"date": "2026-06-19",
-"buy": 43900,
-"sell": 0,
-"buy_chg": -3500,
-"sell_chg": 0,
-"ratio": null
-},
-{
 "date": "2026-06-26",
 "buy": 43000,
 "sell": 0,
@@ -87831,9 +87823,17 @@
 "buy_chg": -1800,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 59000,
+"sell": 0,
+"buy_chg": -3600,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "9227": {
 "hist": [
@@ -88051,14 +88051,6 @@
 "4875": {
 "hist": [
 {
-"date": "2026-06-19",
-"buy": 113000,
-"sell": 0,
-"buy_chg": 9000,
-"sell_chg": 0,
-"ratio": null
-},
-{
 "date": "2026-06-26",
 "buy": 111000,
 "sell": 0,
@@ -88257,28 +88249,20 @@
 "buy_chg": -1000,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 75700,
+"sell": 0,
+"buy_chg": 3400,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "8746": {
 "hist": [
-{
-"date": "2026-06-12",
-"buy": 3093600,
-"sell": 0,
-"buy_chg": 449200,
-"sell_chg": -9600,
-"ratio": null
-},
-{
-"date": "2026-06-19",
-"buy": 2948300,
-"sell": 0,
-"buy_chg": -145300,
-"sell_chg": 0,
-"ratio": null
-},
 {
 "date": "2026-06-26",
 "buy": 2182200,
@@ -88470,9 +88454,25 @@
 "buy_chg": -80300,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-11",
+"buy": 1126400,
+"sell": 0,
+"buy_chg": -46800,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 1142800,
+"sell": 0,
+"buy_chg": 16400,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-11"
+"fetched": "2026-12-25"
 },
 "7133": {
 "hist": [
@@ -90306,14 +90306,6 @@
 "6832": {
 "hist": [
 {
-"date": "2026-06-19",
-"buy": 115500,
-"sell": 0,
-"buy_chg": -21500,
-"sell_chg": 0,
-"ratio": null
-},
-{
 "date": "2026-06-26",
 "buy": 110500,
 "sell": 0,
@@ -90512,9 +90504,17 @@
 "buy_chg": -1100,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 113600,
+"sell": 0,
+"buy_chg": 500,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "4260": {
 "hist": [
@@ -91323,30 +91323,6 @@
 "7138": {
 "hist": [
 {
-"date": "2026-06-05",
-"buy": 1440100,
-"sell": 0,
-"buy_chg": -154300,
-"sell_chg": 0,
-"ratio": null
-},
-{
-"date": "2026-06-12",
-"buy": 1456100,
-"sell": 0,
-"buy_chg": 16000,
-"sell_chg": 0,
-"ratio": null
-},
-{
-"date": "2026-06-19",
-"buy": 1407700,
-"sell": 0,
-"buy_chg": -48400,
-"sell_chg": 0,
-"ratio": null
-},
-{
 "date": "2026-06-26",
 "buy": 1359100,
 "sell": 0,
@@ -91529,20 +91505,36 @@
 "buy_chg": -110600,
 "sell_chg": 0,
 "ratio": null
-}
-],
-"fetched": "2026-12-04"
 },
-"4438": {
-"hist": [
 {
-"date": "2026-06-19",
-"buy": 335700,
+"date": "2026-12-04",
+"buy": 1385200,
 "sell": 0,
-"buy_chg": -10800,
+"buy_chg": 25300,
 "sell_chg": 0,
 "ratio": null
 },
+{
+"date": "2026-12-11",
+"buy": 1386500,
+"sell": 0,
+"buy_chg": 1300,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 1332100,
+"sell": 0,
+"buy_chg": -54400,
+"sell_chg": 0,
+"ratio": null
+}
+],
+"fetched": "2026-12-25"
+},
+"4438": {
+"hist": [
 {
 "date": "2026-06-26",
 "buy": 346700,
@@ -91742,20 +91734,20 @@
 "buy_chg": 21200,
 "sell_chg": 6400,
 "ratio": 39.67
+},
+{
+"date": "2026-12-18",
+"buy": 258700,
+"sell": 0,
+"buy_chg": 4800,
+"sell_chg": -6400,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "7689": {
 "hist": [
-{
-"date": "2026-06-19",
-"buy": 81400,
-"sell": 0,
-"buy_chg": 7600,
-"sell_chg": 0,
-"ratio": null
-},
 {
 "date": "2026-06-26",
 "buy": 78800,
@@ -91955,9 +91947,17 @@
 "buy_chg": -4300,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 61200,
+"sell": 0,
+"buy_chg": -9600,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "4763": {
 "hist": [
@@ -92150,14 +92150,6 @@
 },
 "6217": {
 "hist": [
-{
-"date": "2026-06-19",
-"buy": 267300,
-"sell": 7100,
-"buy_chg": 42800,
-"sell_chg": -11100,
-"ratio": 37.65
-},
 {
 "date": "2026-06-26",
 "buy": 227800,
@@ -92357,9 +92349,17 @@
 "buy_chg": -2400,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 239000,
+"sell": 0,
+"buy_chg": -8700,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "2449": {
 "hist": [
@@ -93397,14 +93397,6 @@
 "4442": {
 "hist": [
 {
-"date": "2026-06-19",
-"buy": 507200,
-"sell": 8800,
-"buy_chg": -5000,
-"sell_chg": 300,
-"ratio": 57.64
-},
-{
 "date": "2026-06-26",
 "buy": 502500,
 "sell": 8800,
@@ -93603,9 +93595,17 @@
 "buy_chg": 24500,
 "sell_chg": -1500,
 "ratio": 58.1
+},
+{
+"date": "2026-12-18",
+"buy": 526700,
+"sell": 8400,
+"buy_chg": -2000,
+"sell_chg": -700,
+"ratio": 62.7
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "3858": {
 "hist": [
@@ -94209,14 +94209,6 @@
 "2134": {
 "hist": [
 {
-"date": "2026-06-19",
-"buy": 11004000,
-"sell": 500,
-"buy_chg": -513200,
-"sell_chg": 500,
-"ratio": 22008.0
-},
-{
 "date": "2026-06-26",
 "buy": 11104000,
 "sell": 0,
@@ -94415,9 +94407,17 @@
 "buy_chg": -562200,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 7851900,
+"sell": 0,
+"buy_chg": -415300,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "5256": {
 "hist": [
@@ -94848,14 +94848,6 @@
 "3878": {
 "hist": [
 {
-"date": "2026-06-19",
-"buy": 177100,
-"sell": 19400,
-"buy_chg": 11800,
-"sell_chg": -19200,
-"ratio": 9.13
-},
-{
 "date": "2026-06-26",
 "buy": 188800,
 "sell": 10300,
@@ -95054,20 +95046,20 @@
 "buy_chg": -14500,
 "sell_chg": -900,
 "ratio": 40.91
+},
+{
+"date": "2026-12-18",
+"buy": 146300,
+"sell": 1200,
+"buy_chg": 11300,
+"sell_chg": -2100,
+"ratio": 121.92
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "6969": {
 "hist": [
-{
-"date": "2026-06-19",
-"buy": 363200,
-"sell": 0,
-"buy_chg": -13800,
-"sell_chg": 0,
-"ratio": null
-},
 {
 "date": "2026-06-26",
 "buy": 369200,
@@ -95267,20 +95259,20 @@
 "buy_chg": -83100,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 308200,
+"sell": 0,
+"buy_chg": -20100,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "4366": {
 "hist": [
-{
-"date": "2026-06-19",
-"buy": 750500,
-"sell": 0,
-"buy_chg": 15800,
-"sell_chg": 0,
-"ratio": null
-},
 {
 "date": "2026-06-26",
 "buy": 758900,
@@ -95480,9 +95472,17 @@
 "buy_chg": -5000,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 598100,
+"sell": 0,
+"buy_chg": 3800,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "8798": {
 "hist": [
@@ -95873,14 +95873,6 @@
 "6045": {
 "hist": [
 {
-"date": "2026-06-19",
-"buy": 65300,
-"sell": 19000,
-"buy_chg": -3300,
-"sell_chg": 600,
-"ratio": 3.44
-},
-{
 "date": "2026-06-26",
 "buy": 65200,
 "sell": 16700,
@@ -96079,9 +96071,17 @@
 "buy_chg": -600,
 "sell_chg": 1300,
 "ratio": 1.89
+},
+{
+"date": "2026-12-18",
+"buy": 60400,
+"sell": 33300,
+"buy_chg": -1000,
+"sell_chg": 800,
+"ratio": 1.81
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "6193": {
 "hist": [
@@ -96440,14 +96440,6 @@
 "2735": {
 "hist": [
 {
-"date": "2026-06-19",
-"buy": 399300,
-"sell": 6400,
-"buy_chg": -6600,
-"sell_chg": 200,
-"ratio": 62.39
-},
-{
 "date": "2026-06-26",
 "buy": 400300,
 "sell": 6600,
@@ -96646,9 +96638,17 @@
 "buy_chg": -8200,
 "sell_chg": 400,
 "ratio": 106.94
+},
+{
+"date": "2026-12-18",
+"buy": 376400,
+"sell": 3000,
+"buy_chg": 12800,
+"sell_chg": -400,
+"ratio": 125.47
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "4381": {
 "hist": [
@@ -96866,14 +96866,6 @@
 "410A": {
 "hist": [
 {
-"date": "2026-06-19",
-"buy": 139900,
-"sell": 0,
-"buy_chg": -6900,
-"sell_chg": 0,
-"ratio": null
-},
-{
 "date": "2026-06-26",
 "buy": 138300,
 "sell": 0,
@@ -97072,9 +97064,17 @@
 "buy_chg": -10300,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 263400,
+"sell": 0,
+"buy_chg": -8900,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "4178": {
 "hist": [
@@ -97251,14 +97251,6 @@
 },
 "3936": {
 "hist": [
-{
-"date": "2026-06-19",
-"buy": 6333300,
-"sell": 0,
-"buy_chg": 94700,
-"sell_chg": 0,
-"ratio": null
-},
 {
 "date": "2026-06-26",
 "buy": 6590800,
@@ -97458,20 +97450,20 @@
 "buy_chg": 26900,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 2722300,
+"sell": 0,
+"buy_chg": -67700,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "6294": {
 "hist": [
-{
-"date": "2026-06-19",
-"buy": 116500,
-"sell": 4200,
-"buy_chg": -1900,
-"sell_chg": -600,
-"ratio": 27.74
-},
 {
 "date": "2026-06-26",
 "buy": 125700,
@@ -97671,20 +97663,20 @@
 "buy_chg": -5700,
 "sell_chg": 900,
 "ratio": 77.6
+},
+{
+"date": "2026-12-18",
+"buy": 114900,
+"sell": 1500,
+"buy_chg": -1500,
+"sell_chg": 0,
+"ratio": 76.6
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "7363": {
 "hist": [
-{
-"date": "2026-06-19",
-"buy": 38100,
-"sell": 0,
-"buy_chg": -4900,
-"sell_chg": 0,
-"ratio": null
-},
 {
 "date": "2026-06-26",
 "buy": 37200,
@@ -97884,20 +97876,20 @@
 "buy_chg": 300,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 63400,
+"sell": 2300,
+"buy_chg": 16100,
+"sell_chg": 2300,
+"ratio": 27.57
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "7089": {
 "hist": [
-{
-"date": "2026-06-19",
-"buy": 272400,
-"sell": 0,
-"buy_chg": 15600,
-"sell_chg": 0,
-"ratio": null
-},
 {
 "date": "2026-06-26",
 "buy": 252200,
@@ -98097,20 +98089,20 @@
 "buy_chg": -6200,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 167500,
+"sell": 0,
+"buy_chg": -2900,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "3077": {
 "hist": [
-{
-"date": "2026-06-19",
-"buy": 509200,
-"sell": 0,
-"buy_chg": 13800,
-"sell_chg": 0,
-"ratio": null
-},
 {
 "date": "2026-06-26",
 "buy": 510500,
@@ -98310,20 +98302,20 @@
 "buy_chg": 4400,
 "sell_chg": -3900,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 523800,
+"sell": 0,
+"buy_chg": -2900,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "3236": {
 "hist": [
-{
-"date": "2026-06-19",
-"buy": 2533000,
-"sell": 0,
-"buy_chg": 10000,
-"sell_chg": 0,
-"ratio": null
-},
 {
 "date": "2026-06-26",
 "buy": 2536300,
@@ -98523,20 +98515,20 @@
 "buy_chg": -7800,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 2544900,
+"sell": 0,
+"buy_chg": 57600,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "2788": {
 "hist": [
-{
-"date": "2026-06-19",
-"buy": 1375200,
-"sell": 0,
-"buy_chg": 9000,
-"sell_chg": 0,
-"ratio": null
-},
 {
 "date": "2026-06-26",
 "buy": 1269500,
@@ -98736,9 +98728,17 @@
 "buy_chg": -129500,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 1822600,
+"sell": 0,
+"buy_chg": 695000,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "1431": {
 "hist": [
@@ -99829,14 +99829,6 @@
 "3560": {
 "hist": [
 {
-"date": "2026-06-19",
-"buy": 38500,
-"sell": 0,
-"buy_chg": 4000,
-"sell_chg": 0,
-"ratio": null
-},
-{
 "date": "2026-06-26",
 "buy": 37600,
 "sell": 0,
@@ -100035,20 +100027,20 @@
 "buy_chg": 1300,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 20100,
+"sell": 0,
+"buy_chg": -1300,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "3686": {
 "hist": [
-{
-"date": "2026-06-19",
-"buy": 1837700,
-"sell": 56800,
-"buy_chg": 41800,
-"sell_chg": -7000,
-"ratio": 32.35
-},
 {
 "date": "2026-06-26",
 "buy": 1849600,
@@ -100248,9 +100240,17 @@
 "buy_chg": 13200,
 "sell_chg": 14400,
 "ratio": 33.93
+},
+{
+"date": "2026-12-18",
+"buy": 1662500,
+"sell": 33600,
+"buy_chg": 54100,
+"sell_chg": -13800,
+"ratio": 49.48
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "3634": {
 "hist": [
@@ -100435,14 +100435,6 @@
 },
 "5341": {
 "hist": [
-{
-"date": "2026-06-19",
-"buy": 813900,
-"sell": 0,
-"buy_chg": 16000,
-"sell_chg": 0,
-"ratio": null
-},
 {
 "date": "2026-06-26",
 "buy": 835500,
@@ -100642,9 +100634,17 @@
 "buy_chg": 81000,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 873200,
+"sell": 0,
+"buy_chg": -42600,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "3075": {
 "hist": [
@@ -102539,14 +102539,6 @@
 "4616": {
 "hist": [
 {
-"date": "2026-06-19",
-"buy": 52300,
-"sell": 0,
-"buy_chg": -500,
-"sell_chg": 0,
-"ratio": null
-},
-{
 "date": "2026-06-26",
 "buy": 53100,
 "sell": 0,
@@ -102745,9 +102737,17 @@
 "buy_chg": -6400,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 210500,
+"sell": 0,
+"buy_chg": -600,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "7360": {
 "hist": [
@@ -103130,14 +103130,6 @@
 "3760": {
 "hist": [
 {
-"date": "2026-06-19",
-"buy": 493900,
-"sell": 0,
-"buy_chg": -38100,
-"sell_chg": 0,
-"ratio": null
-},
-{
 "date": "2026-06-26",
 "buy": 421200,
 "sell": 0,
@@ -103336,9 +103328,17 @@
 "buy_chg": 300,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 480600,
+"sell": 0,
+"buy_chg": 18000,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "4379": {
 "hist": [
@@ -104224,14 +104224,6 @@
 "3623": {
 "hist": [
 {
-"date": "2026-06-19",
-"buy": 270000,
-"sell": 0,
-"buy_chg": -500,
-"sell_chg": 0,
-"ratio": null
-},
-{
 "date": "2026-06-26",
 "buy": 259500,
 "sell": 0,
@@ -104430,20 +104422,20 @@
 "buy_chg": 1800,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 244800,
+"sell": 0,
+"buy_chg": 10400,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "4880": {
 "hist": [
-{
-"date": "2026-06-19",
-"buy": 477300,
-"sell": 251800,
-"buy_chg": -1000,
-"sell_chg": 35000,
-"ratio": 1.9
-},
 {
 "date": "2026-06-26",
 "buy": 506900,
@@ -104643,20 +104635,20 @@
 "buy_chg": 92100,
 "sell_chg": -6500,
 "ratio": 4.54
+},
+{
+"date": "2026-12-18",
+"buy": 677500,
+"sell": 150000,
+"buy_chg": 75900,
+"sell_chg": 17500,
+"ratio": 4.52
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "3192": {
 "hist": [
-{
-"date": "2026-06-19",
-"buy": 1194200,
-"sell": 0,
-"buy_chg": -20300,
-"sell_chg": 0,
-"ratio": null
-},
 {
 "date": "2026-06-26",
 "buy": 1188400,
@@ -104856,9 +104848,17 @@
 "buy_chg": -7700,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 976300,
+"sell": 0,
+"buy_chg": 11900,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "7619": {
 "hist": [
@@ -117676,9 +117676,17 @@
 "buy_chg": 7400,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 393200,
+"sell": 0,
+"buy_chg": 8100,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "5955": {
 "hist": [
@@ -135045,9 +135053,17 @@
 "buy_chg": 50000,
 "sell_chg": -17600,
 "ratio": 40.6
+},
+{
+"date": "2026-12-18",
+"buy": 1341700,
+"sell": 22300,
+"buy_chg": 83000,
+"sell_chg": -8700,
+"ratio": 60.17
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "7077": {
 "hist": [
@@ -135407,9 +135423,17 @@
 "buy_chg": -100,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 55900,
+"sell": 0,
+"buy_chg": -1500,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "4422": {
 "hist": [
@@ -137531,9 +137555,17 @@
 "buy_chg": -9000,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 361000,
+"sell": 0,
+"buy_chg": 34100,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "3070": {
 "hist": [
@@ -137696,9 +137728,17 @@
 "buy_chg": -192300,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 4986400,
+"sell": 0,
+"buy_chg": 109200,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "2440": {
 "hist": [
@@ -138026,9 +138066,17 @@
 "buy_chg": -1600,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 68400,
+"sell": 0,
+"buy_chg": -12500,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "184A": {
 "hist": [
@@ -138529,9 +138577,17 @@
 "buy_chg": 96500,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 245100,
+"sell": 0,
+"buy_chg": 6500,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "7356": {
 "hist": [
@@ -139024,9 +139080,17 @@
 "buy_chg": -700,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 38200,
+"sell": 0,
+"buy_chg": 4100,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "9236": {
 "hist": [
@@ -139189,9 +139253,17 @@
 "buy_chg": 7200,
 "sell_chg": 0,
 "ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 49200,
+"sell": 0,
+"buy_chg": -7100,
+"sell_chg": 0,
+"ratio": null
 }
 ],
-"fetched": "2026-12-18"
+"fetched": "2026-12-25"
 },
 "8892": {
 "hist": [
@@ -139913,7 +139985,997 @@
 }
 ],
 "fetched": "2026-12-25"
+},
+"7068": {
+"hist": [
+{
+"date": "2026-08-07",
+"buy": 444300,
+"sell": 4400,
+"buy_chg": -18900,
+"sell_chg": -2300,
+"ratio": 100.98
+},
+{
+"date": "2026-08-14",
+"buy": 440300,
+"sell": 4500,
+"buy_chg": -4000,
+"sell_chg": 100,
+"ratio": 97.84
+},
+{
+"date": "2026-08-21",
+"buy": 452600,
+"sell": 4400,
+"buy_chg": 12300,
+"sell_chg": -100,
+"ratio": 102.86
+},
+{
+"date": "2026-08-28",
+"buy": 429200,
+"sell": 4500,
+"buy_chg": -23400,
+"sell_chg": 100,
+"ratio": 95.38
+},
+{
+"date": "2026-09-04",
+"buy": 405300,
+"sell": 4500,
+"buy_chg": -23900,
+"sell_chg": 0,
+"ratio": 90.07
+},
+{
+"date": "2026-09-11",
+"buy": 396700,
+"sell": 4600,
+"buy_chg": -8600,
+"sell_chg": 100,
+"ratio": 86.24
+},
+{
+"date": "2026-09-18",
+"buy": 393000,
+"sell": 5200,
+"buy_chg": -3700,
+"sell_chg": 600,
+"ratio": 75.58
+},
+{
+"date": "2026-09-25",
+"buy": 431600,
+"sell": 5800,
+"buy_chg": 38600,
+"sell_chg": 600,
+"ratio": 74.41
+},
+{
+"date": "2026-10-02",
+"buy": 434100,
+"sell": 5700,
+"buy_chg": 2500,
+"sell_chg": -100,
+"ratio": 76.16
+},
+{
+"date": "2026-10-09",
+"buy": 402800,
+"sell": 3800,
+"buy_chg": -31300,
+"sell_chg": -1900,
+"ratio": 106.0
+},
+{
+"date": "2026-10-16",
+"buy": 380700,
+"sell": 3300,
+"buy_chg": -22100,
+"sell_chg": -500,
+"ratio": 115.36
+},
+{
+"date": "2026-10-23",
+"buy": 351400,
+"sell": 3100,
+"buy_chg": -29300,
+"sell_chg": -200,
+"ratio": 113.35
+},
+{
+"date": "2026-10-30",
+"buy": 354300,
+"sell": 2800,
+"buy_chg": 2900,
+"sell_chg": -300,
+"ratio": 126.54
+},
+{
+"date": "2026-11-06",
+"buy": 374600,
+"sell": 2400,
+"buy_chg": 20300,
+"sell_chg": -400,
+"ratio": 156.08
+},
+{
+"date": "2026-11-13",
+"buy": 380400,
+"sell": 2800,
+"buy_chg": 5800,
+"sell_chg": 400,
+"ratio": 135.86
+},
+{
+"date": "2026-11-20",
+"buy": 381400,
+"sell": 2800,
+"buy_chg": 1000,
+"sell_chg": 0,
+"ratio": 136.21
+},
+{
+"date": "2026-11-27",
+"buy": 350400,
+"sell": 2700,
+"buy_chg": -31000,
+"sell_chg": -100,
+"ratio": 129.78
+},
+{
+"date": "2026-12-04",
+"buy": 443500,
+"sell": 3000,
+"buy_chg": 93100,
+"sell_chg": 300,
+"ratio": 147.83
+},
+{
+"date": "2026-12-11",
+"buy": 445500,
+"sell": 3200,
+"buy_chg": 2000,
+"sell_chg": 200,
+"ratio": 139.22
+},
+{
+"date": "2026-12-18",
+"buy": 436700,
+"sell": 3500,
+"buy_chg": -8800,
+"sell_chg": 300,
+"ratio": 124.77
+}
+],
+"fetched": "2026-12-25"
+},
+"9444": {
+"hist": [
+{
+"date": "2026-08-07",
+"buy": 112000,
+"sell": 0,
+"buy_chg": -6200,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-08-14",
+"buy": 101900,
+"sell": 0,
+"buy_chg": -10100,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-08-21",
+"buy": 106700,
+"sell": 100,
+"buy_chg": 4800,
+"sell_chg": 100,
+"ratio": 1067.0
+},
+{
+"date": "2026-08-28",
+"buy": 95800,
+"sell": 0,
+"buy_chg": -10900,
+"sell_chg": -100,
+"ratio": null
+},
+{
+"date": "2026-09-04",
+"buy": 98300,
+"sell": 0,
+"buy_chg": 2500,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-09-11",
+"buy": 97600,
+"sell": 0,
+"buy_chg": -700,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-09-18",
+"buy": 97500,
+"sell": 0,
+"buy_chg": -100,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-09-25",
+"buy": 98200,
+"sell": 0,
+"buy_chg": 700,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-10-02",
+"buy": 97500,
+"sell": 0,
+"buy_chg": -700,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-10-09",
+"buy": 97000,
+"sell": 0,
+"buy_chg": -500,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-10-16",
+"buy": 96100,
+"sell": 0,
+"buy_chg": -900,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-10-23",
+"buy": 92600,
+"sell": 0,
+"buy_chg": -3500,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-10-30",
+"buy": 122700,
+"sell": 0,
+"buy_chg": 30100,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-11-06",
+"buy": 135000,
+"sell": 0,
+"buy_chg": 12300,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-11-13",
+"buy": 135800,
+"sell": 0,
+"buy_chg": 800,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-11-20",
+"buy": 109000,
+"sell": 0,
+"buy_chg": -26800,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-11-27",
+"buy": 132300,
+"sell": 0,
+"buy_chg": 23300,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-12-04",
+"buy": 130400,
+"sell": 0,
+"buy_chg": -1900,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-12-11",
+"buy": 119800,
+"sell": 0,
+"buy_chg": -10600,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 116100,
+"sell": 0,
+"buy_chg": -3700,
+"sell_chg": 0,
+"ratio": null
+}
+],
+"fetched": "2026-12-25"
+},
+"6182": {
+"hist": [
+{
+"date": "2026-08-07",
+"buy": 638000,
+"sell": 176200,
+"buy_chg": -6800,
+"sell_chg": -13200,
+"ratio": 3.62
+},
+{
+"date": "2026-08-14",
+"buy": 624500,
+"sell": 171200,
+"buy_chg": -13500,
+"sell_chg": -5000,
+"ratio": 3.65
+},
+{
+"date": "2026-08-21",
+"buy": 628800,
+"sell": 181700,
+"buy_chg": 4300,
+"sell_chg": 10500,
+"ratio": 3.46
+},
+{
+"date": "2026-08-28",
+"buy": 625300,
+"sell": 173600,
+"buy_chg": -3500,
+"sell_chg": -8100,
+"ratio": 3.6
+},
+{
+"date": "2026-09-04",
+"buy": 610600,
+"sell": 159000,
+"buy_chg": -14700,
+"sell_chg": -14600,
+"ratio": 3.84
+},
+{
+"date": "2026-09-11",
+"buy": 602900,
+"sell": 141400,
+"buy_chg": -7700,
+"sell_chg": -17600,
+"ratio": 4.26
+},
+{
+"date": "2026-09-18",
+"buy": 593800,
+"sell": 144500,
+"buy_chg": -9100,
+"sell_chg": 3100,
+"ratio": 4.11
+},
+{
+"date": "2026-09-25",
+"buy": 587300,
+"sell": 145500,
+"buy_chg": -6500,
+"sell_chg": 1000,
+"ratio": 4.04
+},
+{
+"date": "2026-10-02",
+"buy": 580700,
+"sell": 135200,
+"buy_chg": -6600,
+"sell_chg": -10300,
+"ratio": 4.3
+},
+{
+"date": "2026-10-09",
+"buy": 566100,
+"sell": 129200,
+"buy_chg": -14600,
+"sell_chg": -6000,
+"ratio": 4.38
+},
+{
+"date": "2026-10-16",
+"buy": 568900,
+"sell": 183000,
+"buy_chg": 2800,
+"sell_chg": 53800,
+"ratio": 3.11
+},
+{
+"date": "2026-10-23",
+"buy": 570500,
+"sell": 158200,
+"buy_chg": 1600,
+"sell_chg": -24800,
+"ratio": 3.61
+},
+{
+"date": "2026-10-30",
+"buy": 566000,
+"sell": 155300,
+"buy_chg": -4500,
+"sell_chg": -2900,
+"ratio": 3.64
+},
+{
+"date": "2026-11-06",
+"buy": 560600,
+"sell": 153300,
+"buy_chg": -5400,
+"sell_chg": -2000,
+"ratio": 3.66
+},
+{
+"date": "2026-11-13",
+"buy": 540700,
+"sell": 142400,
+"buy_chg": -19900,
+"sell_chg": -10900,
+"ratio": 3.8
+},
+{
+"date": "2026-11-20",
+"buy": 549700,
+"sell": 145700,
+"buy_chg": 9000,
+"sell_chg": 3300,
+"ratio": 3.77
+},
+{
+"date": "2026-11-27",
+"buy": 539900,
+"sell": 133400,
+"buy_chg": -9800,
+"sell_chg": -12300,
+"ratio": 4.05
+},
+{
+"date": "2026-12-04",
+"buy": 532800,
+"sell": 127200,
+"buy_chg": -7100,
+"sell_chg": -6200,
+"ratio": 4.19
+},
+{
+"date": "2026-12-11",
+"buy": 553800,
+"sell": 126600,
+"buy_chg": 21000,
+"sell_chg": -600,
+"ratio": 4.37
+},
+{
+"date": "2026-12-18",
+"buy": 554700,
+"sell": 131700,
+"buy_chg": 900,
+"sell_chg": 5100,
+"ratio": 4.21
+}
+],
+"fetched": "2026-12-25"
+},
+"7604": {
+"hist": [
+{
+"date": "2026-08-07",
+"buy": 24700,
+"sell": 0,
+"buy_chg": 1200,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-08-14",
+"buy": 20300,
+"sell": 0,
+"buy_chg": -4400,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-08-21",
+"buy": 21400,
+"sell": 0,
+"buy_chg": 1100,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-08-28",
+"buy": 21700,
+"sell": 0,
+"buy_chg": 300,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-09-04",
+"buy": 23400,
+"sell": 0,
+"buy_chg": 1700,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-09-11",
+"buy": 22700,
+"sell": 0,
+"buy_chg": -700,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-09-18",
+"buy": 26800,
+"sell": 0,
+"buy_chg": 4100,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-09-25",
+"buy": 29400,
+"sell": 0,
+"buy_chg": 2600,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-10-02",
+"buy": 27100,
+"sell": 0,
+"buy_chg": -2300,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-10-09",
+"buy": 23600,
+"sell": 0,
+"buy_chg": -3500,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-10-16",
+"buy": 18600,
+"sell": 0,
+"buy_chg": -5000,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-10-23",
+"buy": 18300,
+"sell": 0,
+"buy_chg": -300,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-10-30",
+"buy": 8500,
+"sell": 0,
+"buy_chg": -9800,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-11-06",
+"buy": 7000,
+"sell": 1700,
+"buy_chg": -1500,
+"sell_chg": 1700,
+"ratio": 4.12
+},
+{
+"date": "2026-11-13",
+"buy": 9700,
+"sell": 1100,
+"buy_chg": 2700,
+"sell_chg": -600,
+"ratio": 8.82
+},
+{
+"date": "2026-11-20",
+"buy": 9200,
+"sell": 0,
+"buy_chg": -500,
+"sell_chg": -1100,
+"ratio": null
+},
+{
+"date": "2026-11-27",
+"buy": 9700,
+"sell": 0,
+"buy_chg": 500,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-12-04",
+"buy": 10800,
+"sell": 0,
+"buy_chg": 1100,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-12-11",
+"buy": 13100,
+"sell": 0,
+"buy_chg": 2300,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 16700,
+"sell": 0,
+"buy_chg": 3600,
+"sell_chg": 0,
+"ratio": null
+}
+],
+"fetched": "2026-12-25"
+},
+"3988": {
+"hist": [
+{
+"date": "2026-08-07",
+"buy": 48300,
+"sell": 0,
+"buy_chg": -1300,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-08-14",
+"buy": 48600,
+"sell": 0,
+"buy_chg": 300,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-08-21",
+"buy": 49200,
+"sell": 0,
+"buy_chg": 600,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-08-28",
+"buy": 52400,
+"sell": 0,
+"buy_chg": 3200,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-09-04",
+"buy": 52200,
+"sell": 0,
+"buy_chg": -200,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-09-11",
+"buy": 51500,
+"sell": 0,
+"buy_chg": -700,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-09-18",
+"buy": 46300,
+"sell": 0,
+"buy_chg": -5200,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-09-25",
+"buy": 91500,
+"sell": 0,
+"buy_chg": 45200,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-10-02",
+"buy": 93700,
+"sell": 0,
+"buy_chg": 2200,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-10-09",
+"buy": 93500,
+"sell": 0,
+"buy_chg": -200,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-10-16",
+"buy": 95800,
+"sell": 0,
+"buy_chg": 2300,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-10-23",
+"buy": 96700,
+"sell": 0,
+"buy_chg": 900,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-10-30",
+"buy": 96400,
+"sell": 0,
+"buy_chg": -300,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-11-06",
+"buy": 90500,
+"sell": 0,
+"buy_chg": -5900,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-11-13",
+"buy": 88400,
+"sell": 0,
+"buy_chg": -2100,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-11-20",
+"buy": 89700,
+"sell": 100,
+"buy_chg": 1300,
+"sell_chg": 100,
+"ratio": 897.0
+},
+{
+"date": "2026-11-27",
+"buy": 87600,
+"sell": 0,
+"buy_chg": -2100,
+"sell_chg": -100,
+"ratio": null
+},
+{
+"date": "2026-12-04",
+"buy": 86900,
+"sell": 0,
+"buy_chg": -700,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-12-11",
+"buy": 86800,
+"sell": 0,
+"buy_chg": -100,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 88300,
+"sell": 0,
+"buy_chg": 1500,
+"sell_chg": 0,
+"ratio": null
+}
+],
+"fetched": "2026-12-25"
+},
+"5257": {
+"hist": [
+{
+"date": "2026-08-07",
+"buy": 61000,
+"sell": 0,
+"buy_chg": -3100,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-08-14",
+"buy": 59900,
+"sell": 0,
+"buy_chg": -1100,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-08-21",
+"buy": 57300,
+"sell": 0,
+"buy_chg": -2600,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-08-28",
+"buy": 60800,
+"sell": 0,
+"buy_chg": 3500,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-09-04",
+"buy": 60300,
+"sell": 0,
+"buy_chg": -500,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-09-11",
+"buy": 58500,
+"sell": 0,
+"buy_chg": -1800,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-09-18",
+"buy": 61200,
+"sell": 0,
+"buy_chg": 2700,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-09-25",
+"buy": 61200,
+"sell": 0,
+"buy_chg": 0,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-10-02",
+"buy": 57100,
+"sell": 0,
+"buy_chg": -4100,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-10-09",
+"buy": 57200,
+"sell": 0,
+"buy_chg": 100,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-10-16",
+"buy": 58300,
+"sell": 0,
+"buy_chg": 1100,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-10-23",
+"buy": 57900,
+"sell": 0,
+"buy_chg": -400,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-10-30",
+"buy": 60700,
+"sell": 0,
+"buy_chg": 2800,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-11-06",
+"buy": 62100,
+"sell": 0,
+"buy_chg": 1400,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-11-13",
+"buy": 61400,
+"sell": 0,
+"buy_chg": -700,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-11-20",
+"buy": 61200,
+"sell": 0,
+"buy_chg": -200,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-11-27",
+"buy": 59700,
+"sell": 0,
+"buy_chg": -1500,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-12-04",
+"buy": 59300,
+"sell": 0,
+"buy_chg": -400,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-12-11",
+"buy": 59800,
+"sell": 0,
+"buy_chg": 500,
+"sell_chg": 0,
+"ratio": null
+},
+{
+"date": "2026-12-18",
+"buy": 59500,
+"sell": 0,
+"buy_chg": -300,
+"sell_chg": 0,
+"ratio": null
+}
+],
+"fetched": "2026-12-25"
 }
 },
-"updated_at": "2026-12-25T16:52:00+09:00"
+"updated_at": "2026-12-25T16:59:07+09:00"
 }
