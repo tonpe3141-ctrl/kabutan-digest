@@ -1,0 +1,51 @@
+name: 通知送信（ntfy）
+
+# Antigravity 自動化で分析・公開を終えたあと、スマホ（ntfy）へ通知を送るだけの軽量ワークフロー。
+# GEMINI_API_KEY は不要（NTFY_TOPIC のみ使用）。
+
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: "通知タイトル"
+        type: string
+        required: true
+      body:
+        description: "通知本文"
+        type: string
+        required: true
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: ntfy に送信
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TITLE: ${{ inputs.title }}
+          BODY: ${{ inputs.body }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          topic = (os.environ.get("NTFY_TOPIC") or "").strip()
+          if not topic:
+              print("NTFY_TOPIC が未設定のためスキップします。")
+              raise SystemExit(0)
+          payload = {
+              "topic": topic,
+              "title": os.environ["TITLE"],
+              "message": os.environ["BODY"],
+              "click": "https://tonpe3141-ctrl.github.io/kabutan-digest/",
+          }
+          req = urllib.request.Request(
+              "https://ntfy.sh/",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json"},
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=30) as r:
+              print("ntfy:", r.status)
+          PY
