@@ -650,10 +650,11 @@ function storyCard(slot) {
     });
     addPoints(); addViews(); addFactors();
     kids.push(sourcesBlock(ac.sources));
-    meta = `Claude の解説・${hm(ac.generated_at) || slotTime(slot)}`;
-    foot = '各社の市況記事・報道・取得したデータを Claude が突き合わせて書いた解説です。理由は記事が伝えたもの、読みは Claude の見方で、予測ではありません。';
+    const ai = String(ac.method || '').split(' ')[0] || 'AI';
+    meta = `${ai} の解説・${hm(ac.generated_at) || slotTime(slot)}`;
+    foot = `各社の市況記事・報道・取得したデータを ${ai} が突き合わせて書いた解説です。理由は記事が伝えたもの、読みは ${ai} の見方で、予測ではありません。`;
   } else if (arts.length) {
-    kids.push(h('p', { class: 'note', style: 'margin:0 0 4px', text: 'Claude の読みはまだありません。各社の市況記事の書き出しを、記事の言葉のまま並べています。' }));
+    kids.push(h('p', { class: 'note', style: 'margin:0 0 4px', text: 'AI の読みはまだありません。各社の市況記事の書き出しを、記事の言葉のまま並べています。' }));
     kids.push(h('div', { class: 'views' }, arts.map((a) => h('div', { class: 'view' }, [
       h('div', { class: 'view__who' }, [badge(a.outlet, 'plain'), h('span', { text: [a.kind, hm(a.at)].filter(Boolean).join('・') })]),
       h('a', { class: 'view__title', href: a.url, target: '_blank', rel: 'noopener', text: a.title }),

@@ -183,7 +183,7 @@ def main() -> int:
         v = inp.get(k)
         if not v:
             continue
-        v = {**v, "method": METHOD[k], "generated_at": now}
+        v = {**v, "method": METHOD[k].replace("Claude", os.environ.get("AI_NAME") or "Claude"), "generated_at": now}
         if k == "ai_commentary":
             v, warn = shape_story(v, refs)
             for w in sorted(set(warn)):

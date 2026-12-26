@@ -1,0 +1,82 @@
+name: Gemini 分析（収集 → 分析 → 通知）
+
+# Claude Routine の代わり。時計は Google Apps Script（gemini/clock.gs）がこのワークフローを
+# 時刻どおりに workflow_dispatch で起動する（GitHub の cron は2〜7時間遅れるので使わない）。
+# 1つのジョブで 収集 → 公開 → Gemini の分析 → 公開 → 通知 まで行う。
+
+on:
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "区分"
+        type: choice
+        required: true
+        options: [preopen, zenba, taibike, weekly]
+      collect:
+        description: "収集もする（テストで今あるデータだけを分析するときは外す）"
+        type: boolean
+        default: true
+      publish:
+        description: "結果を公開して通知する（外すと Gemini の出力をログに出すだけ）"
+        type: boolean
+        default: true
+
+concurrency:
+  group: dashboard-data
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: 回帰テスト
+        run: |
+          python tests/test_parsers.py
+          python tests/test_gemini.py
+
+      - name: データを収集して公開
+        if: inputs.collect && inputs.publish && inputs.slot != 'weekly'
+        env:
+          SLOT: ${{ inputs.slot }}
+        run: |
+          python -m dashboard.build --slot "$SLOT"
+          python tools/stamp_assets.py
+          bash tools/publish.sh "データ更新: $SLOT ($(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M'))"
+
+      - name: Gemini で分析して通知
+        env:
+          SLOT: ${{ inputs.slot }}
+          COLLECT: ${{ inputs.collect }}
+          PUBLISH: ${{ inputs.publish }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          args=""
+          if [ "$PUBLISH" != "true" ]; then args="--dry-run"; fi
+          if [ "$COLLECT" != "true" ]; then args="$args --any-date"; fi
+          python tools/gemini_analyst.py "$SLOT" $args
+
+      - name: 分析を公開
+        if: inputs.publish
+        env:
+          SLOT: ${{ inputs.slot }}
+        run: |
+          python tools/stamp_assets.py
+          bash tools/publish.sh "AI分析: $SLOT ($(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M'))"

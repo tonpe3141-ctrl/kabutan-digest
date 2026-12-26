@@ -69,6 +69,12 @@ push で合図（`docs/data/trigger/*.txt`）が変わっていれば、どち�
 判断の重い作業は残っていない。日々の分析は Sonnet 5 で足りる。
 分析の解釈をもっと深くしたいときだけ上位モデルを検討する。
 
+### Gemini で動かすとき（Claude を使わない）
+
+時計は Google Apps Script（`gemini/clock.gs`）、分析と通知は Gemini API（`tools/gemini_analyst.py`、
+`.github/workflows/gemini.yml`）。移し方は `gemini/ANTIGRAVITY.md` を Google Antigravity に貼る。
+書き方の決まりは同じ `dashboard/AI_ANALYSIS_TASK.md`。Claude Routine と両方動かすと同じ区分を2回書くので、片方を止める。
+
 ## 2. データはどこから取っているか
 
 株探（kabutan.jp）は GitHub Actions のランナーからだと
