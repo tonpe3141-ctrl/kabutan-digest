@@ -9,8 +9,7 @@ import json
 import os
 import re
 
-from .config import LEDGER_PATH, NAMES_PATH, THEMES_PATH
-from .sources import nikkei225
+from .config import DATA_DIR, LEDGER_PATH, NAMES_PATH, THEMES_PATH
 
 JA_RE = re.compile(r"[぀-ヿ㐀-鿿]")
 FETCH_MAX = 40          # 1回に取りに行く上限（ウォッチリストの上限と同じ）
@@ -50,7 +49,7 @@ def known(cache: dict[str, str] | None = None) -> dict[str, str]:
     for code, e in (_load(THEMES_PATH).get("stocks") or {}).items():
         if e.get("name"):
             out[code] = e["name"]
-    for c in nikkei225._load_cache():
+    for c in _load(os.path.join(DATA_DIR, "nikkei225.json")).get("components") or []:
         if c.get("code") and c.get("name"):
             out[c["code"]] = c["name"]
     return out

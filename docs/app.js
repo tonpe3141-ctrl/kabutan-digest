@@ -91,9 +91,12 @@ const SLOTS = ['preopen', 'zenba', 'taibike'];
 const SLOT_LABEL = { preopen: '寄り前', zenba: '前場', taibike: '大引' };
 const S = {
   data: null, weekly: null, n225: null, thermo: null, bars: null,
-  slot: null, view: 'overview', chapter: null, slotPinned: null,
-  movTab: 'value', newsFilter: 'all', newsLimit: 40, offline: false, loadedKey: null, jump: null,
+  slot: null, view: 'overview', chapter: null, lastChapter: null, slotPinned: null,
+  movTab: 'value', newsFilter: 'all', newsQuery: '', newsLimit: 40,
+  macroTab: 'link', chTocOpen: false,
+  offline: false, loadedKey: null, jump: null,
 };
+let jumpObserver = null;
 const ERRS = [];
 const entry = (s) => ((S.data && S.data.slots) || {})[s] || null;
 const sd = (s) => { const e = entry(s || S.slot); return (e && e.data) || null; };
@@ -425,24 +428,45 @@ function moversMap(slot) {
   return m;
 }
 
-/* ==================== 総覧 ==================== */
+function markOv(el, id, order) {
+  if (!el) return null;
+  if (id) el.id = id;
+  if (order) el.style.order = String(order);
+  return el;
+}
+const OV_JUMPS = [
+  ['story', '解説'],
+  ['ov-world', '市場'],
+  ['ov-state', '状態'],
+  ['ov-sector', '業種'],
+  ['ov-movers', '銘柄'],
+  ['ov-cand', '候補'],
+  ['ov-news', 'ニュース'],
+  ['ov-cal', '予定'],
+];
 function renderOverview() {
   const slot = S.slot;
   if (!sd(slot)) return [noSlotCard()];
-  const cards = [
-    ['ひとこと', () => heroCard(slot)],
-    ['日経平均', () => (slot === 'preopen' ? openCard(slot) : indexCard(slot))],
-    ['相場の解説', () => storyCard(slot)],
-    ['世界の市場', () => worldCard(slot)],
-    ['相場の状態', () => stateCard(slot)],
-    ['業種', () => (slot === 'preopen' ? usSectorCard(slot) : sectorHeatCard(slot))],
-    ['動いた銘柄', () => moversCard(slot)],
-    ['買い候補', () => candidatesCard(slot)],
-    ['ニュースの要点', () => newsTopicsCard(slot)],
-    ['これからの予定', () => scheduleCard(slot)],
-    ['分析を読む', () => chapterListCard(slot)],
+  const hero = markOv(safe('ひとこと', () => heroCard(slot)), 'ov-hero', 1);
+  const idx = markOv(safe('日経平均', () => (slot === 'preopen' ? openCard(slot) : indexCard(slot))), 'ov-index', 2);
+  const story = markOv(safe('相場の解説', () => storyCard(slot)), 'story', 3);
+  const world = markOv(safe('世界の市場', () => worldCard(slot)), 'ov-world', 4);
+  const state = markOv(safe('相場の状態', () => stateCard(slot)), 'ov-state', 5);
+  const sector = markOv(safe('業種', () => (slot === 'preopen' ? usSectorCard(slot) : sectorHeatCard(slot))), 'ov-sector', 6);
+  const movers = markOv(safe('動いた銘柄', () => moversCard(slot)), 'ov-movers', 7);
+  const cand = markOv(safe('買い候補', () => candidatesCard(slot)), 'ov-cand', 8);
+  const news = markOv(safe('ニュースの要点', () => newsTopicsCard(slot)), 'ov-news', 9);
+  const cal = markOv(safe('これからの予定', () => scheduleCard(slot)), 'ov-cal', 10);
+  const chs = markOv(safe('分析を読む', () => chapterListCard(slot)), 'ov-chapters', 11);
+  return [
+    h('div', { class: 'ov' }, [
+      h('div', { class: 'ov__top' }, [hero, idx].filter(Boolean)),
+      h('div', { class: 'ov__body' }, [
+        h('div', { class: 'ov__main' }, [story, sector, movers, cand].filter(Boolean)),
+        h('div', { class: 'ov__side' }, [world, state, news, cal, chs].filter(Boolean)),
+      ]),
+    ]),
   ];
-  return safeAll(cards);
 }
 function noSlotCard() {
   const have = SLOTS.filter((s) => entry(s));
@@ -535,7 +559,7 @@ function rangeBar(nk) {
   ]);
 }
 
-/* 寄り前: 寄りの目安（米国株と為替を当てはめた簡易推計。予測ではない） */
+/* 寄り前: 寄りの目安（先物ベース／簡易推計。予測ではない） */
 function openCard(slot) {
   const d = sd(slot);
   const io = d.implied_open;
@@ -545,6 +569,8 @@ function openCard(slot) {
   const kids = [];
   if (io && isNum(io.gap_pct)) {
     const est = isNum(prevClose) ? prevClose * (1 + io.gap_pct / 100) : null;
+    const model = io.model || io;
+    const contribs = arr(model.contributions).filter((c) => c && isNum(c.value));
     kids.push(h('div', { class: 'idx__top' }, [
       h('div', {}, [
         h('div', { class: 'idx__label', text: '日経平均・寄りの目安' }),
@@ -557,13 +583,28 @@ function openCard(slot) {
         h('div', { class: 'num ' + tone(prev.change_pct), style: 'font-weight:800;font-size:14px', text: pct(prev.change_pct) }),
       ]) : null,
     ]));
-    kids.push(h('div', { style: 'margin-top:12px' }, divBars(arr(io.contributions).map((c) => ({ label: c.driver, v: c.value, text: pct(c.value) + '' })))));
-    kids.push(h('p', { class: 'note', text: `${io.method_label || '簡易推計'}: ${io.formula || ''}。米国株と為替を機械的に当てはめた目安で、予測ではありません。棒は目安への寄与（元の値動き ${arr(io.contributions).map((c) => `${c.driver} ${c.display}`).join('・')}）。` }));
+    if (contribs.length) {
+      kids.push(h('div', { class: 'idx__subhead', text: io.method === 'futures' ? '参考：米株・為替の簡易モデル寄与' : '目安への寄与' }));
+      kids.push(divBars(contribs.map((c) => ({ label: c.driver, v: c.value, text: pct(c.value) }))));
+    }
+    const movesText = contribs.map((c) => `${c.driver} ${c.display}`).join('・');
+    let noteText = '';
+    if (io.method === 'futures') {
+      const head = isNum(io.futures_last) ? `日経平均先物（${fmt(io.futures_last, 0)}${io.asof ? '・' + io.asof : ''}）と前日終値の差です。` : '日経平均先物と前日終値の差です。';
+      const modInfo = isNum(model.gap_pct) ? `参考の簡易モデル推計は ${pct(model.gap_pct)}` + (movesText ? `（元の値動き: ${movesText}）` : '') + '。' : '';
+      noteText = `${head}${modInfo}予測ではありません。`;
+    } else {
+      const f = model.formula ? `${model.formula}。` : '';
+      noteText = `${io.method_label || '簡易推計'}: ${f}米国株と為替を機械的に当てはめた目安で、予測ではありません。` + (movesText ? `（元の値動き: ${movesText}）` : '');
+    }
+    kids.push(h('p', { class: 'note', text: noteText }));
   } else if (prev) {
     kids.push(h('div', { class: 'idx__label', text: `前営業日の日経平均（${md(prev.asof)}）` }), h('div', { class: 'idx__price num', text: fmt(prev.close, 2) }),
       h('div', { class: 'idx__chg num ' + tone(prev.change_pct), text: `${sgn(prev.change, 0)}円  ${pct(prev.change_pct)}` }));
   } else return card('寄りの目安', empty('まだ計算できていません'));
-  if (fut && fut.fresh && isNum(fut.last)) kids.push(h('p', { class: 'note', text: `日経平均先物 ${fmt(fut.last, 0)}（${fut.time}）` }));
+  if ((!io || io.method !== 'futures') && fut && fut.fresh && isNum(fut.last)) {
+    kids.push(h('p', { class: 'note', text: `日経平均先物 ${fmt(fut.last, 0)}（${fut.time}）` }));
+  }
   const ps = d.carryover && d.carryover.prev_session;
   if (ps && ps.why) kids.push(h('p', { class: 'note', text: '前営業日: ' + ps.why }));
   return h('section', { class: 'card' }, kids);
@@ -933,28 +974,31 @@ function safeHead(c, slot) {
   try { return c.head(slot); } catch (e) { ERRS.push({ name: c.name + 'の頭', msg: String(e.message || e) }); return null; }
 }
 
-function renderAnalysis() {
-  const slot = S.slot;
-  const items = CHAPTERS.map((c, i) => {
+function activeChapterId(slot) {
+  if (S.chapter && chapterById(S.chapter)) return S.chapter;
+  if (S.lastChapter && chapterById(S.lastChapter) && safeHead(chapterById(S.lastChapter), slot)) return S.lastChapter;
+  const first = CHAPTERS.find((c) => safeHead(c, slot));
+  return first ? first.id : CHAPTERS[0].id;
+}
+function chapterRailItems(slot, activeId, onPick) {
+  return CHAPTERS.map((c, i) => {
     const head = safeHead(c, slot);
     let fig = null;
     if (head && c.fig) { try { fig = c.fig(slot); } catch (e) { fig = null; } }
-    return h('button', { class: 'tocitem' + (head ? '' : ' tocitem--off'), type: 'button', onclick: () => go('analysis', c.id) }, [
+    return h('button', {
+      class: 'tocitem' + (head ? '' : ' tocitem--off') + (c.id === activeId ? ' is-active' : ''),
+      type: 'button',
+      'aria-current': c.id === activeId ? 'true' : null,
+      onclick: () => { S.chTocOpen = false; onPick(c.id); },
+    }, [
       h('div', { style: 'min-width:0' }, [
-        h('div', { class: 'tocitem__kicker' }, [h('span', { class: 'tocitem__no', text: String(i + 1).padStart(2, '0') }), h('span', { text: c.name }), head && head.when ? h('span', { text: head.when }) : null]),
+        h('div', { class: 'tocitem__kicker' }, [h('span', { class: 'tocitem__no', text: String(i + 1).padStart(2, '0') }), h('span', { text: c.name })]),
         h('div', { class: 'tocitem__title', text: head ? head.headline : 'この区分にはありません' })]),
-      h('div', { class: 'tocitem__fig' }, fig),
+      fig ? h('div', { class: 'tocitem__fig' }, fig) : null,
     ]);
   });
-  return [
-    h('div', { class: 'intro' }, h('p', { text: `${SLOT_LABEL[slot] || ''}の分析。どの章も 結論 → 数字 → 図 → 読み の順に並んでいます。` })),
-    h('div', { class: 'toc' }, items),
-  ];
 }
-
-function renderChapter() {
-  const c = chapterById(S.chapter) || CHAPTERS[0];
-  const slot = S.slot;
+function buildChapterPane(c, slot) {
   const head = safeHead(c, slot);
   const out = [];
   if (!head) {
@@ -967,6 +1011,52 @@ function renderChapter() {
   }
   out.push(chapterNav(c));
   return out;
+}
+function renderAnalysisView(slot, forceChapterId) {
+  const activeId = forceChapterId || activeChapterId(slot);
+  S.lastChapter = activeId;
+  const c = chapterById(activeId) || CHAPTERS[0];
+  const pickCh = (id) => { S.lastChapter = id; go('analysis', id, true); };
+
+  const pillScroll = h('div', { class: 'chbar__scroll', role: 'tablist', 'aria-label': '分析の章' }, CHAPTERS.map((ch) => {
+    const has = !!safeHead(ch, slot);
+    const sel = ch.id === activeId;
+    return h('button', {
+      class: 'chbar__btn' + (has ? '' : ' is-off'),
+      type: 'button',
+      role: 'tab',
+      'aria-selected': String(sel),
+      text: ch.name,
+      onclick: () => { S.chTocOpen = false; pickCh(ch.id); },
+    });
+  }));
+  const pillBar = h('div', { class: 'chbar' }, [
+    pillScroll,
+    h('button', {
+      class: 'chbar__toc',
+      type: 'button',
+      'aria-expanded': String(!!S.chTocOpen),
+      text: S.chTocOpen ? '閉じる' : '一覧',
+      onclick: () => { S.chTocOpen = !S.chTocOpen; render(); },
+    }),
+  ]);
+  const mobileToc = S.chTocOpen ? h('div', { class: 'toc an-mobile-toc' }, chapterRailItems(slot, activeId, pickCh)) : null;
+  const rail = h('aside', { class: 'an-rail', 'aria-label': '章の一覧' }, [
+    h('div', { class: 'an-rail__head', text: `${SLOT_LABEL[slot] || ''}の分析・全${CHAPTERS.length}章` }),
+    h('div', { class: 'toc' }, chapterRailItems(slot, activeId, pickCh)),
+  ]);
+  const body = h('div', { class: 'an-body' }, buildChapterPane(c, slot));
+  requestAnimationFrame(() => {
+    const sel = pillBar.querySelector('[aria-selected="true"]');
+    if (sel && sel.scrollIntoView) { try { sel.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {} }
+  });
+  return [h('div', { class: 'an' }, [pillBar, mobileToc, rail, body].filter(Boolean))];
+}
+function renderAnalysis() {
+  return renderAnalysisView(S.slot, null);
+}
+function renderChapter() {
+  return renderAnalysisView(S.slot, S.chapter);
 }
 function chapterHead(c, head) {
   const [gist, so0] = splitSo(head.gist || '');
@@ -1330,12 +1420,97 @@ function macroBody(slot) {
   const ind = d.indicators || pick('indicators', slot) || {};
   return [
     ['金利・為替・商品', () => macroTable(mv)],
+    ['マクロの流れ', () => macroFlowCard(mf)],
     ['読み', () => (arr(am.sections).length ? card('読み', readList(am.sections)) : (mv.commentary ? card('読み', readList(mv.commentary.sections)) : null))],
     ['会合', () => scheduleCard(slot)],
     ['指標の結果', () => indicatorCard(ind)],
     ['出典', () => (arr(am.sources).length ? card(null, sourcesBlock(am.sources)) : null)],
-    ['政策', () => (mf.policy ? null : null)],
   ];
+}
+function macroFlowCard(mf) {
+  if (!mf) return null;
+  const tabs = [];
+  if (mf.link && arr(mf.link.rows).length) tabs.push(['link', '連動']);
+  if (mf.real && isNum(mf.real.nom)) tabs.push(['real', '実質金利']);
+  if (mf.policy && arr(mf.policy.rows).length) tabs.push(['policy', '政策金利']);
+  if (mf.foreign && arr(mf.foreign.weeks).length) tabs.push(['foreign', '海外勢']);
+  if (mf.short && isNum(mf.short.ratio)) tabs.push(['short', '空売り']);
+  if (!tabs.length) return null;
+  if (!tabs.some(([k]) => k === S.macroTab)) S.macroTab = tabs[0][0];
+  const body = h('div', {});
+  const drawTab = () => {
+    body.textContent = '';
+    const k = S.macroTab;
+    if (k === 'link') {
+      const lk = mf.link;
+      if (lk.headline) body.appendChild(h('p', { class: 'read__body', style: 'margin:0 0 10px' }, rich(lk.headline)));
+      body.appendChild(h('table', { class: 'table' }, [
+        h('thead', {}, h('tr', {}, [h('th', { text: '相手' }), h('th', { text: '60日' }), h('th', { text: '1年' }), h('th', { text: '変化' })])),
+        h('tbody', {}, arr(lk.rows).map((r) => h('tr', {}, [
+          h('td', { class: 'l', text: r.label }),
+          h('td', { class: 'num ' + tone(r.c60), text: sgn(r.c60, 2) }),
+          h('td', { class: 'num muted', text: sgn(r.c250, 2) }),
+          h('td', { class: 'muted', style: 'font-size:12px', text: r.shift || '—' }),
+        ]))),
+      ]));
+      body.appendChild(h('p', { class: 'note', text: '日経平均の日次騰落との相関係数（相関は原因とは限りません）。' }));
+    } else if (k === 'real') {
+      const rl = mf.real;
+      body.appendChild(h('div', { class: 'kpis', style: 'margin-top:0' }, [
+        kpi('米10年 名目', fmt(rl.nom, 2) + '%', md(rl.asof)),
+        kpi('実質金利', fmt(rl.real, 2) + '%', `20日 ${sgn(rl.real_d20, 0)}bp`, null, tone(rl.real_d20)),
+        kpi('期待インフレ', fmt(rl.be, 2) + '%', `20日 ${sgn(rl.be_d20, 0)}bp`, null, tone(rl.be_d20)),
+      ]));
+      if (rl.text) body.appendChild(h('p', { class: 'note' }, rich(rl.text)));
+    } else if (k === 'policy') {
+      const po = mf.policy;
+      if (po.text) body.appendChild(h('p', { class: 'read__body', style: 'margin:0 0 8px' }, rich(po.text)));
+      const rows = [];
+      arr(po.rows).forEach((g) => arr(g.rows).forEach((r) => rows.push({ g: g.label, ...r })));
+      if (rows.length) {
+        body.appendChild(h('table', { class: 'table' }, [
+          h('thead', {}, h('tr', {}, [h('th', { text: '国・期間' }), h('th', { text: '金利' }), h('th', { text: '差' }), h('th', { text: '回数目安' })])),
+          h('tbody', {}, rows.map((r) => h('tr', {}, [
+            h('td', { class: 'l', text: `${r.g} ${r.leg || ''}` }),
+            h('td', { class: 'num', text: isNum(r.rate) ? fmt(r.rate, 2) + '%' : '—' }),
+            h('td', { class: 'num ' + tone(r.spread), text: isNum(r.spread) ? sgn(r.spread, 2) + '%' : '—' }),
+            h('td', { class: 'num', text: isNum(r.hikes) ? fmt(r.hikes, 1) + '回' : '—' }),
+          ]))),
+        ]));
+      }
+      body.appendChild(h('p', { class: 'note', text: '短期国債 − 政策金利の実勢を 0.25% で割った目安で、織り込み確率ではありません。' }));
+    } else if (k === 'foreign') {
+      const fo = mf.foreign;
+      if (fo.headline) body.appendChild(h('p', { class: 'read__body', style: 'margin:0 0 8px' }, rich(fo.headline)));
+      if (fo.evidence) body.appendChild(h('p', { class: 'note', style: 'margin:0 0 10px' }, rich(fo.evidence)));
+      const wks = arr(fo.weeks).slice(-12);
+      if (wks.length) {
+        const val = (w) => (isNum(w.stock) ? w.stock : isNum(w.val) ? w.val : isNum(w.net) ? w.net : null);
+        const rows = wks.map((w) => ({ label: md(w.d || w.date || w.end || w.week || ''), v: val(w), text: isNum(val(w)) ? sgn(val(w), 0) + '億' : '—' }));
+        if (rows.some((r) => isNum(r.v))) body.appendChild(divBars(rows.reverse()));
+      }
+      body.appendChild(h('p', { class: 'note', text: '財務省「対外・対内証券売買契約等（週次）」の非居住者による日本株の差引。売り越しを売る理由として使う根拠はありません。' }));
+    } else if (k === 'short') {
+      const sh = mf.short;
+      body.appendChild(h('div', { class: 'kpis', style: 'margin-top:0' }, [
+        kpi('空売り比率', fmt(sh.ratio, 1) + '%', md(sh.date)),
+        kpi('5日平均', isNum(sh.r5) ? fmt(sh.r5, 1) + '%' : '—'),
+        kpi('1年の位置', isNum(sh.rank) ? sh.rank + '%' : '—', `${sh.n_days || 250}日中`),
+      ]));
+      if (sh.text) body.appendChild(h('p', { class: 'note' }, rich(sh.text)));
+      body.appendChild(h('p', { class: 'note', text: 'JPX の日次集計（需給の事実）。検証は1年だけで「売りが溜まった＝上がる」とは書きません。' }));
+    }
+  };
+  const seg = h('div', { class: 'seg seg--wrap', role: 'tablist' }, tabs.map(([k, l]) => h('button', {
+    class: 'seg__btn', type: 'button', role: 'tab', 'aria-selected': String(S.macroTab === k), text: l,
+    onclick: (e) => {
+      S.macroTab = k;
+      seg.querySelectorAll('.seg__btn').forEach((b) => b.setAttribute('aria-selected', String(b === e.currentTarget)));
+      drawTab();
+    },
+  })));
+  drawTab();
+  return card('マクロの流れ', [seg, body]);
 }
 function macroTable(mv) {
   const rows = arr(mv.rows);
@@ -1562,32 +1737,71 @@ function newsRow(n) {
 function renderNews() {
   const slot = S.slot;
   const an = (sd(slot) || {}).ai_news || pick('ai_news', slot);
-  const out = [];
-  if (an && arr(an.topics).length) {
-    out.push(safe('ニュースの要点', () => card('要点', [
-      an.headline ? h('h2', { class: 'hero__title', style: 'font-size:18px', text: an.headline }) : null,
-      readList(an.topics),
-    ], { meta: hm(an.generated_at) ? hm(an.generated_at) + ' 作成' : '' })));
-  }
-  out.push(safe('見出し', () => {
+  const hasAi = !!(an && arr(an.topics).length);
+  const side = hasAi ? safe('ニュースの要点', () => card('要点', [
+    an.headline ? h('h2', { class: 'hero__title', style: 'font-size:18px', text: an.headline }) : null,
+    readList(an.topics),
+  ], { meta: hm(an.generated_at) ? hm(an.generated_at) + ' 作成' : '', cls: 'nw-side' })) : null;
+
+  const main = safe('見出し', () => {
     const all = newsItems(slot);
-    const list = S.newsFilter === 'all' ? all : all.filter((n) => n.cat === S.newsFilter);
-    const filters = h('div', { class: 'filters' }, NEWS_FILTERS.map(([k, l]) => h('button', {
-      class: 'filter', type: 'button', 'aria-pressed': String(S.newsFilter === k), text: `${l}${k === 'all' ? '' : ' ' + all.filter((n) => n.cat === k).length}`,
-      onclick: () => { S.newsFilter = k; S.newsLimit = 40; draw(); },
-    })));
-    const rows = [];
-    let lastDay = '';
-    list.slice(0, S.newsLimit).forEach((n) => {
-      const day = md(n.t);
-      if (day && day !== lastDay) { if (lastDay) rows.push(h('div', { class: 'nitem__day', text: day })); lastDay = day; }
-      rows.push(newsRow(n));
+    const metaEl = h('span', { class: 'card__meta' });
+    const listWrap = h('div', { style: 'margin-top:6px' });
+    const moreWrap = h('div', {});
+    const searchInput = h('input', {
+      type: 'search',
+      class: 'nw-search__input',
+      placeholder: '銘柄・キーワードで絞り込む',
+      value: S.newsQuery || '',
+      'aria-label': 'ニュースを絞り込む',
+      autocomplete: 'off',
     });
-    return card('見出し', [filters, h('div', { style: 'margin-top:6px' }, rows.length ? rows : empty('見出しがありません')),
-      list.length > S.newsLimit ? h('button', { class: 'more', type: 'button', text: `もっと見る（あと ${list.length - S.newsLimit}本）`, onclick: () => { S.newsLimit += 60; draw(); } }) : null,
-    ], { meta: `${list.length}本`, foot: '信頼できる配信元（通信社・全国紙・公共放送・公的機関・市況ベンダー）の見出しだけを集めています。' });
-  }));
-  return out;
+    const filterBtns = [];
+    const filters = h('div', { class: 'filters' }, NEWS_FILTERS.map(([k, l]) => {
+      const btn = h('button', {
+        class: 'filter', type: 'button', 'aria-pressed': String(S.newsFilter === k),
+        text: `${l}${k === 'all' ? '' : ' ' + all.filter((n) => n.cat === k).length}`,
+        onclick: () => { S.newsFilter = k; S.newsLimit = 40; drawList(); },
+      });
+      filterBtns.push([k, btn]);
+      return btn;
+    }));
+    const drawList = () => {
+      filterBtns.forEach(([k, btn]) => btn.setAttribute('aria-pressed', String(S.newsFilter === k)));
+      const q = String(S.newsQuery || '').normalize('NFKC').toLowerCase().trim();
+      let list = S.newsFilter === 'all' ? all : all.filter((n) => n.cat === S.newsFilter);
+      if (q) list = list.filter((n) => (n.title + ' ' + n.source).normalize('NFKC').toLowerCase().includes(q));
+      metaEl.textContent = `${list.length}本`;
+      listWrap.textContent = '';
+      moreWrap.textContent = '';
+      const rows = [];
+      let lastDay = '';
+      list.slice(0, S.newsLimit).forEach((n) => {
+        const day = md(n.t);
+        if (day && day !== lastDay) { if (lastDay) rows.push(h('div', { class: 'nitem__day', text: day })); lastDay = day; }
+        rows.push(newsRow(n));
+      });
+      listWrap.appendChild(rows.length ? h('div', {}, rows) : empty(q ? '条件に合う見出しはありません' : '見出しがありません'));
+      if (list.length > S.newsLimit) {
+        moreWrap.appendChild(h('button', {
+          class: 'more', type: 'button',
+          text: `もっと見る（あと ${list.length - S.newsLimit}本）`,
+          onclick: () => { S.newsLimit += 60; drawList(); },
+        }));
+      }
+    };
+    searchInput.addEventListener('input', () => { S.newsQuery = searchInput.value; S.newsLimit = 40; drawList(); });
+    drawList();
+    return h('section', { class: 'card nw-main' }, [
+      h('div', { class: 'card__head' }, [h('h2', { class: 'card__title', text: '見出し' }), metaEl]),
+      h('div', { class: 'nw-search' }, searchInput),
+      filters,
+      listWrap,
+      moreWrap,
+      h('div', { class: 'card__foot', text: '信頼できる配信元（通信社・全国紙・公共放送・公的機関・市況ベンダー）の見出しだけを集めています。' }),
+    ]);
+  });
+  return [h('div', { class: 'nw' + (side ? ' nw--split' : '') }, [side, main].filter(Boolean))];
 }
 
 /* ==================== 銘柄シート・検索 ==================== */
@@ -1617,6 +1831,23 @@ function stockView(code) {
     kids.push(h('div', { class: 'sh__price' }, [h('b', { class: 'num', text: fmt(info.price, info.price % 1 ? 1 : 0) + '円' }),
       isNum(info.pct) ? h('span', { class: 'num ' + tone(info.pct), text: pct(info.pct) }) : null]));
   }
+  // 既存データ内の日経寄与度・買い候補該当をコンパクトに1行表示（区分までの値）
+  const curD = sd(S.slot) || {};
+  const metaChips = [];
+  const contrib = curD.why && curD.why.contrib;
+  if (contrib) {
+    const cr = arr(contrib.pos).concat(arr(contrib.neg)).find((r) => r && r.code === code);
+    if (cr && isNum(cr.yen)) metaChips.push(badge(`日経寄与 ${sgn(cr.yen, 0)}円`, cr.yen > 0 ? 'up' : cr.yen < 0 ? 'down' : 'plain'));
+  }
+  const cmp = curD.compare;
+  if (cmp) {
+    const oshHit = arr(cmp.oshime).find((p) => p && p.code === code);
+    const nHit = arr(cmp.n225).find((p) => p && p.code === code);
+    if (oshHit) metaChips.push(badge(`押し目候補（${oshHit.term === 'mid' ? '中期' : '短期'}）`, 'plain'));
+    if (nHit) metaChips.push(badge(`225の形候補${nHit.pattern_name ? '・' + nHit.pattern_name : ''}`, 'plain'));
+  }
+  if (metaChips.length) kids.push(h('div', { class: 'chips', style: 'margin-top:8px' }, metaChips));
+
   const bars = S.bars && S.bars.stocks && S.bars.stocks[code];
   if (bars && bars.length > 5) kids.push(h('div', { class: 'sh__block' }, [h('h3', { text: '約半年の終値' }), lineChart(bars, { dates: S.bars.dates && S.bars.dates.slice(-bars.length), h: 130, label: '株価の推移' })]));
   else if (!S.bars) kids.push(h('p', { class: 'note', text: '図を読み込み中…' }));
@@ -1763,17 +1994,67 @@ function drawSlotBar() {
   if (bar.hidden) return;
   SLOTS.forEach((s) => {
     const e = entry(s);
+    const hasAi = !!(e && e.data && e.data.ai_commentary && arr(e.data.ai_commentary.sections).length);
     bar.appendChild(h('button', { class: 'slot', type: 'button', role: 'tab', 'aria-selected': String(S.slot === s), disabled: !e, onclick: () => setSlot(s, true) }, [
-      h('b', { text: SLOT_LABEL[s] }), h('small', { text: e ? hm(e.updated_at) : 'まだ' })]));
+      h('b', { text: SLOT_LABEL[s] }),
+      h('small', {}, [
+        e ? hm(e.updated_at) : 'まだ',
+        e ? h('span', { class: 'slot__ai' + (hasAi ? ' is-ai' : ''), text: hasAi ? 'AI' : '自動' }) : null,
+      ]),
+    ]));
   });
+}
+function drawJumpBar() {
+  if (jumpObserver) { jumpObserver.disconnect(); jumpObserver = null; }
+  const bar = $('jumpBar');
+  if (!bar) return;
+  if (S.view !== 'overview' || !sd(S.slot)) {
+    bar.hidden = true;
+    bar.textContent = '';
+    return;
+  }
+  const hits = OV_JUMPS.filter(([id]) => document.getElementById(id));
+  if (hits.length < 2) {
+    bar.hidden = true;
+    bar.textContent = '';
+    return;
+  }
+  bar.textContent = '';
+  const btnMap = new Map();
+  hits.forEach(([id, label], idx) => {
+    const btn = h('button', {
+      class: 'jumper__btn' + (idx === 0 ? ' is-active' : ''),
+      type: 'button',
+      text: label,
+      onclick: () => {
+        const target = document.getElementById(id);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      },
+    });
+    btnMap.set(id, btn);
+    bar.appendChild(btn);
+  });
+  bar.hidden = false;
+  if ('IntersectionObserver' in window) {
+    jumpObserver = new IntersectionObserver((entries) => {
+      const vis = entries.filter((x) => x.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!vis) return;
+      btnMap.forEach((b, id) => b.classList.toggle('is-active', id === vis.target.id));
+    }, { rootMargin: '-120px 0px -55% 0px', threshold: [0.1, 0.35] });
+    hits.forEach(([id]) => {
+      const el = document.getElementById(id);
+      if (el) jumpObserver.observe(el);
+    });
+  }
 }
 function render() {
   const main = $('main');
   const isCh = S.view === 'chapter';
-  $('viewTitle').textContent = isCh ? (chapterById(S.chapter) || {}).name || '分析' : VIEW_TITLE[S.view];
-  $('backBtn').hidden = !isCh;
-  document.querySelectorAll('.tabs__btn').forEach((b) => {
-    if (b.dataset.view === (isCh ? 'analysis' : S.view)) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  const curView = isCh ? 'analysis' : S.view;
+  $('viewTitle').textContent = VIEW_TITLE[S.view] || '総覧';
+  $('backBtn').hidden = true;
+  document.querySelectorAll('.tabs__btn, .top__navbtn').forEach((b) => {
+    if (b.dataset.view === curView) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   });
   if (!S.data) return;
   const dt = S.data.date ? new Date(S.data.date + 'T00:00:00+09:00') : null;
@@ -1787,6 +2068,7 @@ function render() {
   }
   main.textContent = '';
   main.appendChild(h('div', { class: 'view' }, nodes));
+  drawJumpBar();
   updateFresh();
   $('footMeta').textContent = 'データ生成: ' + (S.data.generated_at || '—').replace('T', ' ').slice(0, 16);
 }
@@ -1794,9 +2076,11 @@ function updateFresh() {
   const e = entry(S.slot);
   const upd = e ? e.updated_at : (S.data && S.data.generated_at);
   const el = $('fresh');
-  $('freshText').textContent = (upd ? `${hm(upd)} 更新` : '—') + (S.offline ? '・圏外' : '');
+  const oldDay = S.data && S.data.date && S.data.date !== todayIso();
+  const label = upd ? (oldDay ? `${md(S.data.date)} ${hm(upd)} 更新` : `${hm(upd)} 更新`) : '—';
+  $('freshText').textContent = label + (S.offline ? '・圏外' : '');
   const age = upd ? (Date.now() - new Date(upd).getTime()) / 3600e3 : null;
-  el.className = 'fresh' + (isNum(age) ? (age < 12 ? ' is-fresh' : ' is-stale') : '');
+  el.className = 'fresh' + (isNum(age) ? (age < 12 && !oldDay ? ' is-fresh' : ' is-stale') : '');
 }
 
 /* ==================== 取得 ==================== */
@@ -1834,22 +2118,28 @@ async function prime() {
   applyCore(got);
   render();
 }
-async function load() {
-  const got = await Promise.all(CORE.map(fetchJson));
-  const was = S.offline;
-  S.offline = !got[0] || fromCache;
-  if (!got[0]) {
-    if (!S.data) { S.data = { slots: {} }; $('headDate').textContent = 'データを読み込めませんでした'; render(); }
-    else if (was !== S.offline) updateFresh();
-    return;
+async function load(force) {
+  const btn = $('refreshBtn');
+  if (force && btn) btn.classList.add('is-busy');
+  try {
+    const got = await Promise.all(CORE.map(fetchJson));
+    const was = S.offline;
+    S.offline = !got[0] || fromCache;
+    if (!got[0]) {
+      if (!S.data) { S.data = { slots: {} }; $('headDate').textContent = 'データを読み込めませんでした'; render(); }
+      else if (was !== S.offline) updateFresh();
+      return;
+    }
+    if (!force && coreKey(got[0], got[1]) === S.loadedKey) { if (was !== S.offline) updateFresh(); return; }
+    const y = window.scrollY;
+    const first = !S.loadedKey;
+    applyCore(got);
+    S.thermo = null; S.bars = null;          // 銘柄シートの材料は開くときに読み直す
+    render();
+    if (!first) window.scrollTo({ top: y });
+  } finally {
+    if (btn) btn.classList.remove('is-busy');
   }
-  if (coreKey(got[0], got[1]) === S.loadedKey) { if (was !== S.offline) updateFresh(); return; }
-  const y = window.scrollY;
-  const first = !S.loadedKey;
-  applyCore(got);
-  S.thermo = null; S.bars = null;          // 銘柄シートの材料は開くときに読み直す
-  render();
-  if (!first) window.scrollTo({ top: y });
 }
 
 /* ==================== 自己点検（?check） ==================== */
@@ -1893,15 +2183,32 @@ async function selfCheck() {
 
 /* ==================== 起動 ==================== */
 function boot() {
-  document.querySelectorAll('.tabs__btn').forEach((b) => b.addEventListener('click', () => go(b.dataset.view)));
-  $('backBtn').addEventListener('click', () => { if (navDepth > 0) { navDepth--; history.back(); } else go('analysis', null, true); });
+  document.querySelectorAll('.tabs__btn, .top__navbtn').forEach((b) => b.addEventListener('click', () => go(b.dataset.view)));
+  $('backBtn').addEventListener('click', () => { if (navDepth > 0) { navDepth--; history.back(); } else go('overview', null, true); });
   $('searchBtn').addEventListener('click', openSearch);
+  const rf = $('refreshBtn');
+  if (rf) rf.addEventListener('click', () => load(true));
   const sh = $('sheet');
   sh.addEventListener('click', (e) => { if (e.target === sh) closeSheet(); });
   sh.addEventListener('cancel', (e) => { e.preventDefault(); closeSheet(); });
   window.addEventListener('popstate', () => { if (sh.open && !(history.state && history.state.sheet)) sh.close(); });
   window.addEventListener('hashchange', onRoute);
   window.addEventListener('scroll', () => document.querySelector('.top').classList.toggle('is-scrolled', window.scrollY > 4), { passive: true });
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (/INPUT|TEXTAREA|SELECT/.test(tag) || sh.open) return;
+    if (e.key === '/') { e.preventDefault(); openSearch(); }
+    else if (e.key === '1') go('overview');
+    else if (e.key === '2') go('analysis');
+    else if (e.key === '3') go('news');
+    else if ((e.key === '[' || e.key === ']') && (S.view === 'analysis' || S.view === 'chapter')) {
+      const cur = activeChapterId(S.slot);
+      const i = CHAPTERS.findIndex((c) => c.id === cur);
+      const next = CHAPTERS[i + (e.key === ']' ? 1 : -1)];
+      if (next) go('analysis', next.id, true);
+    }
+  });
   if (history.state && history.state.sheet) { try { history.replaceState(null, ''); } catch (e) { /* 非対応環境は無視 */ } }
   const r = parseHash();
   S.view = r.view; S.chapter = r.chapter || null;

@@ -22,8 +22,6 @@ import tempfile
 import time
 from datetime import datetime, timedelta, timezone
 
-import requests
-
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -35,9 +33,10 @@ DATA = os.path.join(ROOT, "docs", "data")
 TASK = os.path.join(ROOT, "dashboard", "AI_ANALYSIS_TASK.md")
 PAGE = "https://tonpe3141-ctrl.github.io/kabutan-digest/"
 JST = timezone(timedelta(hours=9))
-MODELS = "gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite"
+MODELS = "gemini-helium,gemini-3.8-flash,gemini-3.5-flash-lite"
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 SLOT_JA = {"preopen": "寄り前", "zenba": "前場", "taibike": "大引", "weekly": "週報"}
+USAGE = {"prompt": 0, "cached": 0, "output": 0, "thought": 0, "calls": 0}
 
 # 区分ごとに書くキー（手順書 STEP 4 の表）。2回に分けて書かせる（1回で全部だと後ろが薄くなる）
 GROUPS = {
@@ -83,9 +82,37 @@ def section(text: str, start: str, end: str) -> str:
     return text[i:j].strip()
 
 
+KEY_SECTION = {
+    "ai_commentary": ("### 4a.", "### 4b."),
+    "ai_macro": ("### 4b.", "### 4c."),
+    "ai_earnings": ("### 4c.", "### 4d."),
+    "ai_picks": ("### 4d.", "### 4e."),
+    "ledger_notes": ("### 4e.", "### 4f."),
+    "themes_add": ("### 4e.", "### 4f."),
+    "ai_news": ("### 4f.", "### 4g."),
+    "ai_review": ("### 4g.", "## STEP 5"),
+}
+
+
 def rules() -> str:
     t = read(TASK)
     return section(t, "材料の読み方:", "## STEP 4") + "\n\n" + section(t, "## STEP 4", "## STEP 5")
+
+
+def rules_for(keys) -> str:
+    """書くキーに対応する節だけを切り出す（品質はそのまま、ルールのトークンを削る）。"""
+    t = read(TASK)
+    parts = [section(t, "材料の読み方:", "## STEP 4"), section(t, "## STEP 4", "### 4a.")]
+    seen: set[tuple[str, str]] = set()
+    ks = set(keys)
+    for k in KEY_SECTION:
+        if k not in ks:
+            continue
+        span = KEY_SECTION[k]
+        if span not in seen:
+            seen.add(span)
+            parts.append(section(t, span[0], span[1]))
+    return "\n\n".join(parts)
 
 
 def weekly_rules() -> str:
@@ -104,6 +131,49 @@ def parse_json(text: str) -> dict:
     return v
 
 
+def _post_json(url: str, headers: dict, body: dict, timeout: int = 600) -> tuple[int, dict, str]:
+    """requests を遅延 import して JSON POST。未導入環境でも import 自体は通る。"""
+    try:
+        import requests
+    except ImportError:
+        import urllib.error
+        import urllib.request
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(body).encode("utf-8"),
+            headers={"Content-Type": "application/json", **headers},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                raw = r.read().decode("utf-8", errors="replace")
+                return r.status, json.loads(raw), raw
+        except urllib.error.HTTPError as e:
+            raw = e.read().decode("utf-8", errors="replace")
+            return e.code, {}, raw
+        except urllib.error.URLError as e:
+            raise OSError(str(e)) from e
+    r = requests.post(url, headers=headers, json=body, timeout=timeout)
+    data = r.json() if r.status_code == 200 else {}
+    return r.status_code, data, r.text
+
+
+def _record_usage(model: str, meta: dict) -> None:
+    if not isinstance(meta, dict):
+        return
+    p = int(meta.get("promptTokenCount") or 0)
+    ca = int(meta.get("cachedContentTokenCount") or 0)
+    o = int(meta.get("candidatesTokenCount") or 0)
+    th = int(meta.get("thoughtsTokenCount") or 0)
+    USAGE["prompt"] += p
+    USAGE["cached"] += ca
+    USAGE["output"] += o
+    USAGE["thought"] += th
+    USAGE["calls"] += 1
+    if p or o or th:
+        print(f"  [tokens] {model}: in={p:,} (cache={ca:,}) out={o:,} think={th:,}")
+
+
 def call(system: str, user: str, key: str) -> tuple[dict, str]:
     """Gemini を呼んで (JSON, モデル名) を返す。混雑は待って再試行し、だめなら次のモデル。"""
     models = [m.strip() for m in (os.environ.get("GEMINI_MODEL") or MODELS).split(",") if m.strip()]
@@ -114,19 +184,24 @@ def call(system: str, user: str, key: str) -> tuple[dict, str]:
     for model in models:
         for attempt in range(4):
             try:
-                r = requests.post(API.format(model=model), headers={"x-goog-api-key": key}, json=body, timeout=600)
-                if r.status_code in (429, 500, 502, 503, 504):
-                    last = f"{model}: HTTP {r.status_code} {r.text[:200]}"
+                status, data, raw_text = _post_json(
+                    API.format(model=model), {"x-goog-api-key": key}, body, timeout=600
+                )
+                if status in (429, 500, 502, 503, 504):
+                    last = f"{model}: HTTP {status} {raw_text[:200]}"
                     time.sleep(20 * (attempt + 1))
                     continue
-                if r.status_code != 200:
-                    last = f"{model}: HTTP {r.status_code} {r.text[:300]}"
+                if status != 200:
+                    last = f"{model}: HTTP {status} {raw_text[:300]}"
                     break                                   # 直らない誤りは次のモデルへ
-                c = (r.json().get("candidates") or [{}])[0]
+                _record_usage(model, data.get("usageMetadata") or {})
+                c = (data.get("candidates") or [{}])[0]
                 text = "".join(p.get("text", "") for p in (c.get("content") or {}).get("parts") or []
                                if not p.get("thought"))
                 return parse_json(text), model
-            except (requests.RequestException, ValueError) as e:
+            except (OSError, ValueError, Exception) as e:
+                if type(e).__name__ == "KeyboardInterrupt":
+                    raise
                 last = f"{model}: {type(e).__name__} {e}"
                 time.sleep(5)
         print(f"⚠️  {last}")
@@ -192,30 +267,83 @@ def usable(out: dict, keys) -> dict:
     return {k: out[k] for k in keys if out.get(k) and not problems(out, (k,), ())}
 
 
-def write_group(slot: str, keys, brief: str, key: str, done: dict) -> tuple[dict, str]:
+def summarize_done(done: dict) -> str:
+    """すでに書いた分を重複回避用の短い要約（見出しと節見出しだけ）に圧縮する。"""
+    lines: list[str] = []
+    for k, v in (done or {}).items():
+        if not isinstance(v, dict):
+            continue
+        parts: list[str] = []
+        if v.get("headline"):
+            parts.append(str(v["headline"]))
+        secs = [str(s.get("title")) for s in (v.get("sections") or []) if isinstance(s, dict) and s.get("title")]
+        if secs:
+            parts.append("節: " + "／".join(secs))
+        pts = [str(p.get("title")) for p in (v.get("points") or []) if isinstance(p, dict) and p.get("title")]
+        if pts:
+            parts.append("注目: " + "／".join(pts))
+        tps = [str(t.get("title")) for t in (v.get("topics") or []) if isinstance(t, dict) and t.get("title")]
+        if tps:
+            parts.append("話題: " + "／".join(tps))
+        if parts:
+            lines.append(f"- {k}: " + " | ".join(parts))
+    return "\n".join(lines)
+
+
+def write_group(slot: str, keys, brief: str, key: str, done: dict,
+                system: str | None = None) -> tuple[dict, str]:
     required = [k for k in REQUIRED.get(slot, ()) if k in keys]
-    system = COMMON + "\n\n# 決まり（手順書）\n" + rules()
-    ask = (f"区分は {slot}（{SLOT_JA[slot]}）です。次のキーだけを持つ JSON を返してください: {', '.join(keys)}。\n"
+    if system is None:
+        system = COMMON + "\n\n# 決まり（手順書）\n" + rules_for(keys)
+    # Implicit Prefix Caching のため、不変の要約を user の先頭に置く
+    prefix = "# 要約\n" + brief
+    ask = (f"\n\n# 今回の出力指示\n区分は {slot}（{SLOT_JA[slot]}）です。"
+           f"次のキーだけを持つ JSON を返してください: {', '.join(keys)}。\n"
            f"必須: {', '.join(required) or 'なし'}。ほかは、決まりの表と材料の条件に当てはまるときだけ書く"
            "（当てはまらなければキーを省く）。\n")
-    if done:
-        ask += "\n# すでに書いた分（同じ話を繰り返さない）\n" + json.dumps(done, ensure_ascii=False) + "\n"
-    user = ask + "\n# 要約\n" + brief
-    out, model = call(system, user, key)
+    done_sum = summarize_done(done)
+    if done_sum:
+        ask += "\n# すでに書いた分（同じ話を繰り返さない）\n" + done_sum + "\n"
+    out, model = call(system, prefix + ask, key)
     errs = problems(out, keys, required)
     bad = unknown_numbers(usable(out, keys), brief)
     if errs or bad:
-        fix = user + "\n\n# 直してください\n前回の出力:\n" + json.dumps(out, ensure_ascii=False) + "\n"
-        if errs:
-            fix += "形の誤り: " + " / ".join(errs) + "\n"
-        if bad:
-            fix += "要約に無い数値: " + "、".join(bad[:30]) + "（要約の数値に置き換えるか、その数値を使わない文にする）\n"
-        try:
-            again, model2 = call(system, fix, key)
-            if (len(problems(again, keys, required)), len(unknown_numbers(usable(again, keys), brief))) <= (len(errs), len(bad)):
-                out, model = again, model2
-        except RuntimeError as e:
-            print(f"⚠️  書き直しに失敗（1回目を使う）: {e}")
+        # 壊れたキー・要約に無い数値があるキーだけを修正させ、正常キーを再生成しない
+        bad_keys = []
+        for k in keys:
+            k_req = (k,) if k in required else ()
+            k_errs = problems(out, (k,), k_req)
+            k_bad = unknown_numbers({k: out[k]}, brief) if k in out and not k_errs else []
+            if k_errs or k_bad:
+                bad_keys.append((k, k_errs, k_bad))
+        if bad_keys:
+            fix_names = [k for k, _, _ in bad_keys]
+            prev = {k: out[k] for k in fix_names if k in out}
+            fix_lines = [
+                f"\n\n# 直してください（問題のあるキーだけ）",
+                f"返すキー: {', '.join(fix_names)}（これ以外は送らない）",
+                f"前回の対象キー出力:\n{json.dumps(prev, ensure_ascii=False)}",
+            ]
+            if any(ke for _, ke, _ in bad_keys):
+                fix_lines.append("形の誤り: " + " / ".join(e for _, ke, _ in bad_keys for e in ke))
+            all_k_bad = []
+            for _, _, kb in bad_keys:
+                for n in kb:
+                    if n not in all_k_bad:
+                        all_k_bad.append(n)
+            if all_k_bad:
+                fix_lines.append("要約に無い数値: " + "、".join(all_k_bad[:30])
+                                 + "（要約の数値に置き換えるか、その数値を使わない文にする）")
+            try:
+                again, model2 = call(system, prefix + "\n".join(fix_lines), key)
+                merged = dict(out)
+                for k in fix_names:
+                    if k in again:
+                        merged[k] = again[k]
+                if (len(problems(merged, keys, required)), len(unknown_numbers(usable(merged, keys), brief))) <= (len(errs), len(bad)):
+                    out, model = merged, model2
+            except RuntimeError as e:
+                print(f"⚠️  書き直しに失敗（1回目を使う）: {e}")
     for e in problems(out, keys, required):
         print(f"⚠️  {e}")
     left = unknown_numbers(usable(out, keys), brief)
@@ -225,18 +353,30 @@ def write_group(slot: str, keys, brief: str, key: str, done: dict) -> tuple[dict
 
 
 def analyse(slot: str, key: str, dry: bool) -> dict:
-    brief, refs = ai_brief.build(slot, 60000)
+    USAGE.update(prompt=0, cached=0, output=0, thought=0, calls=0)
+    active = ai_brief.active_keys(slot)
+    active_set = set(active)
+    brief, refs = ai_brief.build_for(slot, active, 50000)
     with open(ai_brief.REFS.format(slot=slot), "w", encoding="utf-8") as f:
         json.dump(refs, f, ensure_ascii=False)
-    print(f"要約 {len(brief):,}字・参照 {len(refs)}件")
+    system = COMMON + "\n\n# 決まり（手順書）\n" + rules_for(active)
+    print(f"要約 {len(brief):,}字・ルール {len(system):,}字・参照 {len(refs)}件・対象 {', '.join(active)}")
     done: dict = {}
     model = ""
-    for keys in GROUPS[slot]:
+    for grp in GROUPS[slot]:
+        keys = [k for k in grp if k in active_set]
+        if not keys:
+            continue
         try:
-            out, model = write_group(slot, keys, brief, key, {k: done[k] for k in done if k in ai_write.AI_KEYS})
+            out, model = write_group(slot, keys, brief, key,
+                                     {k: done[k] for k in done if k in ai_write.AI_KEYS},
+                                     system=system)
             done.update(out)
         except RuntimeError as e:
             print(f"❌ {', '.join(keys)} を書けませんでした: {e}")
+    if USAGE["calls"]:
+        print(f"トークン合計（{USAGE['calls']}回）: in={USAGE['prompt']:,} (cache={USAGE['cached']:,}) "
+              f"out={USAGE['output']:,} think={USAGE['thought']:,}")
     if not done.get("ai_commentary"):
         raise RuntimeError("相場の解説（ai_commentary）を書けませんでした")
     if dry:
@@ -294,7 +434,7 @@ def weekly_material() -> tuple[str, str]:
         "今週の指標": [r for r in ind.get("rows") or [] if isinstance(r, dict) and r.get("date", "") >= since
                   and r.get("country") in ("米", "日本", "ユーロ圏", "中国")][-60:],
     }
-    brief, refs = ai_brief.build("taibike", 40000)
+    brief, refs = ai_brief.build_for("taibike", ("ai_commentary", "ai_macro", "ai_review"), 25000)
     text = ("# 直近の営業日（大引）\n" + json.dumps(days, ensure_ascii=False, separators=(",", ":"))
             + "\n\n# 台帳・注文・決算・指標\n" + json.dumps(extra, ensure_ascii=False, separators=(",", ":"))
             + "\n\n# 大引の要約\n" + brief)
@@ -395,9 +535,18 @@ def notify(title: str, body: str):
         print("（NTFY_TOPIC が未設定なので、スマホへの通知は送っていません）")
         return
     try:
-        requests.post("https://ntfy.sh/", json={"topic": topic, "title": title, "message": body, "click": PAGE},
-                      timeout=30).raise_for_status()
-    except requests.RequestException as e:
+        import urllib.request
+        payload = {"topic": topic, "title": title, "message": body, "click": PAGE}
+        req = urllib.request.Request(
+            "https://ntfy.sh/",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=30) as r:
+            if r.status >= 400:
+                print(f"⚠️  通知を送れませんでした: HTTP {r.status}")
+    except Exception as e:
         print(f"⚠️  通知を送れませんでした: {type(e).__name__}")
 
 

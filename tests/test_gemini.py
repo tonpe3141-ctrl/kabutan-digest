@@ -31,5 +31,45 @@ check("形の崩れたキーだけを落とす",
                       ("ai_commentary", "ai_news", "themes_add"))), ["ai_commentary"])
 check("必須の欠けを指摘する", bool(g.problems({}, ("ai_commentary",), ("ai_commentary",))), True)
 
+# ルール絞り込み
+r_sub = g.rules_for(["ai_commentary", "themes_add"])
+check("rules_for は必要な節（4a/4e）を含み不要な節（4b/4g）を含まない",
+      ("4a." in r_sub and "4e." in r_sub and "### 4b." not in r_sub and "### 4g." not in r_sub), True)
+check("rules_for は全ルールより短い", len(r_sub) < len(g.rules()), True)
+
+# 既出要約の圧縮
+s_done = g.summarize_done({
+    "ai_commentary": {
+        "headline": "反発して6万円回復",
+        "sections": [{"title": "半導体主導で上昇", "body": "長い本文" * 100}],
+        "points": [{"title": "アドテスト急伸", "body": "長い説明" * 50}],
+    }
+})
+check("summarize_done は見出しと節見出しだけを短く出す",
+      ("反発して6万円回復" in s_done and "半導体主導で上昇" in s_done and "アドテスト急伸" in s_done and len(s_done) < 120), True)
+
+# ai_brief のノイズ除去・active_keys・build_for
+import ai_brief  # noqa: E402
+ak_zenba = ai_brief.active_keys("zenba", {
+    "date": "2026-12-29",
+    "slots": {"zenba": {"data": {"theme_flow": {"unknown_codes": [{"code": "9999", "name": "X"}]}}}},
+})
+check("active_keys(zenba) は ai_commentary と themes_add のみ", ak_zenba, ["ai_commentary", "themes_add"])
+b_zenba, _ = ai_brief.build_for("taibike", ("ai_commentary",), 50000)
+b_full, _ = ai_brief.build("taibike", 60000)
+check("build_for は Yahoo AIトピックスを含まない", "Yahoo AIトピックス" not in b_zenba, True)
+check("build_for(ai_commentary) はフル要約より大幅に短い", len(b_zenba) < len(b_full), True)
+
+# dashboard.names が bs4 無しで動作する（読み込み確認）
+from dashboard import names as names_mod  # noqa: E402
+check("names.known() が辞書を返す", isinstance(names_mod.known(), dict) and len(names_mod.known()) > 0, True)
+
+# antigravity_analyst がインポートでき prepare(--any-date) で材料が書ける
+import antigravity_analyst as ag  # noqa: E402
+rc = ag.prepare("preopen", any_date=True)
+check("antigravity_analyst.prepare(preopen, any_date) 成功", rc, 0)
+check("antigravity_analyst が material と meta を生成",
+      os.path.exists(ag.MATERIAL_PATH) and os.path.exists(ag.META_PATH), True)
+
 print("NG あり" if failed else "test_gemini: OK")
 sys.exit(1 if failed else 0)
