@@ -63,9 +63,9 @@
 "exit": "s10_10",
 "src": "page",
 "own": {
-"ret": -0.85,
-"days": 9,
-"closed": false
+"ret": -0.83,
+"days": 10,
+"closed": true
 }
 },
 {
@@ -162,8 +162,8 @@
 "asof": "2026-12-18",
 "src": "engine",
 "own": {
-"ret": 4.33,
-"days": 7,
+"ret": 4.9,
+"days": 8,
 "closed": false
 }
 },
@@ -179,8 +179,8 @@
 "asof": "2026-12-18",
 "src": "engine",
 "own": {
-"ret": 5.56,
-"days": 7,
+"ret": 6.96,
+"days": 8,
 "closed": false
 }
 },
@@ -196,8 +196,8 @@
 "asof": "2026-12-18",
 "src": "engine",
 "own": {
-"ret": 4.92,
-"days": 7,
+"ret": 6.49,
+"days": 8,
 "closed": false
 }
 },
@@ -213,8 +213,8 @@
 "asof": "2026-12-18",
 "src": "engine",
 "own": {
-"ret": 0.21,
-"days": 7,
+"ret": 1.25,
+"days": 8,
 "closed": false
 }
 },
@@ -230,8 +230,8 @@
 "asof": "2026-12-18",
 "src": "engine",
 "own": {
-"ret": -6.23,
-"days": 7,
+"ret": -3.95,
+"days": 8,
 "closed": false
 }
 },
@@ -247,8 +247,8 @@
 "asof": "2026-12-21",
 "src": "engine",
 "own": {
-"ret": 1.97,
-"days": 6,
+"ret": 3.16,
+"days": 7,
 "closed": false
 }
 },
@@ -264,8 +264,8 @@
 "asof": "2026-12-21",
 "src": "engine",
 "own": {
-"ret": -1.89,
-"days": 6,
+"ret": -1.39,
+"days": 7,
 "closed": false
 }
 },
@@ -281,8 +281,8 @@
 "asof": "2026-12-21",
 "src": "engine",
 "own": {
-"ret": -4.01,
-"days": 6,
+"ret": -3.99,
+"days": 7,
 "closed": false
 }
 },
@@ -298,8 +298,8 @@
 "asof": "2026-12-21",
 "src": "engine",
 "own": {
-"ret": 1.2,
-"days": 6,
+"ret": 3.57,
+"days": 7,
 "closed": false
 }
 },
@@ -315,8 +315,8 @@
 "asof": "2026-12-21",
 "src": "engine",
 "own": {
-"ret": -1.31,
-"days": 6,
+"ret": 1.05,
+"days": 7,
 "closed": false
 }
 },
@@ -332,8 +332,8 @@
 "asof": "2026-12-22",
 "src": "engine",
 "own": {
-"ret": 2.31,
-"days": 5,
+"ret": 1.74,
+"days": 6,
 "closed": false
 }
 },
@@ -349,8 +349,8 @@
 "asof": "2026-12-22",
 "src": "engine",
 "own": {
-"ret": -0.36,
-"days": 5,
+"ret": -0.04,
+"days": 6,
 "closed": false
 }
 },
@@ -366,8 +366,8 @@
 "asof": "2026-12-22",
 "src": "engine",
 "own": {
-"ret": -2.26,
-"days": 5,
+"ret": -1.81,
+"days": 6,
 "closed": false
 }
 },
@@ -383,8 +383,8 @@
 "asof": "2026-12-22",
 "src": "engine",
 "own": {
-"ret": -1.55,
-"days": 5,
+"ret": -1.3,
+"days": 6,
 "closed": false
 }
 },
@@ -400,8 +400,8 @@
 "asof": "2026-12-22",
 "src": "engine",
 "own": {
-"ret": 0.32,
-"days": 5,
+"ret": 2.67,
+"days": 6,
 "closed": false
 }
 },
@@ -417,8 +417,8 @@
 "asof": "2026-12-24",
 "src": "engine",
 "own": {
-"ret": 0.81,
-"days": 3,
+"ret": 0.67,
+"days": 4,
 "closed": false
 }
 },
@@ -434,8 +434,8 @@
 "asof": "2026-12-24",
 "src": "engine",
 "own": {
-"ret": -2.34,
-"days": 3,
+"ret": -1.75,
+"days": 4,
 "closed": false
 }
 },
@@ -449,6 +449,74 @@
 "rank": 1,
 "exit": "fixed20",
 "asof": "2026-12-29",
+"src": "engine",
+"own": {
+"ret": -0.56,
+"days": 1,
+"closed": false
+}
+},
+{
+"code": "4503",
+"name": "アステラス",
+"term": "mid",
+"pattern": "Ma3b274",
+"pattern_name": "調整明けの反転",
+"close": 2712.0,
+"rank": 1,
+"exit": "fixed20",
+"asof": "2026-12-30",
+"src": "engine",
+"own": {
+"ret": 0.0,
+"days": 0,
+"closed": false
+}
+},
+{
+"code": "7453",
+"name": "良品計画",
+"term": "mid",
+"pattern": "Ma3b274",
+"pattern_name": "調整明けの反転",
+"close": 4680.0,
+"rank": 2,
+"exit": "fixed20",
+"asof": "2026-12-30",
+"src": "engine",
+"own": {
+"ret": 0.0,
+"days": 0,
+"closed": false
+}
+},
+{
+"code": "9843",
+"name": "ニトリＨＤ",
+"term": "mid",
+"pattern": "Ma3b274",
+"pattern_name": "調整明けの反転",
+"close": 3278.0,
+"rank": 3,
+"exit": "fixed20",
+"asof": "2026-12-30",
+"src": "engine",
+"own": {
+"ret": 0.0,
+"days": 0,
+"closed": false
+}
+},
+{
+"code": "9983",
+"name": "ファストリ",
+"term": "mid",
+"pattern": "Ma3b274",
+"pattern_name": "調整明けの反転",
+"close": 76500.0,
+"rank": 4,
+"exit": "fixed20",
+"asof": "2026-12-30",
 "src": "engine",
 "own": {
 "ret": 0.0,
@@ -466,7 +534,7 @@
 ],
 "patterns_updated_at": "2026-12-19T10:44:22+09:00",
 "updated_at": "2026-12-30",
-"last_bar": "2026-12-29",
+"last_bar": "2026-12-30",
 "horizons": [
 5,
 10
@@ -474,43 +542,43 @@
 "cost": 0.1,
 "summary": {
 "oshime": {
-"issued": 65,
-"days": 14,
-"short": 53,
-"mid": 12,
+"issued": 68,
+"days": 15,
+"short": 55,
+"mid": 13,
 "h5": {
-"n": 51,
-"win": 53,
-"avg": 0.6,
-"med": 0.63,
+"n": 54,
+"win": 52,
+"avg": -0.01,
+"med": 0.46,
 "worst": -51.25,
-"excess": -1.53,
+"excess": -2.1,
 "pending": 14
 },
 "h10": {
-"n": 26,
-"win": 81,
-"avg": 4.11,
+"n": 34,
+"win": 76,
+"avg": 4.77,
 "med": 3.42,
 "worst": -3.9,
-"excess": 0.13,
-"pending": 39
+"excess": 0.45,
+"pending": 34
 },
 "own": {
-"n": 15,
-"win": 80,
-"avg": -2.12,
-"med": 0.1,
+"n": 17,
+"win": 82,
+"avg": -1.63,
+"med": 0.47,
 "worst": -39.73,
-"fill": 35,
-"open": 6
+"fill": 34,
+"open": 5
 }
 },
 "n225": {
-"issued": 27,
-"days": 14,
+"issued": 31,
+"days": 15,
 "short": 9,
-"mid": 18,
+"mid": 22,
 "h5": {
 "n": 24,
 "win": 67,
@@ -518,24 +586,24 @@
 "med": 0.91,
 "worst": -3.4,
 "excess": -0.48,
-"pending": 3
+"pending": 7
 },
 "h10": {
-"n": 2,
-"win": 50,
-"avg": 1.64,
-"med": 1.64,
-"worst": -0.8,
-"excess": -2.23,
+"n": 6,
+"win": 67,
+"avg": 5.24,
+"med": 4.62,
+"worst": -1.84,
+"excess": 0.37,
 "pending": 25
 },
 "own": {
-"n": 8,
-"win": 100,
-"avg": 3.99,
-"med": 3.52,
-"worst": 1.05,
-"open": 19
+"n": 9,
+"win": 89,
+"avg": 3.46,
+"med": 3.4,
+"worst": -0.83,
+"open": 22
 }
 },
 "overlap": 6
@@ -729,56 +797,56 @@
 "code": "4324",
 "term": "short",
 "r5": 1.16,
-"r10": null
+"r10": 1.97
 },
 {
 "asof": "2026-12-16",
 "code": "3086",
 "term": "short",
 "r5": 2.63,
-"r10": null
+"r10": -2.08
 },
 {
 "asof": "2026-12-16",
 "code": "4661",
 "term": "short",
 "r5": -0.21,
-"r10": null
+"r10": -0.39
 },
 {
 "asof": "2026-12-16",
 "code": "9843",
 "term": "short",
 "r5": -2.23,
-"r10": null
+"r10": -1.63
 },
 {
 "asof": "2026-12-16",
 "code": "7974",
 "term": "short",
 "r5": 9.96,
-"r10": null
+"r10": 15.75
 },
 {
 "asof": "2026-12-16",
 "code": "8309",
 "term": "mid",
 "r5": 2.61,
-"r10": null
+"r10": 5.15
 },
 {
 "asof": "2026-12-16",
 "code": "9107",
 "term": "mid",
 "r5": 7.47,
-"r10": null
+"r10": 17.46
 },
 {
 "asof": "2026-12-16",
 "code": "9104",
 "term": "mid",
 "r5": 8.36,
-"r10": null
+"r10": 18.94
 },
 {
 "asof": "2026-12-17",
@@ -903,21 +971,21 @@
 "asof": "2026-12-23",
 "code": "4588",
 "term": "short",
-"r5": null,
+"r5": -29.65,
 "r10": null
 },
 {
 "asof": "2026-12-23",
 "code": "2503",
 "term": "short",
-"r5": null,
+"r5": -2.04,
 "r10": null
 },
 {
 "asof": "2026-12-23",
 "code": "9843",
 "term": "short",
-"r5": null,
+"r5": 0.67,
 "r10": null
 },
 {
@@ -996,6 +1064,27 @@
 "term": "short",
 "r5": null,
 "r10": null
+},
+{
+"asof": "2026-12-30",
+"code": "7309",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-30",
+"code": "4452",
+"term": "short",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-30",
+"code": "4911",
+"term": "mid",
+"r5": null,
+"r10": null
 }
 ],
 "n225": [
@@ -1018,28 +1107,28 @@
 "code": "9766",
 "term": "short",
 "r5": 6.72,
-"r10": null
+"r10": 9.1
 },
 {
 "asof": "2026-12-16",
 "code": "4911",
 "term": "short",
 "r5": 1.02,
-"r10": null
+"r10": -1.84
 },
 {
 "asof": "2026-12-16",
 "code": "7974",
 "term": "short",
 "r5": 9.96,
-"r10": null
+"r10": 15.75
 },
 {
 "asof": "2026-12-16",
 "code": "8309",
 "term": "short",
 "r5": 2.61,
-"r10": null
+"r10": 5.15
 },
 {
 "asof": "2026-12-17",
@@ -1184,6 +1273,34 @@
 {
 "asof": "2026-12-29",
 "code": "4506",
+"term": "mid",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-30",
+"code": "4503",
+"term": "mid",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-30",
+"code": "7453",
+"term": "mid",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-30",
+"code": "9843",
+"term": "mid",
+"r5": null,
+"r10": null
+},
+{
+"asof": "2026-12-30",
+"code": "9983",
 "term": "mid",
 "r5": null,
 "r10": null

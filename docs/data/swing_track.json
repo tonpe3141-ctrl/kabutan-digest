@@ -3127,9 +3127,9 @@
 "filled": true,
 "in": "2026-12-24",
 "entry": 5770.0,
-"days": 4,
+"days": 5,
 "open": true,
-"last": 4030.0
+"last": 4065.0
 },
 {
 "asof": "2026-12-23",
@@ -3162,9 +3162,9 @@
 "filled": true,
 "in": "2026-12-25",
 "entry": 4670.0,
-"days": 3,
+"days": 4,
 "open": true,
-"last": 4030.0
+"last": 4065.0
 },
 {
 "asof": "2026-12-24",
@@ -3187,9 +3187,9 @@
 "filled": true,
 "in": "2026-12-28",
 "entry": 3970.0,
-"days": 2,
+"days": 3,
 "open": true,
-"last": 4030.0
+"last": 4065.0
 },
 {
 "asof": "2026-12-28",
@@ -3207,14 +3207,16 @@
 "name": "資生堂",
 "limit": 3950,
 "stop": 3564.25,
-"done": false,
+"done": true,
 "earn": "up",
 "filled": true,
 "in": "2026-12-29",
 "entry": 3953.18,
-"days": 1,
-"open": true,
-"last": 3947.0
+"days": 2,
+"out": "2026-12-30",
+"exit": 4022.75,
+"why": "sell",
+"ret": 1.66
 },
 {
 "asof": "2026-12-28",
@@ -3222,14 +3224,16 @@
 "name": "すかいらーくホールディングス",
 "limit": 3655,
 "stop": 3413.75,
-"done": false,
+"done": true,
 "earn": "mixed",
 "filled": true,
 "in": "2026-12-29",
 "entry": 3657.39,
-"days": 1,
-"open": true,
-"last": 3727.0
+"days": 2,
+"out": "2026-12-30",
+"exit": 3747.0,
+"why": "sell",
+"ret": 2.35
 },
 {
 "asof": "2026-12-29",
@@ -3237,8 +3241,9 @@
 "name": "セコム",
 "limit": 7460,
 "stop": 7100,
-"done": false,
-"earn": "mixed"
+"done": true,
+"earn": "mixed",
+"filled": false
 },
 {
 "asof": "2026-12-29",
@@ -3246,17 +3251,24 @@
 "name": "キリンＨＤ",
 "limit": 2886,
 "stop": 2721,
-"done": false,
-"earn": "none"
+"done": true,
+"earn": "none",
+"filled": false
 },
 {
 "asof": "2026-12-29",
 "code": "7309",
 "name": "シマノ",
 "limit": 20390,
-"stop": 19360,
+"stop": 19366.25,
 "done": false,
-"earn": "none"
+"earn": "none",
+"filled": true,
+"in": "2026-12-30",
+"entry": 20393.75,
+"days": 1,
+"open": true,
+"last": 20535.0
 },
 {
 "asof": "2026-12-29",
@@ -3264,8 +3276,9 @@
 "name": "大塚ＨＤ",
 "limit": 12000,
 "stop": 11240,
-"done": false,
-"earn": "none"
+"done": true,
+"earn": "none",
+"filled": false
 },
 {
 "asof": "2026-12-29",
@@ -3273,32 +3286,51 @@
 "name": "資生堂",
 "limit": 3885,
 "stop": 3510,
+"done": true,
+"earn": "up",
+"filled": false
+},
+{
+"asof": "2026-12-30",
+"code": "7309",
+"name": "シマノ",
+"limit": 20370,
+"stop": 19400,
 "done": false,
-"earn": "up"
+"earn": "none"
+},
+{
+"asof": "2026-12-30",
+"code": "4452",
+"name": "花王",
+"limit": 3985,
+"stop": 3775,
+"done": false,
+"earn": "none"
 }
 ],
 "stats": {
-"n": 98,
+"n": 100,
 "win": 79,
-"avg": -1.49,
-"med": 0.84,
-"pf": 0.51,
+"avg": -1.42,
+"med": 0.89,
+"pf": 0.52,
 "avg_win": 1.97,
 "avg_loss": -14.15,
 "worst": -39.73,
 "days": 4.1,
-"d2": 19,
-"per_day": -0.36,
+"d2": 21,
+"per_day": -0.35,
 "stops": 14,
 "sells": 79,
 "times": 7,
 "small": 23,
 "big_loss": 19,
 "fill": 40,
-"open": 5,
-"open_avg": -8.12,
+"open": 4,
+"open_avg": -9.85,
 "open_up": 2,
-"issued": 260,
+"issued": 262,
 "since": "2026-09-25"
 },
 "mid": {
@@ -4012,9 +4044,9 @@
 "filled": true,
 "in": "2026-10-29",
 "entry": 3512.93,
-"days": 42,
+"days": 43,
 "open": true,
-"last": 4160.0
+"last": 4168.0
 },
 {
 "asof": "2026-10-29",
@@ -4270,9 +4302,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 20030.0,
-"days": 37,
+"days": 38,
 "open": true,
-"last": 26010.0
+"last": 26140.0
 },
 {
 "asof": "2026-11-05",
@@ -4286,9 +4318,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 4340.0,
-"days": 37,
+"days": 38,
 "open": true,
-"last": 6720.0
+"last": 6550.0
 },
 {
 "asof": "2026-11-05",
@@ -4302,9 +4334,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 6970.0,
-"days": 37,
+"days": 38,
 "open": true,
-"last": 9580.0
+"last": 9740.0
 },
 {
 "asof": "2026-11-05",
@@ -4318,9 +4350,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 25485.0,
-"days": 37,
+"days": 38,
 "open": true,
-"last": 27200.0
+"last": 27210.0
 },
 {
 "asof": "2026-11-05",
@@ -4334,9 +4366,9 @@
 "filled": true,
 "in": "2026-11-06",
 "entry": 4165.0,
-"days": 37,
+"days": 38,
 "open": true,
-"last": 4676.0
+"last": 4713.0
 },
 {
 "asof": "2026-11-05",
@@ -4633,9 +4665,9 @@
 "filled": true,
 "in": "2026-11-20",
 "entry": 4147.36,
-"days": 27,
+"days": 28,
 "open": true,
-"last": 4676.0
+"last": 4713.0
 },
 {
 "asof": "2026-11-19",
@@ -4649,9 +4681,9 @@
 "filled": true,
 "in": "2026-11-20",
 "entry": 6452.0,
-"days": 27,
+"days": 28,
 "open": true,
-"last": 7299.0
+"last": 7576.0
 },
 {
 "asof": "2026-11-19",
@@ -4889,9 +4921,9 @@
 "filled": true,
 "in": "2026-12-16",
 "entry": 2978.32,
-"days": 10,
+"days": 11,
 "open": true,
-"last": 3368.0
+"last": 3542.0
 },
 {
 "asof": "2026-12-16",
@@ -4925,6 +4957,16 @@
 "low": 6421.0,
 "earn": "up",
 "filled": false
+},
+{
+"asof": "2026-12-30",
+"code": "4911",
+"name": "資生堂",
+"limit": 3885,
+"stop": 3760,
+"done": false,
+"low": 3947.0,
+"earn": "up"
 }
 ],
 "stats": {
@@ -4946,9 +4988,9 @@
 "big_loss": 56,
 "fill": 46,
 "open": 10,
-"open_avg": 19.7,
+"open_avg": 20.82,
 "open_up": 9,
-"issued": 116,
+"issued": 117,
 "since": "2026-10-01"
 }
 }
