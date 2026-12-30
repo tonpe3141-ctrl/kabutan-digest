@@ -20,7 +20,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -176,7 +176,7 @@ def _run_actions_collect(slot: str, timeout_sec: int = 15 * 60) -> int:
                 break
             if run_id is None and r.get("event") == "workflow_dispatch":
                 ct = _parse_gh_time(r.get("createdAt") or "")
-                if ct and ct >= started_at.replace(microsecond=0):
+                if ct and ct >= started_at.replace(microsecond=0) - timedelta(seconds=30):
                     target = r
                     run_id = r.get("databaseId")
                     print(f"Actions run を特定しました: id={run_id}")

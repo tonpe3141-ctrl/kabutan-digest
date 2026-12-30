@@ -55,10 +55,12 @@ ak_zenba = ai_brief.active_keys("zenba", {
     "slots": {"zenba": {"data": {"theme_flow": {"unknown_codes": [{"code": "9999", "name": "X"}]}}}},
 })
 check("active_keys(zenba) は ai_commentary と themes_add のみ", ak_zenba, ["ai_commentary", "themes_add"])
-b_zenba, _ = ai_brief.build_for("taibike", ("ai_commentary",), 50000)
-b_full, _ = ai_brief.build("taibike", 60000)
-check("build_for は Yahoo AIトピックスを含まない", "Yahoo AIトピックス" not in b_zenba, True)
-check("build_for(ai_commentary) はフル要約より大幅に短い", len(b_zenba) < len(b_full), True)
+_slots = (g.load("latest.json", {}) or {}).get("slots") or {}
+sample_slot = next((s for s in ("taibike", "zenba", "preopen") if s in _slots), "preopen")
+b_sub, _ = ai_brief.build_for(sample_slot, ("ai_commentary",), 50000)
+b_full, _ = ai_brief.build(sample_slot, 60000)
+check("build_for は Yahoo AIトピックスを含まない", "Yahoo AIトピックス" not in b_sub, True)
+check("build_for(ai_commentary) はフル要約より大幅に短い", len(b_sub) < len(b_full), True)
 
 # dashboard.names が bs4 無しで動作する（読み込み確認）
 from dashboard import names as names_mod  # noqa: E402
@@ -66,8 +68,8 @@ check("names.known() が辞書を返す", isinstance(names_mod.known(), dict) an
 
 # antigravity_analyst がインポートでき prepare(--any-date) で材料が書ける
 import antigravity_analyst as ag  # noqa: E402
-rc = ag.prepare("preopen", any_date=True)
-check("antigravity_analyst.prepare(preopen, any_date) 成功", rc, 0)
+rc = ag.prepare(sample_slot, any_date=True)
+check(f"antigravity_analyst.prepare({sample_slot}, any_date) 成功", rc, 0)
 check("antigravity_analyst が material と meta を生成",
       os.path.exists(ag.MATERIAL_PATH) and os.path.exists(ag.META_PATH), True)
 
