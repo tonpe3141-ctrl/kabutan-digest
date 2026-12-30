@@ -168,11 +168,13 @@ def why(b: Brief, d: dict):
         b.add(line)
 
 
-def indicators(b: Brief, d: dict):
+def indicators(b: Brief, d: dict, compact: bool = False):
     """経済指標（indicators.py）。結果・予想・前回と向き、発表の前後15分・60分の値動き、予定、記録。数字は付け直さない。"""
     v = d.get("indicators") or {}
     if not v or not (v.get("rows") or v.get("schedule") or v.get("week")):
         return
+    if compact:
+        v = {**v, "week": [], "schedule": (v.get("schedule") or [])[:5]}
     b.h(f"経済指標（{str(v.get('since') or '')[5:16].replace('T', ' ')}〜。結果・予想・前回と、発表の前後の値動き。"
         "向きは公開の表で機械が付けた。反応は同じ時刻のほかのニュースの分も入る。数字は付け直さない）")
     if v.get("headline"):
@@ -253,7 +255,7 @@ def macro(b: Brief, d: dict):
         b.add(f"ルールの文（参考）: {cut(txt, 500)}")
 
 
-def thermo(b: Brief, d: dict, picks: dict):
+def thermo(b: Brief, d: dict, picks: dict, include_swing: bool = True):
     th = d.get("thermo") or {}
     if not th:
         return
@@ -296,6 +298,8 @@ def thermo(b: Brief, d: dict, picks: dict):
                         f"{name(x['name'])}({'/'.join((x.get('th') or [])[:1])}){pct(x.get('prev'))}→{pct(x.get('now'))}" for x in xs[:6]))
             if rot.get("themes"):
                 b.add("テーマ別: " + "、".join(f"{t['theme']}(置き去り{t['out']}・買われ{t['into']})" for t in rot["themes"]))
+    if not include_swing:
+        return
     supply(b, th.get("supply") or {})
     sw = th.get("swing") or {}
     earn = (picks or {}).get("earn") or {}
@@ -517,49 +521,89 @@ def rank_headlines(rows: list[dict]) -> list[dict]:
                                     key=lambda x: (x[0], x[1]))]
 
 
-def articles(b: Brief, d: dict, slot: str, skip: set | None = None):
+def _title_key(s: str | None) -> str:
+    return re.sub(r"\s+", "", str(s or ""))[:24]
+
+
+def articles(b: Brief, d: dict, slot: str, skip: set | None = None,
+             skip_titles: set[str] | None = None, compact: bool = False):
     skip = skip or set()
+    seen_t = set(skip_titles or ())
     kb = d.get("kabutan") or {}
     b.h("株探（本文。相場の記事は長め）")
     # 決算の節に載せた決算速報は重ねない（同じ本文を2回読ませない）
     flashes = {(it.get("flash") or {}).get("headline") for it in (d.get("earnings") or {}).get("items") or []}
-    for i, a in enumerate(kb.get("articles") or []):
-        if (a.get("headline") or "").replace("【決算速報】", "") in flashes or a.get("url") in skip:
+    kb_limit = 6 if compact else 10
+    kb_added = 0
+    for a in kb.get("articles") or []:
+        if kb_added >= kb_limit:
+            break
+        hl = a.get("headline") or ""
+        if hl.replace("【決算速報】", "") in flashes or a.get("url") in skip:
             continue
-        long = any(k in (a.get("headline") or "") for k in ("大引け", "前引け", "マーケット日報", "明日の株式", "注目すべき", "業種"))
-        b.add(f"- {a.get('timestamp')} {cut(a.get('headline'), 70)}{b.ref('K', a.get('headline'), a.get('url'), '株探')}"
-              f"\n  {cut(a.get('body'), 900 if long else 300)}")
-    hs = [x for x in kb.get("headlines") or [] if not any(k in (x.get("title") or "") for k in _SKIP_HEAD)]
+        tk = _title_key(hl)
+        if tk and tk in seen_t:
+            continue
+        seen_t.add(tk)
+        kb_added += 1
+        long = any(k in hl for k in ("大引け", "前引け", "マーケット日報", "明日の株式", "注目すべき", "業種"))
+        b.add(f"- {a.get('timestamp')} {cut(hl, 70)}{b.ref('K', hl, a.get('url'), '株探')}"
+              f"\n  {cut(a.get('body'), (600 if long else 220) if not compact else (400 if long else 180))}")
+    hs = [x for x in kb.get("headlines") or []
+          if not any(k in (x.get("title") or "") for k in _SKIP_HEAD) and _title_key(x.get("title")) not in seen_t]
+    for x in hs[: (10 if compact else 15)]:
+        seen_t.add(_title_key(x.get("title")))
+    hs = hs[: (10 if compact else 15)]
     if hs:
-        b.add("株探の見出し: " + "／".join(cut(x.get("title"), 60) + b.ref("H", x.get("title"), x.get("url"), "株探") for x in hs[:20]))
+        b.add("株探の見出し: " + "／".join(cut(x.get("title"), 60) + b.ref("H", x.get("title"), x.get("url"), "株探") for x in hs))
     p = d.get("press") or {}
     b.h("一次情報・報道")
-    for x in (p.get("official") or [])[:12]:
+    for x in (p.get("official") or [])[: (6 if compact else 12)]:
         b.add(f"公式 {x.get('source')}: {cut(x.get('title'), 70)}{b.ref('O', x.get('title'), x.get('url'), x.get('source'))}")
     # 指標の結果・予定の短信は「経済指標」の節に構造にして出したので、ここは要人発言だけ（同じ材料を2回読ませない）
     has_ind = bool((d.get("indicators") or {}).get("rows") or (d.get("indicators") or {}).get("schedule"))
-    for x in [x for x in p.get("wire") or [] if not has_ind or x.get("kind") == "remarks"][:20]:
+    for x in [x for x in p.get("wire") or [] if not has_ind or x.get("kind") == "remarks"][: (10 if compact else 20)]:
         b.add(f"短信: {cut(x.get('title'), 80)}{b.ref('W', x.get('title'), x.get('url'), 'トレーダーズ・ウェブ')}")
-    heads = [x for x in p.get("headlines") or [] if not any(k in (x.get("title") or "") for k in _SKIP_HEAD)]
-    for x in rank_headlines(heads)[:32]:
-        b.add(f"見出し {x.get('source')}: {cut(x.get('title'), 70)}{b.ref('P', x.get('title'), x.get('url'), x.get('source'))}")
-    for x in [x for x in p.get("articles") or [] if x.get("url") not in skip][:12]:
-        b.add(f"- {x.get('provider')}: {cut(x.get('headline'), 70)}{b.ref('A', x.get('headline'), x.get('url'), x.get('provider'))}"
-              + ("（有料部分の手前まで）" if x.get("partial") else "") + f"\n  {cut(x.get('body'), 420)}")
-    for x in (p.get("overseas") or [])[:8]:
-        b.add(f"海外 {x.get('source')}: {cut(x.get('title'), 80)}｜{cut(x.get('summary'), 140)}{b.ref('C', x.get('title'), x.get('url'), x.get('source'))}")
-    for x in p.get("macro_articles") or []:
+    pa_added = 0
+    pa_limit = 5 if compact else 8
+    for x in p.get("articles") or []:
+        if pa_added >= pa_limit:
+            break
+        if x.get("url") in skip:
+            continue
         hl = x.get("headline") or ""
-        if has_ind and any(k in hl for k in ("イベントスケジュール", "主な経済指標")):
-            continue        # 「経済指標」の節に予定・結果として読んだ
-        n = 1400 if any(k in hl for k in ("スケジュール", "織り込み")) else 500
-        b.add(f"- マクロ {cut(hl, 60)}{b.ref('X', hl, x.get('url'), x.get('provider') or 'トレーダーズ・ウェブ')}\n  {cut(x.get('body'), n)}")
+        tk = _title_key(hl)
+        if tk and tk in seen_t:
+            continue
+        seen_t.add(tk)
+        pa_added += 1
+        b.add(f"- {x.get('provider')}: {cut(hl, 70)}{b.ref('A', hl, x.get('url'), x.get('provider'))}"
+              + ("（有料部分の手前まで）" if x.get("partial") else "") + f"\n  {cut(x.get('body'), 240 if compact else 320)}")
+    heads = [x for x in p.get("headlines") or []
+             if not any(k in (x.get("title") or "") for k in _SKIP_HEAD) and _title_key(x.get("title")) not in seen_t]
+    ranked = rank_headlines(heads)
+    try:
+        known_names = [n for n in {cleaned for cleaned in (str(x).replace("（株）", "").strip()
+                                                           for x in names_mod.known().values())} if len(n) >= 3]
+    except Exception:
+        known_names = []
+    relevant = [x for x in ranked if _head_score(x.get("title"), known_names) >= 1]
+    if len(relevant) >= 12:
+        ranked = relevant
+    for x in ranked[: (14 if compact else 22)]:
+        b.add(f"見出し {x.get('source')}: {cut(x.get('title'), 70)}{b.ref('P', x.get('title'), x.get('url'), x.get('source'))}")
+    for x in (p.get("overseas") or [])[: (4 if compact else 6)]:
+        b.add(f"海外 {x.get('source')}: {cut(x.get('title'), 80)}｜{cut(x.get('summary'), 120)}{b.ref('C', x.get('title'), x.get('url'), x.get('source'))}")
+    if not compact:
+        for x in p.get("macro_articles") or []:
+            hl = x.get("headline") or ""
+            if has_ind and any(k in hl for k in ("イベントスケジュール", "主な経済指標")):
+                continue        # 「経済指標」の節に予定・結果として読んだ
+            n = 1200 if any(k in hl for k in ("スケジュール", "織り込み")) else 420
+            b.add(f"- マクロ {cut(hl, 60)}{b.ref('X', hl, x.get('url'), x.get('provider') or 'トレーダーズ・ウェブ')}\n  {cut(x.get('body'), n)}")
     ng = [s.get("source") or s.get("key") for s in p.get("status") or [] if s.get("ok") is False]
     if ng:
         b.add("取れなかった情報源（「無かった」ではない）: " + "、".join(str(x) for x in ng))
-    nw = d.get("news") or []
-    if nw:
-        b.add("Yahoo AIトピックス（AI生成。裏付けに使わない）: " + "／".join(cut(x.get("headline"), 50) for x in nw[:6]))
 
 
 # まとめ記事の本文の長さ（字）。値動きの説明の土台なので、ほかの記事より長く読ませる
@@ -568,18 +612,22 @@ RECAP_LEN = {"大引け": 2200, "前引け": 900, "大引け概況": 1400, "前�
              "明日の株式相場": 1000}
 
 
-def recap(b: Brief, d: dict, slot: str, date: str) -> set:
-    """市況のまとめ記事（recap.py が選んだもの）を長めに。ai_commentary の points・views の土台。読んだ URL を返す。"""
+def recap(b: Brief, d: dict, slot: str, date: str) -> tuple[set, set[str]]:
+    """市況のまとめ記事（recap.py が選んだもの）を長めに。ai_commentary の points・views の土台。読んだ (URL集合, 見出しキー集合) を返す。"""
     try:
         arts = recap_mod.select(d.get("kabutan"), d.get("press"), slot, date)
     except Exception:
         arts = []
     if not arts:
-        return set()
+        return set(), set()
     b.h("市況のまとめ記事（ai_commentary の sections・points・views の土台。各社が値動きをどう説明したか）")
     used = set()
+    used_titles: set[str] = set()
     for a in arts:
         used.add(a.get("url"))
+        tk = _title_key(a.get("headline"))
+        if tk:
+            used_titles.add(tk)
         kb = a["_outlet"] == "株探"
         ref = b.ref("K" if kb else "A", a.get("headline"), a.get("url"), a["_outlet"])
         text = recap_mod.clean(a.get("body"))
@@ -591,7 +639,7 @@ def recap(b: Brief, d: dict, slot: str, date: str) -> set:
             continue
         b.add(f"- {a['_outlet']}「{a['_kind']}」{(a.get('published_at') or '')[11:16]} {cut(a.get('headline'), 70)}{ref}"
               f"\n  {cut(text, RECAP_LEN.get(a['_kind'], 900))}")
-    return used
+    return used, used_titles
 
 
 def phase(b: Brief, d: dict, slot: str):
@@ -712,8 +760,105 @@ def macro_flow(b: Brief, d: dict):
             b.add(f"次の{m.get('label')}: {m.get('start')}〜{m.get('end')}（日本で結果 {m.get('jp_result')}・あと{m.get('days')}日）")
 
 
-def extras(b: Brief, d: dict, slot: str, date: str):
-    if slot == "taibike":
+def phase_brief(b: Brief, d: dict):
+    """ai_review を書かない区分向けの局面要約（1〜2行）。"""
+    ph = d.get("phase") or {}
+    if not ph:
+        return
+    st = ph.get("state") or {}
+    mg = ph.get("margin") or {}
+    b.h(f"局面（{ph.get('asof')}）")
+    b.add(f"{ph.get('label')}｜{ph.get('headline')}／25日線から{pct(st.get('dev25'))}・高値から{pct(st.get('from_high'))}"
+          + (f"・信用買残{mg.get('buy')}兆円(1週{pct(mg.get('w1'))})" if mg.get("buy") is not None else ""))
+
+
+def technical_brief(b: Brief, d: dict):
+    """ai_review を書かない区分向けのテクニカル要約（2行）。"""
+    t = d.get("technical") or {}
+    st = t.get("state") or {}
+    if not st:
+        return
+    br = t.get("breadth") or {}
+    nt = ((t.get("topix") or {}).get("nt")) or {}
+    mas = "・".join(f"{m['n']}日{pct(m.get('dev'))}" for m in st.get("mas") or [] if m.get("n") in (25, 75, 200))
+    b.h(f"テクニカル（{t.get('asof')}）")
+    b.add(f"{t.get('headline')}｜{mas}・RSI14 {st.get('rsi')}"
+          + (f"・25日線上{br.get('p25')}%" if br.get("p25") is not None else "")
+          + (f"・NT倍率{nt.get('now')}" if nt.get("now") is not None else ""))
+
+
+def macro_brief(b: Brief, d: dict):
+    """ai_macro を書かない区分向けの主要指標要約（1行）。"""
+    mv = d.get("macro_view") or {}
+    rows = [r for r in mv.get("rows") or [] if r.get("key") in ("usdjpy", "us10y", "jp10y", "wti")]
+    if not rows:
+        return
+    b.h("マクロ（主要指標）")
+    b.add("／".join(f"{r.get('label')} {r.get('last')}{r.get('unit') or ''}(前日{r.get('d1')})" for r in rows))
+
+
+def thermo_brief(b: Brief, d: dict):
+    """ai_picks/ai_review を書かない区分向けの温度・混み合い要約（2行）。"""
+    th = d.get("thermo") or {}
+    if not th:
+        return
+    b.h("温度計（付け直さない）")
+    b.add(f"温度{th.get('temp')}・{th.get('zone')}（前回{th.get('temp_before')}）"
+          + (f"・{th['consensus']}" if th.get("consensus") else ""))
+    rot = ((th.get("crowd") or {}).get("rotation")) or {}
+    if rot.get("themes"):
+        b.add("入れ替わりテーマ別: " + "、".join(
+            f"{t['theme']}(置き去り{t['out']}・買われ{t['into']})" for t in rot["themes"][:6]))
+
+
+def active_keys(slot: str, latest: dict | None = None) -> list[str]:
+    """その区分で実際に材料があり、AI が書くべきキーだけを返す。"""
+    if latest is None:
+        with open(LATEST, encoding="utf-8") as f:
+            latest = json.load(f)
+    date = str(latest.get("date") or "")
+    d = (((latest.get("slots") or {}).get(slot) or {}).get("data")) or {}
+    th = d.get("thermo") or {}
+    sw = th.get("swing") or {}
+    has_orders = bool((sw.get("orders") or []) or ((sw.get("mid") or {}).get("orders") or []))
+    earn = d.get("earnings") or {}
+    has_earn = bool(earn.get("items") or (slot == "taibike" and earn.get("reactions")))
+    unk = bool(((d.get("theme_flow") or {}).get("unknown_codes")) or [])
+    if slot == "preopen":
+        keys = ["ai_commentary", "ai_macro", "ai_news"]
+        ph = d.get("phase") or {}
+        if ph.get("primary") and ph.get("primary") != "normal":
+            keys.append("ai_review")
+        if earn.get("items"):
+            keys.append("ai_earnings")
+        if has_orders:
+            keys.append("ai_picks")
+        return keys
+    if slot == "zenba":
+        keys = ["ai_commentary"]
+        if unk:
+            keys.append("themes_add")
+        return keys
+    keys = ["ai_commentary", "ai_macro", "ai_review", "ai_news"]
+    if has_earn:
+        keys.append("ai_earnings")
+    if has_orders:
+        keys.append("ai_picks")
+    try:
+        led = json.load(open(os.path.join(ROOT, "docs", "data", "ledger.json"), encoding="utf-8"))
+        has_led = any(e.get("first_seen") == date and not e.get("notes") for e in led.get("entries") or [])
+    except (OSError, ValueError):
+        has_led = False
+    if has_led:
+        keys.append("ledger_notes")
+    if unk:
+        keys.append("themes_add")
+    return keys
+
+
+def extras(b: Brief, d: dict, slot: str, date: str,
+           want_ledger: bool = True, want_themes: bool = True):
+    if slot == "taibike" and want_ledger:
         try:
             led = json.load(open(os.path.join(ROOT, "docs", "data", "ledger.json"), encoding="utf-8"))
             todo = [e for e in led.get("entries") or [] if e.get("first_seen") == date and not e.get("notes")]
@@ -724,9 +869,65 @@ def extras(b: Brief, d: dict, slot: str, date: str):
             for e in todo:
                 b.add(f"{name(e.get('name'))}({e['code']}) 引っかかった数字: {'・'.join(e.get('signals') or [])}")
     unk = ((d.get("theme_flow") or {}).get("unknown_codes")) or []
-    if unk and slot != "preopen":
+    if unk and slot != "preopen" and want_themes:
         b.h("テーマ辞書に無い銘柄（分かるものだけ themes_add に書く）")
         b.add("、".join(f"{name(x.get('name'))}({x['code']})" for x in unk))
+
+
+def build_for(slot: str, keys: list[str] | tuple[str, ...] | None = None,
+              limit: int = 60000) -> tuple[str, dict]:
+    """対象キーに合わせて必要な節だけ詰めた要約を作る（品質は落とさずトークン削減）。"""
+    with open(LATEST, encoding="utf-8") as f:
+        latest = json.load(f)
+    if keys is None:
+        keys = active_keys(slot, latest)
+    ks = set(keys)
+    s = (latest.get("slots") or {}).get(slot) or {}
+    d = s.get("data") or {}
+    date = latest.get("date") or ""
+    compact = (slot == "zenba")
+    b = Brief()
+    b.add(f"# {slot} {date} 収集 {s.get('updated_at')}（数字はここと同じものだけを書く）")
+    nk = ((d.get("indices") or {}).get("nikkei") or {})
+    if slot != "preopen" and nk.get("stale"):
+        b.add(f"**今日は東証の休場日。指数・業種・ランキングは前の営業日（{nk.get('asof')}）の引けのもの。今日の値動きとして書かない。**")
+    if slot == "preopen":
+        preopen_session(b, d)
+        world_preopen(b, d)
+        overnight(b, d)
+        indicators(b, d)
+    else:
+        market_session(b, d, slot)
+        why(b, d)
+        indicators(b, d, compact=compact)
+    if "ai_review" in ks:
+        phase(b, d, slot)
+        technical(b, d)
+    else:
+        phase_brief(b, d)
+        if not compact:
+            technical_brief(b, d)
+    if "ai_macro" in ks:
+        macro(b, d)
+        macro_flow(b, d)
+    else:
+        macro_brief(b, d)
+    if "ai_picks" in ks or "ai_review" in ks:
+        thermo(b, d, d.get("picks") or {}, include_swing=("ai_picks" in ks))
+    else:
+        thermo_brief(b, d)
+    if "ai_earnings" in ks:
+        earnings(b, d)
+    if "ai_news" in ks:
+        newsflow(b, d)
+    used, used_titles = recap(b, d, slot, date)
+    articles(b, d, slot, used, used_titles, compact=compact)
+    if "ledger_notes" in ks or "themes_add" in ks:
+        extras(b, d, slot, date, want_ledger=("ledger_notes" in ks), want_themes=("themes_add" in ks))
+    text = "\n".join(b.lines)
+    if len(text) > limit:
+        text = text[:limit] + "\n…（上限で切った）"
+    return text, b.refs
 
 
 def build(slot: str, limit: int) -> tuple[str, dict]:
@@ -755,8 +956,8 @@ def build(slot: str, limit: int) -> tuple[str, dict]:
     thermo(b, d, d.get("picks") or {})
     earnings(b, d)
     newsflow(b, d)
-    used = recap(b, d, slot, latest.get("date") or "")
-    articles(b, d, slot, used)
+    used, used_titles = recap(b, d, slot, latest.get("date") or "")
+    articles(b, d, slot, used, used_titles)
     extras(b, d, slot, latest.get("date") or "")
     text = "\n".join(b.lines)
     if len(text) > limit:
@@ -771,7 +972,10 @@ def main():
         return 2
     slot = args[0]
     limit = int(args[args.index("--max") + 1]) if "--max" in args else 60000
-    text, refs = build(slot, limit)
+    if "--for-active" in args:
+        text, refs = build_for(slot, None, limit)
+    else:
+        text, refs = build(slot, limit)
     with open(REFS.format(slot=slot), "w", encoding="utf-8") as f:
         json.dump(refs, f, ensure_ascii=False)
     print(text)

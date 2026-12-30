@@ -158,6 +158,31 @@ jobs:
         if: steps.slot.outputs.slot != ''
         run: python tools/stamp_assets.py
 
+      - name: 実際に更新された区分を確認
+        id: actual
+        if: steps.slot.outputs.slot != ''
+        env:
+          FALLBACK_SLOT: ${{ steps.slot.outputs.slot }}
+        run: |
+          actual=$(python3 - <<'PY'
+          import json, os
+          fallback = os.environ.get("FALLBACK_SLOT", "")
+          try:
+              d = json.load(open("docs/data/latest.json", encoding="utf-8"))
+              slots = d.get("slots") or {}
+              best, bt = "", ""
+              for k in ("preopen", "zenba", "taibike"):
+                  u = ((slots.get(k) or {}).get("updated_at")) or ""
+                  if u >= bt and u:
+                      best, bt = k, u
+              print(best or fallback)
+          except Exception:
+              print(fallback)
+          PY
+          )
+          echo "slot=$actual" >> "$GITHUB_OUTPUT"
+          echo "実際の更新区分: $actual（予定: $FALLBACK_SLOT）"
+
       - name: 変更をコミットして公開
         if: steps.slot.outputs.slot != ''
         run: |
@@ -168,7 +193,7 @@ jobs:
             echo "変更なし。コミットしません。"
             exit 0
           fi
-          git commit -m "データ更新: ${{ steps.slot.outputs.slot }} ($(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M'))"
+          git commit -m "データ更新: ${{ steps.actual.outputs.slot }} ($(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M'))"
           for i in 1 2 3 4; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0
             echo "push に失敗。$((2 ** i)) 秒待って再試行します。"
@@ -181,7 +206,7 @@ jobs:
       # 「日経225 いま買い場・売り場」をすぐ起動する（API トリガー）。12:00 の予約を待たない。
       # シークレット未設定のときや起動に失敗したときは何もしない（タスク側の予備の予約で動く）。
       - name: 日経225の昼版を起動する
-        if: success() && steps.slot.outputs.slot == 'zenba'
+        if: success() && steps.actual.outputs.slot == 'zenba'
         env:
           FIRE_URL: ${{ secrets.CLAUDE_FIRE_225_URL }}
           FIRE_TOKEN: ${{ secrets.CLAUDE_FIRE_225_TOKEN }}
