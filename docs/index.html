@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%233d4ba8'/%3E%3Cpath d='M20 68 L40 44 L56 58 L80 28' stroke='white' stroke-width='9' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css?v=f61e968d">
+<link rel="stylesheet" href="style.css?v=5006a01b">
 </head>
 <body>
 
@@ -30,6 +30,7 @@
     <nav class="top__nav" aria-label="デスクトップメニュー">
       <button class="top__navbtn" data-view="overview" type="button">総覧</button>
       <button class="top__navbtn" data-view="analysis" type="button">分析</button>
+      <button class="top__navbtn" data-view="institutional" type="button">機関視点</button>
       <button class="top__navbtn" data-view="news" type="button">ニュース</button>
     </nav>
     <div class="top__tools">
@@ -43,14 +44,14 @@
     </div>
   </div>
   <div class="slots" id="slotBar" role="tablist" aria-label="区分"></div>
-  <div class="jumper" id="jumpBar" hidden aria-label="総覧セクション移動"></div>
+  <div class="jumper" id="jumpBar" hidden aria-label="セクション移動"></div>
 </header>
 
 <main id="main" class="main"></main>
 
 <footer class="foot">
-  <p>出典: CNBC（指数・為替・金利・商品）／Yahoo!ファイナンス（ランキング・市況記事）／TDnet（適時開示）／日経（225採用銘柄）／株探・報道各社・公的機関（ニュース）。
-  数値は各サイトの掲載値を自動で集めたもので、正確性・即時性は保証されません。寄りの目安・温度・局面・連想は予測ではなく、決めた規則で機械的に並べたものです。投資判断はご自身の責任でお願いします。</p>
+  <p>出典: CNBC（指数・為替・金利・商品）／Yahoo!ファイナンス（ランキング・市況記事）／TDnet（適時開示）／日経（225採用銘柄・PER）／JPX（投資部門別・空売り集計）／財務省（対外・対内証券売買）／株探・報道各社・公的機関（ニュース）。
+  数値は各サイトの掲載値を自動で集めたもので、正確性・即時性は保証されません。寄りの目安・温度・局面・連想・4象限は予測ではなく、決めた規則で機械的に並べたものです。投資判断はご自身の責任でお願いします。</p>
   <p id="footMeta"></p>
 </footer>
 
@@ -63,6 +64,10 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 3.5L20 6"/><path d="M15 6h5v5"/><path d="M3 21h18"/></svg>
     <span>分析</span>
   </button>
+  <button class="tabs__btn" data-view="institutional" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17"/><circle cx="16" cy="8" r="1.8" fill="currentColor" stroke="none"/><circle cx="8" cy="16" r="1.8" fill="currentColor" stroke="none"/></svg>
+    <span>機関視点</span>
+  </button>
   <button class="tabs__btn" data-view="news" type="button">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7 9h10M7 12.5h10M7 16h6"/></svg>
     <span>ニュース</span>
@@ -74,6 +79,6 @@
   <div class="sheet__body" id="sheetBody"></div>
 </dialog>
 
-<script src="app.js?v=506b6f17"></script>
+<script src="app.js?v=3d08a721"></script>
 </body>
 </html>

@@ -15,13 +15,13 @@ import traceback
 from datetime import date, datetime, timedelta
 from statistics import median
 
-from . import analyze, attrib, bars as bars_mod, commentary, compare as compare_mod, earnings as earnings_mod, indicators as ind_mod, ledger as ledger_mod, macro as macro_mod, macro_flow, names, newsflow, overnight, phase as phase_mod, picks as picks_mod, recap as recap_mod, store, technical, themes as themes_mod, thermo_run, trend
+from . import analyze, attrib, bars as bars_mod, commentary, compare as compare_mod, earnings as earnings_mod, indicators as ind_mod, institutional as inst_mod, ledger as ledger_mod, macro as macro_mod, macro_flow, names, newsflow, overnight, phase as phase_mod, picks as picks_mod, recap as recap_mod, store, technical, themes as themes_mod, thermo_run, trend
 from .config import (
     INTRADAY_SYMBOLS, JP_INDICES, MACRO_SYMBOLS, OVERNIGHT_FUTURES, OVERNIGHT_NAMES, RANKING_PAGES, SLOTS, SPARK_POINTS, SWING_TRACK_PATH,
     THERMO_PATH, US_INDICES, US_SECTOR_ETFS, WORLD_INDICES,
 )
 
-from .sources import cnbc, kabutan_news, news, nikkei225, press, tdnet, yahoojp
+from .sources import cnbc, kabutan_news, news, nikkei225, nikkei_per, press, tdnet, yahoojp
 
 
 def _safe(label: str, fn, default=None):
@@ -238,6 +238,7 @@ def build_preopen(target_date: date) -> dict:
     payload["ai_picks"] = before.get("ai_picks")
     payload["ai_news"] = before.get("ai_news")
     payload["ai_review"] = before.get("ai_review")
+    payload["ai_institutional"] = before.get("ai_institutional")
     payload["prev_review"] = prev_review(latest, target_date, before)
     payload["_earn_rows"] = after_hours
     payload["_news_disc"] = [dict(r, when="前営業日の引け後") for r in after_hours + prev_others]
@@ -410,6 +411,7 @@ def build_session(target_date: date, slot: str) -> dict:
     payload["ai_picks"] = ((slots.get(slot) or {}).get("data") or {}).get("ai_picks")
     payload["ai_news"] = ((slots.get(slot) or {}).get("data") or {}).get("ai_news")
     payload["ai_review"] = ((slots.get(slot) or {}).get("data") or {}).get("ai_review")
+    payload["ai_institutional"] = ((slots.get(slot) or {}).get("data") or {}).get("ai_institutional")
     payload["_earn_rows"] = disc.get("rows") or []
     payload["_after_hours"] = split["after"]
     # 動いた銘柄の材料の照合に使う開示: 今日の開示（分類に当たらない提携・受注・採択なども）と、前営業日の引け後の開示
@@ -711,6 +713,14 @@ def run(slot: str, target_date: date | None = None) -> dict:
         if sup and payload.get("thermo"):
             payload["thermo"]["supply"] = sup
 
+    # 機関投資家の視点（短期×中長期の資金配分・4象限・EPS/PER分解・受け皿銘柄・株主還元集計。DESIGN.md 43章）
+    print("  [機関視点] 資金配分・4象限・EPS/PER分解・受け皿銘柄を集計しています...")
+    payload["institutional"] = _safe("機関視点", lambda: _build_institutional(slot, target_date, payload))
+    if not payload["institutional"]:
+        latest = store.load_latest()
+        if latest.get("date") == target_date.isoformat():
+            payload["institutional"] = (((latest.get("slots") or {}).get(slot) or {}).get("data") or {}).get("institutional")
+
     store.save_slot(target_date, slot, payload)
     store.update_history(target_date, hist_patch)
     removed = store.prune_history()
@@ -795,6 +805,29 @@ def _build_picks(target_date: date, newsflow: dict | None = None) -> dict | None
         if picks_mod.tag_track(track, out.get("asof"), out["earn"]):
             thermo_run._write(SWING_TRACK_PATH, track, indent=0)
         print(f"    ✅ 決算の材料: 候補 {len(out['earn'])} 銘柄、材料の監視 {len(out['watch'])} 銘柄")
+    return out
+
+
+def _build_institutional(slot: str, target_date: date, payload: dict) -> dict | None:
+    """機関投資家の視点（資金配分・4象限・EPS/PER分解・受け皿銘柄・株主還元集計）。"""
+    thermo = thermo_run._read(THERMO_PATH, {}) or {}
+    flows = phase_mod._read(phase_mod.FLOWS_PATH, {}) or {}
+    bars_macro = (bars_mod.load() or {}).get("macro") or {}
+    ohlc = bars_mod.load_ohlc() or {}
+    per_map = nikkei_per.load_cache() or {}
+    history = store.previous_sessions(target_date, count=20)
+    themes = themes_mod.load_themes()
+    members = {c["code"]: {"sector": c.get("sector"), "name": c.get("name")} for c in nikkei225._load_cache()}
+    out = inst_mod.build(
+        slot, target_date.isoformat(), payload,
+        thermo=thermo, flows=flows, bars_macro=bars_macro, per_map=per_map,
+        ohlc=ohlc, history_days=history, themes=themes, members=members,
+    )
+    if out:
+        sec = out.get("sectors") or {}
+        veh = out.get("vehicles") or {}
+        print(f"    ✅ 機関視点: {sec.get('n') or 0}業種・流入代表 {len(veh.get('inflow') or [])}・"
+              f"流出代表 {len(veh.get('outflow') or [])}・点検 {len(out.get('traps') or [])}件")
     return out
 
 

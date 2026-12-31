@@ -94,6 +94,7 @@ const S = {
   slot: null, view: 'overview', chapter: null, lastChapter: null, slotPinned: null,
   movTab: 'value', newsFilter: 'all', newsQuery: '', newsLimit: 40,
   macroTab: 'link', chTocOpen: false,
+  instFlowTab: 'jpx', instSecTab: 'split', instVehTab: 'inflow',
   offline: false, loadedKey: null, jump: null,
 };
 let jumpObserver = null;
@@ -1297,6 +1298,10 @@ function sectorBody(slot) {
     ['連想の内訳', () => outlookCard(d.sector_outlook)],
     ['時間軸', () => trendCard(d.sector_trend)],
     ['テーマ', () => themeCard(d.theme_flow, slot)],
+    ['機関視点へ', () => card(null, [
+      h('p', { class: 'read__body', style: 'margin:0', text: '41業種の中長期4象限ローテーションと大口資金の偏り・改善帯（反発注意）は「機関視点」にまとめています。' }),
+      h('button', { class: 'linkbtn', type: 'button', text: '機関視点で見る', onclick: () => go('institutional') }),
+    ])],
   ];
 }
 function outlookCard(so) {
@@ -1421,6 +1426,10 @@ function macroBody(slot) {
   return [
     ['金利・為替・商品', () => macroTable(mv)],
     ['マクロの流れ', () => macroFlowCard(mf)],
+    ['機関視点へ', () => card(null, [
+      h('p', { class: 'read__body', style: 'margin:0', text: '海外投資家・投資主体別の売買動向（JPX・財務省）と空売り比率は「機関視点」にまとめています。' }),
+      h('button', { class: 'linkbtn', type: 'button', text: '機関視点で見る', onclick: () => go('institutional') }),
+    ])],
     ['読み', () => (arr(am.sections).length ? card('読み', readList(am.sections)) : (mv.commentary ? card('読み', readList(mv.commentary.sections)) : null))],
     ['会合', () => scheduleCard(slot)],
     ['指標の結果', () => indicatorCard(ind)],
@@ -1433,8 +1442,6 @@ function macroFlowCard(mf) {
   if (mf.link && arr(mf.link.rows).length) tabs.push(['link', '連動']);
   if (mf.real && isNum(mf.real.nom)) tabs.push(['real', '実質金利']);
   if (mf.policy && arr(mf.policy.rows).length) tabs.push(['policy', '政策金利']);
-  if (mf.foreign && arr(mf.foreign.weeks).length) tabs.push(['foreign', '海外勢']);
-  if (mf.short && isNum(mf.short.ratio)) tabs.push(['short', '空売り']);
   if (!tabs.length) return null;
   if (!tabs.some(([k]) => k === S.macroTab)) S.macroTab = tabs[0][0];
   const body = h('div', {});
@@ -1479,26 +1486,6 @@ function macroFlowCard(mf) {
         ]));
       }
       body.appendChild(h('p', { class: 'note', text: '短期国債 − 政策金利の実勢を 0.25% で割った目安で、織り込み確率ではありません。' }));
-    } else if (k === 'foreign') {
-      const fo = mf.foreign;
-      if (fo.headline) body.appendChild(h('p', { class: 'read__body', style: 'margin:0 0 8px' }, rich(fo.headline)));
-      if (fo.evidence) body.appendChild(h('p', { class: 'note', style: 'margin:0 0 10px' }, rich(fo.evidence)));
-      const wks = arr(fo.weeks).slice(-12);
-      if (wks.length) {
-        const val = (w) => (isNum(w.stock) ? w.stock : isNum(w.val) ? w.val : isNum(w.net) ? w.net : null);
-        const rows = wks.map((w) => ({ label: md(w.d || w.date || w.end || w.week || ''), v: val(w), text: isNum(val(w)) ? sgn(val(w), 0) + '億' : '—' }));
-        if (rows.some((r) => isNum(r.v))) body.appendChild(divBars(rows.reverse()));
-      }
-      body.appendChild(h('p', { class: 'note', text: '財務省「対外・対内証券売買契約等（週次）」の非居住者による日本株の差引。売り越しを売る理由として使う根拠はありません。' }));
-    } else if (k === 'short') {
-      const sh = mf.short;
-      body.appendChild(h('div', { class: 'kpis', style: 'margin-top:0' }, [
-        kpi('空売り比率', fmt(sh.ratio, 1) + '%', md(sh.date)),
-        kpi('5日平均', isNum(sh.r5) ? fmt(sh.r5, 1) + '%' : '—'),
-        kpi('1年の位置', isNum(sh.rank) ? sh.rank + '%' : '—', `${sh.n_days || 250}日中`),
-      ]));
-      if (sh.text) body.appendChild(h('p', { class: 'note' }, rich(sh.text)));
-      body.appendChild(h('p', { class: 'note', text: 'JPX の日次集計（需給の事実）。検証は1年だけで「売りが溜まった＝上がる」とは書きません。' }));
     }
   };
   const seg = h('div', { class: 'seg seg--wrap', role: 'tablist' }, tabs.map(([k, l]) => h('button', {
@@ -1706,6 +1693,634 @@ function weeklyHead() {
 function weeklyBody() {
   const w = S.weekly;
   return [['週報', () => card(null, readList(w.sections))]];
+}
+
+/* ==================== 機関視点 ==================== */
+const INST_JUMPS = [
+  ['inst-head', '結論'],
+  ['inst-short', '短期'],
+  ['inst-flow', '主体'],
+  ['inst-style', '器・EPS'],
+  ['inst-map', '4象限'],
+  ['inst-veh', '受け皿'],
+  ['inst-trap', '点検'],
+];
+const QUAD_BADGE = { lead: 'up', fade: 'plain', turn: 'warn', lag: 'down' };
+const okuFmt = (v, withSign = true) => {
+  if (!isNum(v)) return '—';
+  const sg = withSign ? (v > 0 ? '+' : v < 0 ? '-' : '±') : (v < 0 ? '-' : '');
+  const a = Math.abs(v);
+  return a >= 10000 ? `${sg}${(a / 10000).toFixed(2)}兆` : `${sg}${fmt(a, 0)}億`;
+};
+/* 区分より後の値を混ぜずに ai_institutional を取る（前場は大引を参照せず寄り前の分を使う） */
+function aiInstOf(slot) {
+  const cur = (sd(slot) || {}).ai_institutional;
+  if (cur && cur.headline) return { a: cur, label: SLOT_LABEL[slot] };
+  if (slot !== 'preopen') {
+    const pre = (sd('preopen') || {}).ai_institutional;
+    if (pre && pre.headline) return { a: pre, label: '寄り前' };
+  }
+  return null;
+}
+function instOf(slot) {
+  return (sd(slot) || {}).institutional || null;
+}
+function renderInstitutional() {
+  const slot = S.slot;
+  if (!sd(slot)) return [noSlotCard()];
+  const ins = instOf(slot);
+  const mf = (sd(slot) || {}).macro_flow || pick('macro_flow', slot) || {};
+  if (!ins && !mf.foreign && !mf.short && !mf.size) {
+    return [card('機関視点', empty('この区分の機関視点データはまだありません'))];
+  }
+  const head = markOv(safe('機関視点の結論', () => instHeadCard(slot, ins || {}, mf)), 'inst-head', 1);
+  const shortC = markOv(safe('短期の資金シフト', () => instShortCard(slot, ins || {}, mf)), 'inst-short', 2);
+  const flowC = markOv(safe('投資主体別の資金フロー', () => instFlowCard(ins || {}, mf)), 'inst-flow', 3);
+  const styleC = markOv(safe('株高の中身と器', () => instStyleCard(ins || {}, mf)), 'inst-style', 4);
+  const mapC = markOv(safe('資金シフト地図', () => instMapCard(ins || {})), 'inst-map', 5);
+  const vehC = markOv(safe('受け皿銘柄', () => instVehicleCard(ins || {})), 'inst-veh', 6);
+  const trapC = markOv(safe('思い込み点検', () => instTrapCard(slot, ins || {})), 'inst-trap', 7);
+  return [h('div', { class: 'inst' }, [
+    head,
+    h('div', { class: 'inst__grid' }, [
+      h('div', { class: 'inst__main' }, [shortC, mapC, vehC].filter(Boolean)),
+      h('div', { class: 'inst__side' }, [flowC, styleC, trapC].filter(Boolean)),
+    ]),
+  ].filter(Boolean))];
+}
+
+function instTermBox(kindLabel, cls, sec) {
+  if (!sec || (!sec.title && !sec.body)) return null;
+  const [body, so] = splitSo(sec.body || '');
+  return h('div', { class: 'inst-term ' + cls }, [
+    h('div', { class: 'inst-term__kicker' }, badge(kindLabel, cls === 'inst-term--short' ? 'up' : '')),
+    sec.title ? h('h3', { class: 'inst-term__title', text: sec.title }) : null,
+    body ? h('p', { class: 'inst-term__body' }, rich(body)) : null,
+    soLine(so),
+  ]);
+}
+
+function instHeadCard(slot, ins, mf) {
+  const ai = aiInstOf(slot);
+  const pl = ins.players || {};
+  const val = ins.valuation || {};
+  const sec = ins.sectors || {};
+  const sh = (ins.short_term && ins.short_term.short) || mf.short || {};
+  const szRows = arr(mf.size && mf.size.rows);
+  const valRow = szRows.find((r) => r.key === 'value'), groRow = szRows.find((r) => r.key === 'growth');
+  const topSec = arr(sec.rows)[0];
+
+  const kpis = [];
+  if (pl.sums4 && isNum(pl.sums4.foreign)) {
+    const fSt = pl.streaks && pl.streaks.foreign;
+    kpis.push(kpi('海外勢（4週）', okuFmt(pl.sums4.foreign), fSt ? `${fSt.n}週連続${fSt.dir === 'buy' ? '買' : '売'}` : '東証プライム', tone(pl.sums4.foreign)));
+  }
+  if (valRow && groRow && isNum(valRow.rel20) && isNum(groRow.rel20)) {
+    const gap = valRow.rel20 - groRow.rel20;
+    const dom = gap >= 0 ? 'バリュー' : 'グロース';
+    kpis.push(kpi('優位スタイル', dom, `20日差 ${sgn(Math.abs(gap), 1)}pt`));
+  }
+  if (topSec) {
+    kpis.push(kpi('強さ1位', trunc(topSec.g, 8), `${topSec.quad_label || ''} 60日${pct(topSec.rs60, 0)}`, 'up'));
+  }
+  if (isNum(sh.ratio)) {
+    kpis.push(kpi('空売り比率', fmt(sh.ratio, 1) + '%', `5日平均 ${isNum(sh.r5) ? fmt(sh.r5, 1) + '%' : '—'}`));
+  } else if (val.horizons && arr(val.horizons).length) {
+    const h20 = arr(val.horizons).find((x) => x.days === 20) || val.horizons[val.horizons.length - 1];
+    kpis.push(kpi(`予想EPS(${h20.days}日)`, pct(h20.eps_pct, 1), h20.driver === 'eps' ? '業績主導' : 'PER主導', tone(h20.eps_pct)));
+  }
+
+  let headline = '', gist = '', when = md(ins.asof) ? `${md(ins.asof)}時点` : '';
+  let dual = null, shifts = null, src = null;
+  if (ai) {
+    const a = ai.a;
+    headline = a.headline;
+    gist = a.gist || '';
+    const aiName = String(a.method || '').split(' ')[0] || 'AI';
+    when = `${aiName}・${ai.label} ${hm(a.generated_at) || ''}`.trim();
+    dual = h('div', { class: 'inst-dual' }, [
+      instTermBox('短期（今日〜数日）', 'inst-term--short', a.short_term),
+      instTermBox('中長期（数週〜数か月）', 'inst-term--mid', a.mid_term),
+    ].filter(Boolean));
+    if (arr(a.shifts).length) {
+      shifts = h('div', { style: 'margin-top:12px' }, [
+        h('div', { class: 'col__title', text: '配分が動く条件（もし〜なら）' }),
+        h('div', { class: 'ifs' }, arr(a.shifts).map((p) => {
+          const m = /^もし(.+?)(なら|たら|れば)[、,](.*)$/.exec(p);
+          return h('div', { class: 'if' }, [h('span', { class: 'if__mark', text: 'もし' }),
+            h('div', { class: 'if__body' }, m ? [h('b', {}, rich(m[1] + m[2])), h('br'), ...rich(m[3])] : rich(p.replace(/^もし/, '')))]);
+        })),
+      ]);
+    }
+    src = sourcesBlock(a.sources);
+  } else {
+    headline = topSec
+      ? `資金は${arr(sec.overweight).slice(0, 2).join('・')}に傾き、${arr(sec.underweight).slice(0, 2).join('・')}は下位`
+      : (pl.headline || val.headline || '機関投資家の資金配分');
+    gist = [pl.headline, val.headline].filter(Boolean).join('。') + (pl.headline || val.headline ? '。' : '');
+    when = [when, '自動集計'].filter(Boolean).join('・');
+  }
+  const [gBody, gSo] = splitSo(gist);
+  return h('section', { class: 'card chhead' }, [
+    h('div', { class: 'chhead__kicker' }, [badge('機関視点', ''), when ? h('span', { text: when }) : null]),
+    h('h2', { class: 'chhead__title', text: headline }),
+    gBody ? h('p', { class: 'chhead__gist' }, rich(gBody)) : null,
+    soLine(gSo),
+    kpis.length ? h('div', { class: 'kpis' }, kpis) : null,
+    dual,
+    shifts,
+    src,
+  ]);
+}
+
+function instShortCard(slot, ins, mf) {
+  const st = ins.short_term || {};
+  const sh = st.short || mf.short || null;
+  const rot = st.rotation || null;
+  const up = st.us_pulse || null;
+  const sp = st.session_pulse || null;
+  const sec = ins.sectors || {};
+  const byG = new Map(arr(sec.rows).map((r) => [r.g, r]));
+  const kids = [];
+
+  if (sh && isNum(sh.ratio)) {
+    kids.push(h('div', { class: 'kpis', style: 'margin-top:0;margin-bottom:10px' }, [
+      kpi('空売り比率', fmt(sh.ratio, 1) + '%', md(sh.date)),
+      kpi('5日平均', isNum(sh.r5) ? fmt(sh.r5, 1) + '%' : '—', isNum(sh.rank) ? `1年の${sh.rank}%位置` : ''),
+      isNum(sh.total) ? kpi('東証売買代金', fmt(sh.total / 1e6, 2) + '兆', isNum(sh.total_ratio) ? `20日比 ${sh.total_ratio}%` : (sh.total_avg20 ? `20日比 ${Math.round(sh.total / sh.total_avg20 * 100)}%` : '')) : null,
+    ].filter(Boolean)));
+  }
+
+  if (up) {
+    const grpList = (title, list, cls) => h('div', { class: 'inst-box' }, [
+      h('div', { class: 'inst-box__title' }, [h('span', { class: cls, text: title })]),
+      arr(list).length
+        ? h('div', { class: 'inst-box__list' }, arr(list).map((x) => h('div', { style: 'font-size:13px;line-height:1.5' }, [
+          h('b', { text: x.g }), `（${x.rank}位・${x.quad}）`, h('span', { class: 'num ' + tone(x.us_score), text: ` 米${sgn(x.us_score, 2)}` })])))
+        : h('div', { class: 'muted', style: 'font-size:12.5px', text: '該当なし' }),
+    ]);
+    kids.push(h('div', { class: 'col__title', text: '米国の風 × 日本の中長期強弱（寄り前）' }));
+    if (arr(up.strong_tw).length || arr(up.weak_tw).length || arr(up.strong_hw).length) {
+      kids.push(h('div', { class: 'inst-split', style: 'margin-bottom:10px' }, [
+        grpList('強い業種 × 米追風', up.strong_tw, 'up'),
+        grpList('弱い業種 × 米追風（短期反発の種）', up.weak_tw, ''),
+      ]));
+      if (arr(up.strong_hw).length) kids.push(grpList('強い業種 × 米向風（押し目・利益確定の点検）', up.strong_hw, 'down'));
+    } else {
+      kids.push(h('div', { class: 'inst-split', style: 'margin-bottom:10px' }, [
+        h('div', { class: 'inst-box' }, [
+          h('div', { class: 'inst-box__title' }, h('span', { class: 'up', text: '相対的に底堅い（連想上位）' })),
+          ...arr(up.tw_top).map((x) => h('div', { style: 'font-size:13px' }, [x.sector.replace(/（.+）/, ''), ' ', h('span', { class: 'num ' + tone(x.score), text: sgn(x.score, 2) })])),
+        ]),
+        h('div', { class: 'inst-box' }, [
+          h('div', { class: 'inst-box__title' }, h('span', { class: 'down', text: '重くなりやすい（連想下位）' })),
+          ...arr(up.hw_bot).map((x) => h('div', { style: 'font-size:13px' }, [x.sector.replace(/（.+）/, ''), ' ', h('span', { class: 'num ' + tone(x.score), text: sgn(x.score, 2) })])),
+        ]),
+      ]));
+    }
+  }
+
+  if (sp) {
+    if (arr(sp.top3).length || arr(sp.bot3).length) {
+      kids.push(h('div', { class: 'inst-split', style: 'margin-bottom:10px' }, [
+        h('div', { class: 'inst-box' }, [
+          h('div', { class: 'inst-box__title' }, h('span', { class: 'up', text: '当日33業種 上位' })),
+          ...arr(sp.top3).map((x) => h('div', { style: 'font-size:13px;display:flex;justify-content:space-between' }, [x.sector, h('b', { class: 'num up', text: pct(x.pct, 2) })])),
+        ]),
+        h('div', { class: 'inst-box' }, [
+          h('div', { class: 'inst-box__title' }, h('span', { class: 'down', text: '当日33業種 下位' })),
+          ...arr(sp.bot3).map((x) => h('div', { style: 'font-size:13px;display:flex;justify-content:space-between' }, [x.sector, h('b', { class: 'num down', text: pct(x.pct, 2) })])),
+        ]),
+      ]));
+    }
+    if (arr(sp.new_value).length || arr(sp.rank_up).length) {
+      const chips = (lst, labelFn) => h('div', { class: 'stockchips' }, arr(lst).slice(0, 6).map((x) => h('button', {
+        class: 'stockchip', type: 'button', onclick: () => openStock(x.code, x.name),
+      }, [clean(x.name), h('span', { class: 'muted', text: labelFn(x) }), isNum(x.pct) ? h('span', { class: 'num ' + tone(x.pct), text: pct(x.pct, 1) }) : null])));
+      if (arr(sp.new_value).length) {
+        kids.push(h('div', { class: 'col__title', style: 'margin-top:8px', text: '売買代金ランキングの新顔' }));
+        kids.push(chips(sp.new_value, (x) => `${x.rank}位`));
+      }
+      if (arr(sp.rank_up).length) {
+        kids.push(h('div', { class: 'col__title', style: 'margin-top:8px', text: '売買代金 順位急上昇' }));
+        kids.push(chips(sp.rank_up, (x) => `${x.prev_rank}→${x.rank}`));
+      }
+    }
+  }
+
+  if (arr(sec.rising).length || arr(sec.falling).length) {
+    const mk = (title, list, cls) => h('div', { class: 'inst-box' }, [
+      h('div', { class: 'inst-box__title' }, h('span', { class: cls, text: title })),
+      arr(list).length ? h('div', { class: 'inst-box__list' }, arr(list).slice(0, 5).map((g) => {
+        const r = byG.get(g) || {};
+        return h('div', { style: 'font-size:12.5px;display:flex;justify-content:space-between;gap:6px' }, [
+          h('span', { text: `${g}` }),
+          h('span', { class: 'num muted', text: `${r.rank20 || r.rank5 || '—'}→${r.rank || '—'}位` }),
+        ]);
+      })) : h('div', { class: 'muted', style: 'font-size:12px', text: '該当なし' }),
+    ]);
+    kids.push(h('div', { class: 'col__title', style: 'margin-top:10px', text: '順位が急に動いた業種（5〜20日）' }));
+    kids.push(h('div', { class: 'inst-split' }, [
+      mk('急浮上（資金流入の初動候補）', sec.rising, 'up'),
+      mk('急落（資金流出の点検）', sec.falling, 'down'),
+    ]));
+  }
+
+  if (rot && (arr(rot.out).length || arr(rot.into).length)) {
+    kids.push(h('div', { class: 'col__title', style: 'margin-top:12px', text: `日次の主役入れ替わり（${md(rot.prev)} → ${md(rot.asof)}）` }));
+    if (arr(rot.themes).length) {
+      kids.push(h('div', { class: 'chips', style: 'margin-top:0;margin-bottom:8px' }, arr(rot.themes).slice(0, 6).map((t) => badge(
+        `${t.theme} 抜${t.out}/入${t.into}`, t.out > t.into ? 'down' : t.into > t.out ? 'up' : 'plain'))));
+    }
+    const rChips = (title, lst, cls) => h('div', { class: 'inst-box' }, [
+      h('div', { class: 'inst-box__title' }, h('span', { class: cls, text: title })),
+      h('div', { class: 'inst-box__list' }, arr(lst).slice(0, 5).map((x) => h('button', {
+        class: 'row', type: 'button', style: 'padding:5px 2px', onclick: () => openStock(x.code, x.name),
+      }, [
+        h('div', { class: 'row__name', style: 'font-size:13px' }, [clean(x.name), x.th && x.th[0] ? h('span', { class: 'row__code', text: '#' + x.th[0] }) : null]),
+        h('div', { class: 'row__right num ' + tone(x.now), style: 'font-size:12px;font-weight:700', text: `${pct(x.prev, 0)}→${pct(x.now, 0)}` }),
+      ]))),
+    ]);
+    kids.push(h('div', { class: 'inst-split' }, [
+      rChips(`前日の主役→置き去り(${rot.n_out || arr(rot.out).length})`, rot.out, 'down'),
+      rChips(`出遅れ→買われた(${rot.n_into || arr(rot.into).length})`, rot.into, 'up'),
+    ]));
+  }
+  if (!kids.length) return null;
+  return card('短期の資金シフト（毎日更新）', kids, {
+    meta: slot === 'preopen' ? '寄り前点検' : `${SLOT_LABEL[slot]}更新`,
+    foot: '空売り比率は需給の事実で「売りが溜まった＝上がる」とは限りません（検証は1年のみ）。主役の入れ替わりは対市場（全銘柄中央値）との差で、明日の予測ではありません。',
+  });
+}
+
+function instFlowCard(ins, mf) {
+  const pl = ins.players;
+  const fo = mf.foreign;
+  const tabs = [];
+  if (pl && arr(pl.rows).length) tabs.push(['jpx', '東証6主体（JPX）']);
+  if (fo && arr(fo.weeks).length) tabs.push(['mof', '海外勢長期（財務省）']);
+  if (!tabs.length) return null;
+  if (!tabs.some(([k]) => k === S.instFlowTab)) S.instFlowTab = tabs[0][0];
+  const body = h('div', {});
+  const draw = () => {
+    body.textContent = '';
+    if (S.instFlowTab === 'jpx' && pl) {
+      if (pl.headline) body.appendChild(h('p', { class: 'read__body', style: 'margin:0 0 10px;font-size:14px' }, rich(pl.headline)));
+      const labels = arr(pl.labels);
+      const shortLab = { foreign: '海外', trust: '信託', corp: '法人', fund: '投信', prop: '自己', indiv: '個人' };
+      const bars = labels.map(({ key, label }) => {
+        const v = (pl.sums4 || {})[key];
+        const st = (pl.streaks || {})[key];
+        const tag = st && st.n >= 2 ? `(${st.n}週${st.dir === 'buy' ? '買' : '売'})` : '';
+        return { label: (shortLab[key] || label) + tag, v, text: okuFmt(v) };
+      });
+      body.appendChild(divBars(bars));
+      const rows = arr(pl.rows).slice(0, 6);
+      if (rows.length) {
+        body.appendChild(h('div', { class: 'inst-tblwrap', style: 'margin-top:12px' }, h('table', { class: 'table table--narrow' }, [
+          h('thead', {}, h('tr', {}, [h('th', { text: '週' }), h('th', { text: '海外' }), h('th', { text: '信託' }), h('th', { text: '法人' }), h('th', { text: '個人' })])),
+          h('tbody', {}, rows.map((r) => h('tr', {}, [
+            h('td', { class: 'l num muted', text: md(r.end) }),
+            ...['foreign', 'trust', 'corp', 'indiv'].map((k) => h('td', { class: 'num ' + tone(r[k]), text: okuFmt(r[k]) })),
+          ]))),
+        ])));
+      }
+      body.appendChild(h('p', { class: 'note', text: `東証プライムの投資部門別差引（直近${pl.n_weeks || 4}週累計。信託銀行は年金等、事業法人は自社株買いを含みます）。` }));
+    } else if (S.instFlowTab === 'mof' && fo) {
+      if (fo.headline) body.appendChild(h('p', { class: 'read__body', style: 'margin:0 0 8px;font-size:14px' }, rich(fo.headline)));
+      if (isNum(fo.res_bond4) || isNum(fo.nr_bond4)) {
+        body.appendChild(h('div', { class: 'kpis', style: 'margin:0 0 10px' }, [
+          kpi('海外株(4週)', okuFmt(fo.s4), isNum(fo.rank) ? `3年 ${fo.rank}%位置` : '', tone(fo.s4)),
+          kpi('年初来累計', okuFmt(fo.ytd), '', tone(fo.ytd)),
+          isNum(fo.res_bond4) ? kpi('日本勢外債(4週)', okuFmt(fo.res_bond4), '+は円売り側', tone(fo.res_bond4)) : null,
+        ].filter(Boolean)));
+      }
+      const wks = arr(fo.weeks).slice(-12);
+      if (wks.length) {
+        const rows = wks.map((w) => {
+          const v = isNum(w.v) ? w.v : isNum(w.stock) ? w.stock : isNum(w.val) ? w.val : isNum(w.net) ? w.net : null;
+          return { label: md(w.end || w.d || w.date || ''), v, text: isNum(v) ? okuFmt(v) : '—' };
+        });
+        if (rows.some((r) => isNum(r.v))) body.appendChild(divBars(rows.reverse()));
+      }
+      if (fo.evidence) body.appendChild(h('p', { class: 'note' }, rich(fo.evidence)));
+      body.appendChild(h('p', { class: 'note', text: '財務省「対外・対内証券売買契約等（週次）」。売り越しが偏った週のあとも日経は弱くなく、売り越しを売る理由とする根拠は過去データにありません。' }));
+    }
+  };
+  const seg = h('div', { class: 'seg', role: 'tablist' }, tabs.map(([k, l]) => h('button', {
+    class: 'seg__btn', type: 'button', role: 'tab', 'aria-selected': String(S.instFlowTab === k), text: l,
+    onclick: (e) => {
+      S.instFlowTab = k;
+      seg.querySelectorAll('.seg__btn').forEach((b) => b.setAttribute('aria-selected', String(b === e.currentTarget)));
+      draw();
+    },
+  })));
+  draw();
+  return card('投資主体別の資金フロー', [seg, body], {
+    meta: pl && pl.asof ? `${md(pl.asof)}週まで` : (fo && fo.asof ? `${md(fo.asof)}週まで` : ''),
+  });
+}
+
+function instStyleCard(ins, mf) {
+  const val = ins.valuation;
+  const sz = mf.size;
+  if (!val && (!sz || !arr(sz.rows).length)) return null;
+  const kids = [];
+  if (val) {
+    const hs = arr(val.horizons);
+    kids.push(h('div', { class: 'col__title', text: '株高の中身（予想EPS vs PER 分解）' }));
+    kids.push(h('div', { class: 'kpis', style: 'margin-top:0;margin-bottom:8px' }, [
+      kpi('日経PER', fmt(val.per, 2) + '倍', isNum(val.per_pos) ? `蓄積内 ${val.per_pos}%位置` : ''),
+      kpi('予想EPS', fmt(val.eps, 1) + '円', `${val.n_days}日分`),
+    ]));
+    if (hs.length) {
+      kids.push(h('div', { class: 'inst-tblwrap' }, h('table', { class: 'table table--narrow' }, [
+        h('thead', {}, h('tr', {}, [h('th', { text: '期間' }), h('th', { text: '日経' }), h('th', { text: 'EPS(業績)' }), h('th', { text: 'PER(倍率)' }), h('th', { text: '主因' })])),
+        h('tbody', {}, hs.map((r) => h('tr', {}, [
+          h('td', { class: 'l num', text: `${r.days}営業日` }),
+          h('td', { class: 'num ' + tone(r.nk_pct), text: pct(r.nk_pct, 1) }),
+          h('td', { class: 'num ' + tone(r.eps_pct), text: pct(r.eps_pct, 1) }),
+          h('td', { class: 'num ' + tone(r.per_pct), text: pct(r.per_pct, 1) }),
+          h('td', { text: r.driver === 'eps' ? '業績' : '倍率' }),
+        ]))),
+      ])));
+    }
+    if (arr(val.spark_eps).length > 3 || arr(val.spark_per).length > 3) {
+      kids.push(h('div', { class: 'inst-mini' }, [
+        h('div', { class: 'inst-mini__item' }, [
+          h('div', { class: 'inst-mini__head' }, ['予想EPS推移', h('b', { class: 'num', text: fmt(val.eps, 0) })]),
+          spark(val.spark_eps, 130, 32),
+        ]),
+        h('div', { class: 'inst-mini__item' }, [
+          h('div', { class: 'inst-mini__head' }, ['PER推移', h('b', { class: 'num', text: fmt(val.per, 2) })]),
+          spark(val.spark_per, 130, 32),
+        ]),
+      ]));
+    }
+  }
+  if (sz && arr(sz.rows).length) {
+    kids.push(h('div', { class: 'col__title', style: val ? 'margin-top:16px' : '', text: 'お金が入っている「器」（TOPIX対比pt）' }));
+    if (sz.text) kids.push(h('p', { class: 'note', style: 'margin:0 0 8px' }, rich(sz.text)));
+    kids.push(h('div', { class: 'inst-tblwrap' }, h('table', { class: 'table table--narrow' }, [
+      h('thead', {}, h('tr', {}, [h('th', { text: '区分' }), h('th', { text: '5日差' }), h('th', { text: '20日差' }), h('th', { text: '60日差' }), h('th', { text: '60日比' })])),
+      h('tbody', {}, arr(sz.rows).map((r) => h('tr', {}, [
+        h('td', { class: 'l', text: r.label.replace(/（.+）/, '') }),
+        h('td', { class: 'num ' + tone(r.rel5), text: isNum(r.rel5) ? sgn(r.rel5, 1) : '—' }),
+        h('td', { class: 'num ' + tone(r.rel20), text: isNum(r.rel20) ? sgn(r.rel20, 1) : '—' }),
+        h('td', { class: 'num ' + tone(r.rel60), text: isNum(r.rel60) ? sgn(r.rel60, 1) : '—' }),
+        h('td', {}, h('span', { class: 'spark-cell' }, spark(arr(r.spark), 54, 18))),
+      ]))),
+    ])));
+  }
+  return card('株高の中身と「お金の器」', kids, {
+    meta: val ? `${md(val.asof)}まで` : (sz ? `${md(sz.asof)}まで` : ''),
+    foot: '日経平均の指数ベースPERから予想EPSを逆算。器（スタイル・規模）はTOPIXに対する超過リターン（ポイント）で、プラスほど資金が寄っている側。',
+  });
+}
+
+function quadChart(rows) {
+  const list = arr(rows).filter((r) => isNum(r.score) && isNum(r.mom));
+  if (list.length < 4) return null;
+  const W = 360, H = 278, L = 28, R = 14, T = 20, B = 34;
+  const x = (v) => L + (Math.max(0, Math.min(100, v)) / 100) * (W - L - R);
+  const y = (v) => T + (1 - Math.max(0, Math.min(100, v)) / 100) * (H - T - B);
+  const mx = x(50), my = y(50);
+  const n = list.length;
+  const kids = [
+    // 4象限の薄い背景
+    sv('rect', { x: mx, y: T, width: W - R - mx, height: my - T, fill: 'var(--up)', opacity: 0.06 }),
+    sv('rect', { x: L, y: T, width: mx - L, height: my - T, fill: 'var(--warn)', opacity: 0.07 }),
+    sv('rect', { x: L, y: my, width: mx - L, height: H - B - my, fill: 'var(--down)', opacity: 0.06 }),
+    sv('rect', { x: mx, y: my, width: W - R - mx, height: H - B - my, fill: 'var(--muted)', opacity: 0.04 }),
+    // 枠・中央線
+    sv('rect', { x: L, y: T, width: W - L - R, height: H - T - B, fill: 'none', stroke: 'var(--line)', 'stroke-width': 1 }),
+    sv('line', { x1: mx, x2: mx, y1: T, y2: H - B, stroke: 'var(--muted)', 'stroke-dasharray': '3 3', 'stroke-width': 0.9 }),
+    sv('line', { x1: L, x2: W - R, y1: my, y2: my, stroke: 'var(--muted)', 'stroke-dasharray': '3 3', 'stroke-width': 0.9 }),
+    // 象限ラベル（枠の外に配置して点・ラベルとの重なりを防ぐ）
+    sv('text', { x: W - R - 2, y: T - 6, 'text-anchor': 'end', class: 'quad__lbl', style: 'fill:var(--up)', text: '先行（主力）' }),
+    sv('text', { x: L + 2, y: T - 6, 'text-anchor': 'start', class: 'quad__lbl', style: 'fill:var(--warn)', text: '改善（反発注意）' }),
+    sv('text', { x: L + 2, y: H - B + 13, 'text-anchor': 'start', class: 'quad__lbl', style: 'fill:var(--down)', text: '出遅れ（弱い）' }),
+    sv('text', { x: W - R - 2, y: H - B + 13, 'text-anchor': 'end', class: 'quad__lbl', text: '一服（押し目待ち）' }),
+    // 軸ラベル
+    sv('text', { x: (L + W - R) / 2, y: H - 6, 'text-anchor': 'middle', text: '← 弱い　中期の強さ（0〜100）　強い →' }),
+    sv('text', { x: 10, y: (T + H - B) / 2, 'text-anchor': 'middle', transform: `rotate(-90 10 ${(T + H - B) / 2})`, text: '短期の勢い（10日）' }),
+  ];
+  const colorOf = (q) => (q === 'lead' ? 'var(--up)' : q === 'lag' ? 'var(--down)' : q === 'turn' ? 'var(--warn)' : 'var(--muted)');
+  const important = new Set();
+  list.slice(0, 5).forEach((r) => important.add(r.g));
+  list.slice(-5).forEach((r) => important.add(r.g));
+  list.filter((r) => (r.rank20 && Math.abs(r.rank20 - r.rank) >= 8) || /半導体|電線|AI/.test(r.g)).slice(0, 4).forEach((r) => important.add(r.g));
+
+  // 10日の軌跡（注目業種のみ）
+  list.forEach((r) => {
+    if (!important.has(r.g)) return;
+    const tr = arr(r.trail).filter((p) => Array.isArray(p) && isNum(p[0]) && isNum(p[1]));
+    if (tr.length < 2) return;
+    const d = tr.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join('');
+    kids.push(sv('path', { d, fill: 'none', stroke: colorOf(r.quad), 'stroke-width': 1.4, opacity: 0.45, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  });
+  // 点
+  const placed = [];
+  list.forEach((r) => {
+    const cx = x(r.score), cy = y(r.mom), imp = important.has(r.g);
+    kids.push(sv('circle', { cx, cy, r: imp ? 4.6 : 3, fill: colorOf(r.quad), opacity: imp ? 0.95 : 0.55, stroke: 'var(--surface)', 'stroke-width': imp ? 1.2 : 0.6 },
+      [sv('title', { text: `${r.rank}位 ${r.g}（${r.quad_label}・強さ${r.score}・勢い${r.mom}）` })]));
+  });
+  // ラベル（文字幅と左右の向きを考慮して重なり回避）
+  const estW = (t) => [...t].reduce((s, ch) => s + (ch.charCodeAt(0) < 128 ? 6.2 : 9.8), 0);
+  const hitBox = (x0, x1, ly) => placed.some(([a0, a1, py]) => x0 < a1 + 4 && x1 > a0 - 4 && Math.abs(py - ly) < 11);
+  list.filter((r) => important.has(r.g)).slice(0, 12).forEach((r) => {
+    const label = trunc(r.g, 8);
+    const w = estW(label);
+    const cx = x(r.score), cy = y(r.mom);
+    const prefRight = r.score > 68;
+    const dirs = prefRight ? [true, false] : [false, true];
+    const dyList = [0, 12, -12, 24, -24, 36];
+    let best = null;
+    for (const dy of dyList) {
+      for (const right of dirs) {
+        let lx = right ? cx - 6 : cx + 6;
+        let x0 = right ? lx - w : lx;
+        let x1 = right ? lx : lx + w;
+        if (x0 < L + 2) { lx += (L + 2 - x0); x0 = L + 2; x1 = x0 + w; }
+        if (x1 > W - R - 2) { lx -= (x1 - (W - R - 2)); x1 = W - R - 2; x0 = x1 - w; }
+        const ly = Math.max(T + 13, Math.min(H - B - 6, cy - 4 + dy));
+        if (!hitBox(x0, x1, ly)) { best = { lx, ly, x0, x1, right }; break; }
+      }
+      if (best) break;
+    }
+    if (!best) {
+      const right = prefRight;
+      const lx = right ? cx - 6 : cx + 6;
+      const ly = Math.max(T + 13, Math.min(H - B - 6, cy - 4));
+      best = { lx, ly, x0: right ? lx - w : lx, x1: right ? lx : lx + w, right };
+    }
+    placed.push([best.x0, best.x1, best.ly]);
+    kids.push(sv('text', { x: best.lx, y: best.ly, 'text-anchor': best.right ? 'end' : 'start', class: 'quad__ptlbl', text: label }));
+  });
+  return h('div', { class: 'quad-wrap' }, sv('svg', { viewBox: `0 0 ${W} ${H}`, class: 'quad', role: 'img', 'aria-label': '41業種の4象限資金シフト地図' }, kids));
+}
+
+function instSectorRow(r) {
+  const mv = isNum(r.rank20) && r.rank20 !== r.rank ? `${r.rank20}→${r.rank}位` : `${r.rank}位`;
+  const retTxt = Array.isArray(r.ret) && (r.ret[0] || r.ret[1]) ? `還元:自${r.ret[0]}/増${r.ret[1]}` : '';
+  const revTxt = Array.isArray(r.rev) && (r.rev[0] || r.rev[1]) ? `修正:上${r.rev[0]}/下${r.rev[1]}` : '';
+  return h('div', { class: 'sec-row' }, [
+    h('div', { class: 'sec-row__l' }, [
+      h('div', { class: 'sec-row__name' }, [r.g, badge(r.quad_label || r.quad, QUAD_BADGE[r.quad] || 'plain')]),
+      h('div', { class: 'sec-row__sub num' }, [[mv, `5日${pct(r.rs5, 1)}`, isNum(r.flow) ? `代金${fmt(r.flow, 2)}倍` : '', isNum(r.br50) ? `50日線上${r.br50}%` : '', revTxt, retTxt].filter(Boolean).join('・')]),
+    ]),
+    h('div', { class: 'sec-row__r' }, [
+      h('div', { class: 'num ' + tone(r.rs60), style: 'font-weight:800;font-size:14.5px', text: pct(r.rs60, 1) }),
+      h('div', { class: 'muted', style: 'font-size:11px', text: '60日市場差' }),
+    ]),
+  ]);
+}
+
+function instMapCard(ins) {
+  const sec = ins.sectors;
+  if (!sec || !arr(sec.rows).length) return null;
+  const byG = new Map(arr(sec.rows).map((r) => [r.g, r]));
+  const body = h('div', {});
+  const draw = () => {
+    body.textContent = '';
+    const k = S.instSecTab;
+    if (k === 'split') {
+      const ov = arr(sec.overweight).map((g) => byG.get(g)).filter(Boolean);
+      const un = arr(sec.underweight).map((g) => byG.get(g)).filter(Boolean);
+      body.appendChild(h('div', { class: 'inst-split' }, [
+        h('div', { class: 'inst-box' }, [
+          h('div', { class: 'inst-box__title' }, h('span', { class: 'up', text: '上位（資金流入・主力側）' })),
+          ...ov.map(instSectorRow),
+        ]),
+        h('div', { class: 'inst-box' }, [
+          h('div', { class: 'inst-box__title' }, h('span', { class: 'down', text: '下位（資金流出・調整側）' })),
+          ...un.map(instSectorRow),
+        ]),
+      ]));
+    } else if (k === 'turn') {
+      const tr = arr(sec.bounce_trap).map((g) => byG.get(g)).filter(Boolean);
+      body.appendChild(h('p', { class: 'note', style: 'margin:0 0 8px', text: '中期（60〜120日）は弱いのに直近10日だけ反発している業種。過去検証では「改善」帯の20日後は市場を下回っており、短期反発だけで復活と見なさない点検対象です。' }));
+      body.appendChild(tr.length ? h('div', {}, tr.map(instSectorRow)) : empty('該当する業種はありません'));
+    } else {
+      body.appendChild(h('div', { class: 'inst-tblwrap' }, h('table', { class: 'table table--narrow' }, [
+        h('thead', {}, h('tr', {}, [h('th', { text: '業種' }), h('th', { text: '帯' }), h('th', { text: '5日差' }), h('th', { text: '60日差' }), h('th', { text: '代金' }), h('th', { text: '50線上' })])),
+        h('tbody', {}, arr(sec.rows).map((r) => h('tr', {}, [
+          h('td', { class: 'l', text: `${r.rank}. ${r.g}` }),
+          h('td', {}, badge(r.quad_label || '', QUAD_BADGE[r.quad] || 'plain')),
+          h('td', { class: 'num ' + tone(r.rs5), text: pct(r.rs5, 1) }),
+          h('td', { class: 'num ' + tone(r.rs60), text: pct(r.rs60, 1) }),
+          h('td', { class: 'num', text: isNum(r.flow) ? fmt(r.flow, 2) : '—' }),
+          h('td', { class: 'num', text: isNum(r.br50) ? r.br50 + '%' : '—' }),
+        ]))),
+      ])));
+    }
+  };
+  const tabs = [['split', '上位 vs 下位'], ['turn', `改善(注意) ${arr(sec.bounce_trap).length}`], ['all', `全${sec.n}業種`]];
+  const seg = h('div', { class: 'seg', role: 'tablist' }, tabs.map(([k, l]) => h('button', {
+    class: 'seg__btn', type: 'button', role: 'tab', 'aria-selected': String(S.instSecTab === k), text: l,
+    onclick: (e) => {
+      S.instSecTab = k;
+      seg.querySelectorAll('.seg__btn').forEach((b) => b.setAttribute('aria-selected', String(b === e.currentTarget)));
+      draw();
+    },
+  })));
+  draw();
+  const kids = [quadChart(sec.rows), seg, body];
+  const v = sec.verify;
+  if (v && v.quad) {
+    kids.push(h('div', { class: 'col__title', style: 'margin-top:12px', text: `過去の検証（${md(v.from)}〜${md(v.to)}・次の${v.h || 20}営業日の市場差）` }));
+    kids.push(h('div', { class: 'quad-verify' }, [['lead', '先行'], ['fade', '一服'], ['lag', '出遅れ'], ['turn', '改善']].map(([qk, ql]) => {
+      const qv = v.quad[qk] || {};
+      return h('div', { class: 'quad-verify__cell' }, [h('span', { text: ql }), h('b', { class: 'num ' + tone(qv.avg), text: isNum(qv.avg) ? pct(qv.avg, 1) : '—' })]);
+    })));
+    if (v.top && v.bottom && isNum(v.beat)) {
+      kids.push(h('p', { class: 'note', text: `強さ上位1/5は ${pct(v.top.avg, 1)}（勝率${v.top.pos}%）・下位1/5は ${pct(v.bottom.avg, 1)}（上位が勝った日 ${v.beat}%）。予測ではなく値動きの分布です。` }));
+    }
+  }
+  return card('セクター資金シフト地図（4象限）', kids, {
+    meta: `${md(sec.asof)}・${sec.n}業種`,
+    more: ['今日の33業種', () => go('analysis', 'sector')],
+    foot: '強さは60/120日市場差・200日線・50日線上割合、勢いは10日市場差で機械的に分類。線は直近10営業日の軌跡。注文の条件には使っていません。',
+  });
+}
+
+function instVehicleRow(x, side) {
+  const subs = [];
+  if (isNum(x.tv)) subs.push(`代金${fmt(x.tv, 0)}億`);
+  if (isNum(x.r5)) subs.push(`5日${pct(x.r5, 1)}`);
+  if (isNum(x.r60)) subs.push(`60日${pct(x.r60, 1)}`);
+  if (side === 'outflow' && isNum(x.from_hi)) subs.push(`高値比${pct(x.from_hi, 0)}`);
+  if (side === 'outflow' && isNum(x.mg_ratio)) subs.push(`信用${fmt(x.mg_ratio, 1)}倍`);
+  return h('button', { class: 'row', type: 'button', onclick: () => openStock(x.code, x.name) }, [
+    h('div', { class: 'row__name' }, [clean(x.name), h('span', { class: 'row__code', text: `${x.code}・${x.group}` })]),
+    h('div', { class: 'row__right' }, [
+      h('div', { class: 'row__pct num ' + tone(x.r20), text: `20日 ${pct(x.r20, 1)}` }),
+      isNum(x.price) ? h('div', { class: 'row__price num', text: fmt(x.price, 0) + '円' }) : null,
+    ]),
+    h('div', { class: 'row__why', style: 'flex-direction:column;gap:3px;align-items:flex-start' }, [
+      arr(x.tags).length ? h('div', { class: 'tags' }, arr(x.tags).map((t) => h('span', { class: 'tag ' + (/注意|しこり|買残/.test(t) ? 'tag--grp' : /自社株|増配|上方/.test(t) ? 'tag--disc' : 'tag--news'), text: t }))) : null,
+      subs.length ? h('div', { class: 'muted num', style: 'font-size:11.5px', text: subs.join('・') }) : null,
+    ]),
+  ]);
+}
+
+function instVehicleCard(ins) {
+  const v = ins.vehicles || {};
+  const act = ins.actions || {};
+  const inf = arr(v.inflow), outf = arr(v.outflow), rets = arr(act.recent_returns);
+  if (!inf.length && !outf.length && !rets.length) return null;
+  const body = h('div', {});
+  const draw = () => {
+    body.textContent = '';
+    const k = S.instVehTab;
+    if (k === 'inflow') {
+      body.appendChild(inf.length ? h('div', { class: 'rows' }, inf.map((x) => instVehicleRow(x, 'inflow'))) : empty('該当する銘柄がありません'));
+    } else if (k === 'outflow') {
+      body.appendChild(outf.length ? h('div', { class: 'rows' }, outf.map((x) => instVehicleRow(x, 'outflow'))) : empty('該当する銘柄がありません'));
+    } else {
+      const tt = act.totals || {};
+      const tg = arr(act.top_groups);
+      if (tt.days) {
+        body.appendChild(h('p', { class: 'note', style: 'margin:0 0 8px', text: `直近${tt.days}営業日のTDnet開示: 自社株買い ${tt.buyback || 0}件・増配 ${tt.div_up || 0}件・業績上方 ${tt.rev_up || 0}件・下方 ${tt.rev_down || 0}件。` }));
+      }
+      if (tg.length) {
+        body.appendChild(h('div', { class: 'chips', style: 'margin:0 0 10px' }, tg.map((g) => badge(`${g.g} 自${g.buyback}/増${g.div_up}`, 'plain'))));
+      }
+      body.appendChild(rets.length ? h('div', { class: 'rows' }, rets.map((x) => h('button', {
+        class: 'row', type: 'button', onclick: () => openStock(x.code, x.name),
+      }, [
+        h('div', { class: 'row__name' }, [clean(x.name), h('span', { class: 'row__code', text: `${x.code}${x.group ? '・' + x.group : ''}` })]),
+        h('div', { class: 'row__right' }, [badge(x.kind_label, 'disc'), h('div', { class: 'row__price num', text: md(x.date) })]),
+        h('div', { class: 'row__why', text: trunc(x.title, 64) }),
+      ]))) : empty('直近の自社株買い・増配の開示はありません'));
+    }
+  };
+  const tabs = [['inflow', `流入側 ${inf.length}`], ['outflow', `流出・調整側 ${outf.length}`], ['returns', '株主還元']];
+  const seg = h('div', { class: 'seg', role: 'tablist' }, tabs.map(([k, l]) => h('button', {
+    class: 'seg__btn', type: 'button', role: 'tab', 'aria-selected': String(S.instVehTab === k), text: l,
+    onclick: (e) => {
+      S.instVehTab = k;
+      seg.querySelectorAll('.seg__btn').forEach((b) => b.setAttribute('aria-selected', String(b === e.currentTarget)));
+      draw();
+    },
+  })));
+  draw();
+  return card('大口が入りやすい「受け皿銘柄」', [seg, body], {
+    meta: `代金${fmt(v.min_tv || 30, 0)}億以上`,
+    foot: '機関投資家が売買できる流動性を基準に、強い／弱いセクターの代表銘柄を機械的に並べた観察リストです。売買推奨・注文条件ではありません（買い候補は総覧を参照）。',
+  });
+}
+
+function instTrapCard(slot, ins) {
+  const ai = aiInstOf(slot);
+  const items = ai && arr(ai.a.traps).length ? arr(ai.a.traps) : arr(ins.traps);
+  if (!items.length) return null;
+  return card('思い込み点検（執着ブレーキ）', h('ul', { class: 'bullets' }, items.map((t) => h('li', {}, rich(t)))), {
+    cls: 'inst-trap-card',
+    meta: ai && arr(ai.a.traps).length ? 'AI点検' : '自動点検',
+    foot: '過去の成功体験や短期反発への期待から、地合いと逆のセクター・スタイルに偏っていないかを確かめる点検欄です。',
+  });
 }
 
 /* ==================== ニュース ==================== */
@@ -1940,11 +2555,12 @@ function closeSheet() {
 }
 
 /* ==================== 画面の切り替え ==================== */
-const VIEW_TITLE = { overview: '総覧', analysis: '分析', chapter: '分析', news: 'ニュース' };
+const VIEW_TITLE = { overview: '総覧', analysis: '分析', chapter: '分析', institutional: '機関視点', news: 'ニュース' };
 function parseHash() {
   const p = (location.hash || '').replace(/^#\/?/, '').split('/');
   if (p[0] === 'analysis' && p[1] && chapterById(p[1])) return { view: 'chapter', chapter: p[1] };
   if (p[0] === 'analysis') return { view: 'analysis' };
+  if (p[0] === 'institutional') return { view: 'institutional' };
   if (p[0] === 'news') return { view: 'news' };
   return { view: 'overview' };
 }
@@ -2008,12 +2624,13 @@ function drawJumpBar() {
   if (jumpObserver) { jumpObserver.disconnect(); jumpObserver = null; }
   const bar = $('jumpBar');
   if (!bar) return;
-  if (S.view !== 'overview' || !sd(S.slot)) {
+  const jumpList = S.view === 'overview' ? OV_JUMPS : S.view === 'institutional' ? INST_JUMPS : null;
+  if (!jumpList || !sd(S.slot)) {
     bar.hidden = true;
     bar.textContent = '';
     return;
   }
-  const hits = OV_JUMPS.filter(([id]) => document.getElementById(id));
+  const hits = jumpList.filter(([id]) => document.getElementById(id));
   if (hits.length < 2) {
     bar.hidden = true;
     bar.textContent = '';
@@ -2060,7 +2677,7 @@ function render() {
   const dt = S.data.date ? new Date(S.data.date + 'T00:00:00+09:00') : null;
   $('headDate').textContent = dt ? dt.toLocaleDateString('ja-JP', { month: 'numeric', day: 'numeric', weekday: 'short', timeZone: 'Asia/Tokyo' }) : '';
   drawSlotBar();
-  const fn = { overview: renderOverview, analysis: renderAnalysis, chapter: renderChapter, news: renderNews }[S.view] || renderOverview;
+  const fn = { overview: renderOverview, analysis: renderAnalysis, chapter: renderChapter, institutional: renderInstitutional, news: renderNews }[S.view] || renderOverview;
   let nodes;
   try { nodes = fn(); } catch (e) {
     ERRS.push({ name: VIEW_TITLE[S.view], msg: String((e && e.message) || e) });
@@ -2156,7 +2773,7 @@ async function selfCheck() {
   const keep = S.slot;
   SLOTS.filter((s) => entry(s)).forEach((s) => {
     S.slot = s;
-    [['overview', null], ['analysis', null], ['news', null]].forEach(([v]) => run(`${VIEW_TITLE[v]}（${SLOT_LABEL[s]}）`, () => { S.view = v; render(); }));
+    [['overview', null], ['analysis', null], ['institutional', null], ['news', null]].forEach(([v]) => run(`${VIEW_TITLE[v]}（${SLOT_LABEL[s]}）`, () => { S.view = v; render(); }));
     CHAPTERS.forEach((c) => run(`章: ${c.name}（${SLOT_LABEL[s]}）`, () => { S.view = 'chapter'; S.chapter = c.id; render(); }));
   });
   S.slot = keep;
@@ -2201,7 +2818,8 @@ function boot() {
     if (e.key === '/') { e.preventDefault(); openSearch(); }
     else if (e.key === '1') go('overview');
     else if (e.key === '2') go('analysis');
-    else if (e.key === '3') go('news');
+    else if (e.key === '3') go('institutional');
+    else if (e.key === '4') go('news');
     else if ((e.key === '[' || e.key === ']') && (S.view === 'analysis' || S.view === 'chapter')) {
       const cur = activeChapterId(S.slot);
       const i = CHAPTERS.findIndex((c) => c.id === cur);

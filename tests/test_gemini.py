@@ -66,6 +66,26 @@ check("build_for(ai_commentary) はフル要約より大幅に短い", len(b_sub
 from dashboard import names as names_mod  # noqa: E402
 check("names.known() が辞書を返す", isinstance(names_mod.known(), dict) and len(names_mod.known()) > 0, True)
 
+# ai_institutional のルール切り出し・バリデーション・active_keys・要約
+import ai_write  # noqa: E402
+r_inst = g.rules_for(["ai_institutional"])
+check("rules_for(ai_institutional) は 4h を含み 4b/4g を含まない",
+      ("4h." in r_inst and "### 4b." not in r_inst and "### 4g." not in r_inst), True)
+ok_inst = {
+    "headline": "内需優位が続く", "gist": "海外勢売りに対し事業法人が下支え。",
+    "short_term": {"title": "短期は一服", "body": "短期資金は入れ替わり。だから様子見。"},
+    "mid_term": {"title": "中期はバリュー", "body": "60日差はバリュー優位。だから偏りに注意。"},
+    "shifts": ["もし海外勢が買い越すなら、大型株を見直す"], "traps": ["改善帯の短期反発だけで復活と決めない"],
+}
+check("ai_write.check(ai_institutional) 正常", ai_write.check("ai_institutional", ok_inst), [])
+check("ai_write.check(ai_institutional) 必須欠け検出", bool(ai_write.check("ai_institutional", {"headline": "x"})), True)
+ak_pre = ai_brief.active_keys("preopen", {"date": "2026-12-31", "slots": {"preopen": {"data": {}}}})
+ak_tai = ai_brief.active_keys("taibike", {"date": "2026-12-31", "slots": {"taibike": {"data": {}}}})
+check("active_keys(preopen/taibike) に ai_institutional が入る",
+      ("ai_institutional" in ak_pre and "ai_institutional" in ak_tai), True)
+b_inst, _ = ai_brief.build_for(sample_slot, ("ai_institutional",), 50000)
+check("build_for(ai_institutional) に機関投資家の視点節が入る", "機関投資家の視点" in b_inst, True)
+
 # antigravity_analyst がインポートでき prepare(--any-date) で材料が書ける
 import antigravity_analyst as ag  # noqa: E402
 rc = ag.prepare(sample_slot, any_date=True)

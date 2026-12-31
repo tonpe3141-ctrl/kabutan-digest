@@ -335,6 +335,8 @@ def size_style(bars_macro: dict | None) -> dict | None:
             continue
         base = [(d, td[d]) for d, _ in xs]
         r = {"key": k, "label": label, "asof": xs[-1][0], **{f"r{n}": chg(xs, n) for n in (1, 5, 20, 60)}}
+        r["rel1"] = None if r["r1"] is None else round(r["r1"] - chg(base, 1), 2)
+        r["rel5"] = None if r["r5"] is None else round(r["r5"] - chg(base, 5), 2)
         r["rel20"] = None if r["r20"] is None else round(r["r20"] - chg(base, 20), 2)
         r["rel60"] = None if r["r60"] is None else round(r["r60"] - chg(base, 60), 2)
         r["spark"] = [round(a / b * 100, 3) for (_, a), (_, b) in zip(xs[-60:], base[-60:])]     # TOPIX との比（60日）

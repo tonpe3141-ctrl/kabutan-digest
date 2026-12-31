@@ -811,6 +811,95 @@ def thermo_brief(b: Brief, d: dict):
             f"{t['theme']}(置き去り{t['out']}・買われ{t['into']})" for t in rot["themes"][:6]))
 
 
+def institutional(b: Brief, d: dict, slot: str):
+    """機関投資家の視点（institutional.py）。ai_institutional の土台。数字は付け直さない。"""
+    ins = d.get("institutional") or {}
+    if not ins:
+        return
+    b.h(f"機関投資家の視点（{ins.get('asof')}・{slot}。プライスメーカーの資金配分。推奨ではない。数字は付け直さない）")
+    val = ins.get("valuation") or {}
+    if val:
+        b.add(f"業績vs倍率: {val.get('headline')}（現在PER {val.get('per')}倍・位置{val.get('per_pos')}%・予想EPS {num(val.get('eps'), 1)}）")
+        hs = val.get("horizons") or []
+        if hs:
+            b.add("  期間別: " + "／".join(f"{h['days']}日 日経{pct(h['nk_pct'])} EPS{pct(h['eps_pct'])} PER{pct(h['per_pct'])}" for h in hs))
+    pl = ins.get("players") or {}
+    if pl:
+        s4 = pl.get("sums4") or {}
+        st = pl.get("streaks") or {}
+        def _st(k):
+            x = st.get(k)
+            return f"({x['n']}週連続{'買' if x['dir']=='buy' else '売'})" if x and x.get("n", 0) >= 2 else ""
+        b.add(f"JPX投資部門別（{pl.get('week')}まで・4週累計・億円）: "
+              f"海外{s4.get('foreign', 0):+,.0f}{_st('foreign')}・信託銀行{s4.get('trust', 0):+,.0f}{_st('trust')}・"
+              f"事業法人{s4.get('corp', 0):+,.0f}{_st('corp')}・投信{s4.get('fund', 0):+,.0f}・"
+              f"自己{s4.get('prop', 0):+,.0f}・個人{s4.get('indiv', 0):+,.0f}{_st('indiv')}")
+    s_term = ins.get("short_term") or {}
+    if s_term:
+        ss = s_term.get("style_short") or []
+        if ss:
+            b.add("スタイル短期×中期（TOPIX差pt）: " + "・".join(
+                f"{x['label']} 5日{x['rel5']:+.1f}/20日{x['rel20']:+.1f}/60日{x['rel60']:+.1f}"
+                for x in ss if x.get("rel5") is not None and x.get("rel20") is not None and x.get("rel60") is not None))
+        sh = s_term.get("short") or {}
+        if sh.get("ratio") is not None:
+            b.add(f"空売り比率（{sh.get('date')}）: {sh['ratio']:.1f}%（5日平均{sh.get('r5')}%・位置{sh.get('rank')}%・売買代金20日比{sh.get('total_ratio')}%）")
+        rot = s_term.get("rotation") or {}
+        if rot.get("themes"):
+            b.add("日次の主役入れ替わり（テーマ）: " + "、".join(
+                f"{t['theme']}(抜け{t['out']}/入り{t['into']})" for t in rot["themes"][:5]))
+        up = s_term.get("us_pulse") or {}
+        if up:
+            def _u(lst):
+                return "、".join(f"{x['g']}({x['rank']}位/{x['quad']}・米{x['us_score']:+.2f})" for x in lst[:3]) or "なし"
+            b.add(f"米セクター突き合わせ: 強い×米追風[{_u(up.get('strong_tw') or [])}]／弱い×米追風[{_u(up.get('weak_tw') or [])}]／強い×米向風[{_u(up.get('strong_hw') or [])}]")
+        sp = s_term.get("session_pulse") or {}
+        if sp.get("top3") or sp.get("bot3"):
+            b.add("当日33業種: 上 " + "・".join(f"{x['sector']}{pct(x['pct'])}" for x in sp.get("top3") or [])
+                  + "／下 " + "・".join(f"{x['sector']}{pct(x['pct'])}" for x in sp.get("bot3") or []))
+        if sp.get("new_value"):
+            b.add("売買代金新顔: " + "、".join(f"{x['name']}({x['code']}){pct(x['pct'])}" for x in sp["new_value"][:5]))
+    sec = ins.get("sectors") or {}
+    if sec.get("rows"):
+        by_g = {r["g"]: r for r in sec["rows"]}
+        def _sr(gs, lim=5):
+            parts = []
+            for g in (gs or [])[:lim]:
+                r = by_g.get(g)
+                if r:
+                    parts.append(f"{g}({r['rank']}位・{r['quad_label']}・60日差{pct(r['rs60'])}・5日差{pct(r['rs5'])}・代金{r.get('flow')}倍)")
+            return "、".join(parts) or "なし"
+        b.add(f"4象限 上位({sec['n']}中): " + _sr(sec.get("overweight"), 5))
+        b.add("4象限 下位: " + _sr(sec.get("underweight"), 5))
+        if sec.get("rising"):
+            b.add("順位急上昇: " + _sr(sec.get("rising"), 4))
+        if sec.get("falling"):
+            b.add("順位急落: " + _sr(sec.get("falling"), 4))
+        if sec.get("bounce_trap"):
+            b.add("改善帯（中期は弱く短期だけ反発）: " + "、".join(sec["bounce_trap"][:6]))
+        vq = ((sec.get("verify") or {}).get("quad") or {})
+        if vq:
+            b.add(f"4象限の過去検証（{(sec.get('verify') or {}).get('h', 20)}日後市場差）: "
+                  + "・".join(f"{lab}{(vq.get(k) or {}).get('avg'):+.1f}%"
+                              for k, lab in (("lead", "先行"), ("fade", "一服"), ("lag", "出遅れ"), ("turn", "改善"))
+                              if isinstance((vq.get(k) or {}).get("avg"), (int, float))))
+    act = ins.get("actions") or {}
+    tt = act.get("totals") or {}
+    if tt.get("buyback") or tt.get("div_up"):
+        tg = "、".join(f"{x['g']}(自社株{x['buyback']}/増配{x['div_up']})" for x in (act.get("top_groups") or [])[:5])
+        b.add(f"株主還元（直近{tt.get('days')}営業日）: 自社株買い{tt.get('buyback')}件・増配{tt.get('div_up')}件・上方{tt.get('rev_up')}・下方{tt.get('rev_down')}" + (f"｜多い業種: {tg}" if tg else ""))
+    veh = ins.get("vehicles") or {}
+    if veh.get("inflow"):
+        b.add("受け皿（流入側・推奨ではない）: " + "、".join(
+            f"{x['name']}({x['code']}/{x['group']}・代金{num(x['tv'])}億・20日{pct(x['r20'])})" for x in veh["inflow"][:6]))
+    if veh.get("outflow"):
+        b.add("受け皿（流出調整側・推奨ではない）: " + "、".join(
+            f"{x['name']}({x['code']}/{x['group']}・20日{pct(x['r20'])}"
+            + (f"・しこり{x['jk_above']:.0f}%" if x.get("jk_above") is not None else "") + ")" for x in veh["outflow"][:5]))
+    for tr in ins.get("traps") or []:
+        b.add(f"点検（機械）: {tr}")
+
+
 def active_keys(slot: str, latest: dict | None = None) -> list[str]:
     """その区分で実際に材料があり、AI が書くべきキーだけを返す。"""
     if latest is None:
@@ -825,7 +914,7 @@ def active_keys(slot: str, latest: dict | None = None) -> list[str]:
     has_earn = bool(earn.get("items") or (slot == "taibike" and earn.get("reactions")))
     unk = bool(((d.get("theme_flow") or {}).get("unknown_codes")) or [])
     if slot == "preopen":
-        keys = ["ai_commentary", "ai_macro", "ai_news"]
+        keys = ["ai_commentary", "ai_macro", "ai_news", "ai_institutional"]
         ph = d.get("phase") or {}
         if ph.get("primary") and ph.get("primary") != "normal":
             keys.append("ai_review")
@@ -839,7 +928,7 @@ def active_keys(slot: str, latest: dict | None = None) -> list[str]:
         if unk:
             keys.append("themes_add")
         return keys
-    keys = ["ai_commentary", "ai_macro", "ai_review", "ai_news"]
+    keys = ["ai_commentary", "ai_macro", "ai_review", "ai_news", "ai_institutional"]
     if has_earn:
         keys.append("ai_earnings")
     if has_orders:
@@ -916,6 +1005,8 @@ def build_for(slot: str, keys: list[str] | tuple[str, ...] | None = None,
         thermo(b, d, d.get("picks") or {}, include_swing=("ai_picks" in ks))
     else:
         thermo_brief(b, d)
+    if "ai_institutional" in ks:
+        institutional(b, d, slot)
     if "ai_earnings" in ks:
         earnings(b, d)
     if "ai_news" in ks:
@@ -954,6 +1045,7 @@ def build(slot: str, limit: int) -> tuple[str, dict]:
     macro(b, d)
     macro_flow(b, d)
     thermo(b, d, d.get("picks") or {})
+    institutional(b, d, slot)
     earnings(b, d)
     newsflow(b, d)
     used, used_titles = recap(b, d, slot, latest.get("date") or "")

@@ -30,10 +30,10 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "docs", "data")
 REFS = "/tmp/ai_refs_{slot}.json"
-AI_KEYS = ("ai_commentary", "ai_macro", "ai_earnings", "ai_picks", "ai_news", "ai_review")
+AI_KEYS = ("ai_commentary", "ai_macro", "ai_earnings", "ai_picks", "ai_news", "ai_review", "ai_institutional")
 METHOD = {"ai_commentary": "Claude による分析", "ai_macro": "Claude による分析",
           "ai_earnings": "Claude による分析", "ai_picks": "Claude による理由づけ", "ai_news": "Claude による分析",
-          "ai_review": "Claude による振り返り"}
+          "ai_review": "Claude による振り返り", "ai_institutional": "Claude による機関視点分析"}
 
 
 def jst_now() -> str:
@@ -120,6 +120,16 @@ def shape_story(v: dict, refs: dict) -> tuple[dict, list[str]]:
     return out, warn
 
 
+def shape_institutional(v: dict) -> dict:
+    """ai_institutional の shifts / traps から空要素を除き最大4件に整える。"""
+    out = dict(v)
+    for field in ("shifts", "traps"):
+        if isinstance(out.get(field), list):
+            items = [str(x).strip() for x in out[field] if isinstance(x, str) and x.strip()][:4]
+            out[field] = items
+    return out
+
+
 def check(key: str, v: dict) -> list[str]:
     errs = []
     if key == "ai_review":
@@ -136,6 +146,18 @@ def check(key: str, v: dict) -> list[str]:
         for s in v.get("sections") or []:
             if not (s.get("title") and s.get("body")):
                 errs.append(f"{key}: セクションに title と body が要る")
+    if key == "ai_institutional":
+        if not isinstance(v.get("headline"), str) or not v.get("headline").strip():
+            errs.append("ai_institutional: headline が要る")
+        if not isinstance(v.get("gist") or "", str):
+            errs.append("ai_institutional: gist は文字列")
+        for f in ("short_term", "mid_term"):
+            sec = v.get(f)
+            if not isinstance(sec, dict) or not (sec.get("title") and sec.get("body")):
+                errs.append(f"ai_institutional: {f} に title と body が要る")
+        for f in ("shifts", "traps"):
+            if not isinstance(v.get(f) or [], list):
+                errs.append(f"ai_institutional: {f} は文字列の配列")
     if key == "ai_earnings" and not (v.get("headline") and (v.get("items") or v.get("winds"))):
         errs.append("ai_earnings: headline と items か winds が要る")
     if key == "ai_news":
@@ -188,6 +210,8 @@ def main() -> int:
             v, warn = shape_story(v, refs)
             for w in sorted(set(warn)):
                 print("⚠️  " + w)
+        if k == "ai_institutional":
+            v = shape_institutional(v)
         if k == "ai_picks":                 # どの日の引けの注文に書いた理由か（アプリは注文の日付と合うときだけ出す）
             v["asof"] = (((data.get("thermo") or {}).get("swing")) or {}).get("asof")
         if "sources" in v or k != "ai_picks":

@@ -40,13 +40,13 @@ USAGE = {"prompt": 0, "cached": 0, "output": 0, "thought": 0, "calls": 0}
 
 # 区分ごとに書くキー（手順書 STEP 4 の表）。2回に分けて書かせる（1回で全部だと後ろが薄くなる）
 GROUPS = {
-    "preopen": [("ai_commentary", "ai_macro", "ai_review"), ("ai_earnings", "ai_picks", "ai_news")],
+    "preopen": [("ai_commentary", "ai_macro", "ai_review"), ("ai_institutional", "ai_earnings", "ai_picks", "ai_news")],
     "zenba": [("ai_commentary", "themes_add")],
     "taibike": [("ai_commentary", "ai_macro", "ai_review"),
-                ("ai_earnings", "ai_picks", "ai_news", "ledger_notes", "themes_add")],
+                ("ai_institutional", "ai_earnings", "ai_picks", "ai_news", "ledger_notes", "themes_add")],
 }
-REQUIRED = {"preopen": ("ai_commentary", "ai_macro", "ai_news"), "zenba": ("ai_commentary",),
-            "taibike": ("ai_commentary", "ai_macro", "ai_news", "ai_review")}
+REQUIRED = {"preopen": ("ai_commentary", "ai_macro", "ai_news", "ai_institutional"), "zenba": ("ai_commentary",),
+            "taibike": ("ai_commentary", "ai_macro", "ai_news", "ai_review", "ai_institutional")}
 
 COMMON = """あなたは日本株アプリの分析担当です。渡される「決まり」と「要約」だけを土台に、日本語で分析を書きます。
 - 材料に無い数値を書かない。前日比・順位・件数は要約のものをそのまま使い、計算し直さない。
@@ -90,7 +90,8 @@ KEY_SECTION = {
     "ledger_notes": ("### 4e.", "### 4f."),
     "themes_add": ("### 4e.", "### 4f."),
     "ai_news": ("### 4f.", "### 4g."),
-    "ai_review": ("### 4g.", "## STEP 5"),
+    "ai_review": ("### 4g.", "### 4h."),
+    "ai_institutional": ("### 4h.", "## STEP 5"),
 }
 
 
@@ -285,6 +286,10 @@ def summarize_done(done: dict) -> str:
         tps = [str(t.get("title")) for t in (v.get("topics") or []) if isinstance(t, dict) and t.get("title")]
         if tps:
             parts.append("話題: " + "／".join(tps))
+        inst_t = [str((v.get(fk) or {}).get("title")) for fk in ("short_term", "mid_term")
+                  if isinstance(v.get(fk), dict) and (v.get(fk) or {}).get("title")]
+        if inst_t:
+            parts.append("視点: " + "／".join(inst_t))
         if parts:
             lines.append(f"- {k}: " + " | ".join(parts))
     return "\n".join(lines)

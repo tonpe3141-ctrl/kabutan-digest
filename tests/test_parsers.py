@@ -2705,6 +2705,84 @@ def test_compare():
     check("押し目のルールどおり: 約定率と保有中", (own["n"], own["fill"], own["open"]), (1, 67, 1))
 
 
+def test_institutional():
+    """機関投資家の視点（DESIGN.md 43章）: EPS/PER分解・JPX6主体・還元集計・4象限・受け皿銘柄・点検・size_style rel1/rel5。"""
+    print("\n[機関投資家の視点]")
+    from dashboard import institutional as INS, macro_flow as MF
+
+    # macro_flow.size_style の rel1/rel5
+    ds = [f"2026-01-{i + 1:02d}" for i in range(75)]
+    bm = {
+        "topix": {"d": ds, "c": [100.0 + i * 0.5 for i in range(75)]},
+        "small": {"d": ds, "c": [100.0 + i * 1.0 for i in range(75)]},
+        "nikkei": {"d": ds, "c": [1000.0 * (1.005 ** i) for i in range(75)]},
+    }
+    sz = MF.size_style(bm)
+    sm = next(r for r in sz["rows"] if r["key"] == "small")
+    check("規模別: rel1/rel5 を含む", (sm["rel1"] > 0, sm["rel5"] > 0, sm["rel20"] > 0, sm["rel60"] > 0), (True, True, True, True))
+
+    # valuation（EPS/PER分解）
+    per_map = {d: 15.0 + (0.05 if i >= 55 else 0.0) for i, d in enumerate(ds)}
+    val = INS.valuation(bm, per_map)
+    check("EPS/PER分解: 20日業績主導を判定", (val["horizons"][2]["days"], val["horizons"][2]["driver"], val["n_days"]), (20, "eps", 75))
+
+    # players（JPX6主体）
+    inv = [
+        {"start": "2026-12-07", "end": "2026-12-11", "foreign": -3000.0, "trust": 2000.0, "corp": 2500.0, "fund": 100.0, "prop": 0.0, "indiv": 1000.0},
+        {"start": "2026-12-14", "end": "2026-12-18", "foreign": -4000.0, "trust": 1500.0, "corp": 2800.0, "fund": 200.0, "prop": 100.0, "indiv": -2000.0},
+    ]
+    pl = INS.players({"investors": inv})
+    check("JPX6主体: 新しい順・連続売り・4週累計",
+          (pl["asof"], pl["streaks"]["foreign"], pl["sums4"]["foreign"], pl["sums4"]["corp"]),
+          ("2026-12-18", {"n": 2, "dir": "sell"}, -7000.0, 5300.0))
+
+    # actions（株主還元・業績修正集計＋重複排除）
+    hist = [{"date": "2026-12-29", "taibike": {"after_hours": [
+        {"code": "1111", "name": "強社", "category": "自己株式取得", "title": "自己株式取得に係る事項の決定"},
+        {"code": "1111", "name": "強社", "category": "自己株式取得", "title": "自己株式取得に係る事項の決定"},
+        {"code": "2222", "name": "配社", "category": "配当予想の修正", "title": "期末配当予想の修正（増配）"},
+        {"code": "3333", "name": "減社", "category": "配当予想の修正", "title": "期末配当予想の修正（減配）"},
+    ]}}]
+    act = INS.actions_view(hist, {}, "taibike", {"1111": "ITサービス", "2222": "ITサービス", "3333": "半導体"},
+                           stocks={"1111": {"n": "強社", "r20": 10.0, "sw": {"tv": 50.0}}})
+    check("株主還元集計: 重複排除と増配/減配の分別",
+          (act["totals"]["buyback"], act["totals"]["div_up"], act["by_group"]["ITサービス"]["buyback"], act["by_group"]["ITサービス"]["div_up"]),
+          (1, 1, 1, 1))
+
+    # sectors / vehicles / traps
+    strength = {
+        "asof": "2026-12-30", "n": 2,
+        "rows": [
+            {"g": "ITサービス", "n": 5, "rank": 1, "rank5": 2, "rank20": 8, "score": 95, "mom": 90, "quad": "lead",
+             "d1": 1.0, "rs5": 3.0, "rs10": 5.0, "rs20": 12.0, "rs60": 25.0, "rs120": 35.0, "br50": 80, "flow": 1.4,
+             "rev": [2, 0], "link": None, "trail": [[80, 70], [95, 90]],
+             "members": [{"code": "1111", "name": "強社"}, {"code": "1112", "name": "小社"}, {"code": "1113", "name": "急騰社"}]},
+            {"g": "半導体", "n": 5, "rank": 2, "rank5": 1, "rank20": 1, "score": 20, "mom": 70, "quad": "turn",
+             "d1": 2.0, "rs5": 4.0, "rs10": 6.0, "rs20": -10.0, "rs60": -30.0, "rs120": -25.0, "br50": 50, "flow": 1.1,
+             "rev": [0, 1], "link": "電気機器（半導体・電子部品）", "trail": [[25, 40], [20, 70]], "members": [{"code": "4444", "name": "半社"}]},
+        ],
+        "verify": {"from": "2025-01-01", "to": "2026-12-01", "dates": 50, "h": 20,
+                   "top": {"avg": 2.0, "pos": 55}, "bottom": {"avg": -1.0, "pos": 40}, "beat": 68,
+                   "quad": {"lead": {"avg": 1.5, "pos": 52}, "turn": {"avg": -1.1, "pos": 41}}},
+    }
+    stocks = {
+        "1111": {"n": "強社", "price": 1000, "d1": 1.0, "r5": 3.0, "r20": 10.0, "r60": 20.0, "from_hi": -2.0, "sw": {"tv": 50.0}},
+        "1112": {"n": "小社", "price": 500, "d1": 5.0, "r5": 8.0, "r20": 15.0, "r60": 30.0, "from_hi": 0.0, "sw": {"tv": 5.0}},
+        "1113": {"n": "急騰社", "price": 3000, "d1": 10.0, "r5": 40.0, "r20": 150.0, "r60": 180.0, "from_hi": 0.0, "sw": {"tv": 40.0}},
+        "4444": {"n": "半社", "price": 2000, "d1": 2.0, "r5": 4.0, "r20": -8.0, "r60": -25.0, "from_hi": -35.0,
+                 "sw": {"tv": 200.0}, "jk": {"above": 75.0}, "mg": {"ratio": 5.0, "days": 2.0, "w": 4, "buy_w": 20.0}},
+    }
+    sec = INS.sectors_view(strength, act["by_group"])
+    check("4象限: 改善帯と順位急上昇を抽出", (sec["bounce_trap"], sec["rising"]), (["半導体"], ["ITサービス"]))
+    veh = INS.vehicles_view(sec, strength, stocks, {"1111": 1.5, "1112": 2.0, "1113": 2.5, "4444": 1.1}, act)
+    check("受け皿銘柄: 30億未満と極端急騰を除外し流入/流出を分離",
+          ([x["code"] for x in veh["inflow"]], [x["code"] for x in veh["outflow"]], "しこり75%" in veh["outflow"][0]["tags"]),
+          (["1111"], ["4444"], True))
+    full = INS.build("preopen", ds[-1], {"macro_flow": {"size": sz}, "sector_outlook": {"tailwind": [{"sector": "電気機器（半導体・電子部品）", "score": 0.5}], "headwind": []}},
+                     thermo={"strength": strength, "stocks": stocks}, flows={"investors": inv}, bars_macro=bm, per_map=per_map, history_days=hist)
+    check("思い込み点検: 改善帯と主体逆行を検出", (len(full["traps"]) >= 2, "半導体" in full["traps"][0], bool(full["short_term"]["us_pulse"]["weak_tw"])), (True, True, True))
+
+
 if __name__ == "__main__":
     test_names()
     test_ranking()
@@ -2744,6 +2822,7 @@ if __name__ == "__main__":
     test_recap()
     test_compare()
     test_story_shape()
+    test_institutional()
     print()
     if failures:
         print(f"❌ {len(failures)} 件失敗: {', '.join(failures)}")
