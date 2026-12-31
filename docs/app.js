@@ -328,10 +328,16 @@ function lineChart(vals, opts = {}) {
   if (isNum(opts.base)) kids.push(sv('line', { x1: 0, x2: W - R, y1: sc.y(opts.base), y2: sc.y(opts.base), stroke: 'var(--muted)', 'stroke-dasharray': '3 3', 'stroke-width': 0.8 }));
   kids.push(sv('path', { d: pathOf(v, x, sc.y), fill: 'none', stroke: COLOR(t), 'stroke-width': 1.7, 'stroke-linejoin': 'round' }));
   const li = v.length - 1;
+  const yLast = sc.y(v[li]) + 3;
+  const yHi = T + 8, yLo = H - B;
   kids.push(sv('circle', { cx: x(li), cy: sc.y(v[li]), r: 3, fill: COLOR(t) }));
-  kids.push(sv('text', { x: W - R + 4, y: sc.y(v[li]) + 3, text: opts.fmtLast ? opts.fmtLast(v[li]) : fmt(v[li], opts.d || 0), style: `fill:${COLOR(t)};font-weight:700` }));
-  kids.push(sv('text', { x: W - R + 4, y: T + 8, text: opts.fmtLast ? opts.fmtLast(sc.hi) : fmt(sc.hi, opts.d || 0) }));
-  kids.push(sv('text', { x: W - R + 4, y: H - B, text: opts.fmtLast ? opts.fmtLast(sc.lo) : fmt(sc.lo, opts.d || 0) }));
+  kids.push(sv('text', { x: W - R + 4, y: yLast, text: opts.fmtLast ? opts.fmtLast(v[li]) : fmt(v[li], opts.d || 0), style: `fill:${COLOR(t)};font-weight:700` }));
+  if (Math.abs(yLast - yHi) >= 12) {
+    kids.push(sv('text', { x: W - R + 4, y: yHi, text: opts.fmtLast ? opts.fmtLast(sc.hi) : fmt(sc.hi, opts.d || 0) }));
+  }
+  if (Math.abs(yLast - yLo) >= 12) {
+    kids.push(sv('text', { x: W - R + 4, y: yLo, text: opts.fmtLast ? opts.fmtLast(sc.lo) : fmt(sc.lo, opts.d || 0) }));
+  }
   if (opts.dates && opts.dates.length === v.length) {
     [0, li].forEach((i, k) => kids.push(sv('text', { x: x(i), y: H - 3, 'text-anchor': k ? 'end' : 'start', text: md(opts.dates[i]) })));
   }
@@ -968,7 +974,7 @@ const CHAPTERS = [
   { id: 'tech', name: 'テクニカル', head: techHead, body: techBody, fig: techFig },
   { id: 'temp', name: '温度と局面', head: tempHead, body: tempBody, fig: tempFig },
   { id: 'stocks', name: '注目銘柄', head: stocksHead, body: stocksBody },
-  { id: 'weekly', name: '週報', head: weeklyHead, body: weeklyBody, noSlot: true },
+  { id: 'weekly', name: '週報', head: weeklyHead, body: weeklyBody, fig: weeklyFig, noSlot: true },
 ];
 const chapterById = (id) => CHAPTERS.find((c) => c.id === id);
 function safeHead(c, slot) {
@@ -1685,14 +1691,637 @@ function compareCard(d) {
 }
 
 /* ---- 9. 週報 ---- */
+function weeklyFig() {
+  const m = S.weekly && S.weekly.metrics;
+  const days = arr(m && m.days);
+  if (days.length < 2) return null;
+  const nk = [0, ...days.map((d) => d.nk_cum)];
+  const tp = [0, ...days.map((d) => d.tp_cum)];
+  const vals = nk.concat(tp).filter(isNum);
+  if (vals.length < 2) return null;
+  const W = 96, H = 44, sc = scaleY(vals, 4, H - 4, 0.08);
+  const x = (i) => (i / (nk.length - 1)) * (W - 4) + 2;
+  const nkTone = tone(nk[nk.length - 1]);
+  return sv('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, 'aria-hidden': 'true' }, [
+    sv('line', { x1: 2, x2: W - 2, y1: sc.y(0), y2: sc.y(0), stroke: 'var(--line)', 'stroke-dasharray': '2 2', 'stroke-width': 0.9 }),
+    sv('path', { d: pathOf(tp, x, sc.y), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 1.4, 'stroke-dasharray': '3 2', 'stroke-linejoin': 'round' }),
+    sv('path', { d: pathOf(nk, x, sc.y), fill: 'none', stroke: COLOR(nkTone), 'stroke-width': 1.8, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }),
+    sv('circle', { cx: x(nk.length - 1), cy: sc.y(nk[nk.length - 1]), r: 2.3, fill: COLOR(nkTone) }),
+  ]);
+}
 function weeklyHead() {
   const w = S.weekly;
   if (!w || !w.headline) return null;
-  return { headline: w.headline, gist: '', when: `${md(w.week_end)}までの週` };
+  const m = w.metrics || null;
+  const p = m && m.period;
+  const when = p && p.start && p.end ? `${md(p.start)}〜${md(p.end)}（${p.n_days}営業日）` : `${md(w.week_end)}までの週`;
+  if (!m) return { headline: w.headline, gist: '', when };
+
+  const days = arr(m.days);
+  const lastDay = days[days.length - 1] || null;
+  const ix = m.indices || {};
+  const nk = ix.nikkei || {};
+  const tp = ix.topix || {};
+  const th = m.thermo || {};
+  const ea = m.earnings || {};
+  const kpis = [];
+  if (isNum(nk.wk_pct)) kpis.push(kpi('日経平均（週）', pct(nk.wk_pct, 2), isNum(nk.end) ? `${fmt(nk.end, 0)}円 (${sgn(nk.wk_chg, 0)})` : '', tone(nk.wk_pct)));
+  if (isNum(tp.wk_pct)) kpis.push(kpi('TOPIX（週）', pct(tp.wk_pct, 2), isNum(tp.end) ? `${fmt(tp.end, 0)} (${sgn(tp.wk_chg, 0)})` : '', tone(tp.wk_pct)));
+  if (lastDay && isNum(lastDay.temp)) {
+    const sub = isNum(th.prev_temp) ? `${lastDay.zone || ''}（前週 ${th.prev_temp}→${lastDay.temp}）` : (lastDay.zone || '');
+    kpis.push(kpi('相場温度', String(lastDay.temp), sub));
+  }
+  if (isNum(ea.total) && ea.total > 0) {
+    kpis.push(kpi('決算の風向き', `上${ea.up} / 下${ea.down}`, `読んだ${ea.total}件`));
+  } else if (days.length) {
+    const upDays = days.filter((d) => isNum(d.up) && isNum(d.down) && d.up > d.down).length;
+    kpis.push(kpi('値上がり優勢', `${upDays}/${days.length}日`, '日経225の騰落数'));
+  }
+  return {
+    headline: w.headline,
+    gist: '',
+    when,
+    badge: lastDay && isNum(lastDay.temp) ? badge(`温度 ${lastDay.temp}・${lastDay.zone || ''}`, 'plain') : null,
+    kpis,
+  };
+}
+function weeklyIndexChart(days, prevDate) {
+  if (days.length < 1) return null;
+  const nk = [0, ...days.map((d) => d.nk_cum)];
+  const tp = [0, ...days.map((d) => d.tp_cum)];
+  const labels = [prevDate ? `前週` : '基準', ...days.map((d) => `${md(d.date)}(${d.dow || ''})`)];
+  const vals = nk.concat(tp).filter(isNum);
+  if (vals.length < 2) return null;
+  const W = 340, H = 164, L = 14, R = 64, T = 14, B = 24;
+  const sc = scaleY(vals, T, H - B, 0.14);
+  const x = (i) => L + (i / (nk.length - 1)) * (W - L - R);
+  const y0 = sc.y(0);
+  const lastI = nk.length - 1;
+  const nkLast = nk[lastI], tpLast = tp[lastI];
+  const nkT = tone(nkLast);
+  let yNkLbl = sc.y(nkLast) + 3;
+  let yTpLbl = isNum(tpLast) ? sc.y(tpLast) + 3 : null;
+  if (isNum(yTpLbl) && Math.abs(yNkLbl - yTpLbl) < 14) {
+    if (yNkLbl <= yTpLbl) { yNkLbl -= 7; yTpLbl += 7; }
+    else { yNkLbl += 7; yTpLbl -= 7; }
+  }
+  yNkLbl = Math.max(T + 4, Math.min(H - B, yNkLbl));
+  if (isNum(yTpLbl)) yTpLbl = Math.max(T + 4, Math.min(H - B, yTpLbl));
+
+  const nkPath = pathOf(nk, x, sc.y);
+  const area = nk.every(isNum) ? `${nkPath}L${x(lastI).toFixed(1)},${y0.toFixed(1)}L${x(0).toFixed(1)},${y0.toFixed(1)}Z` : null;
+  const kids = [
+    sv('line', { x1: L, x2: W - R, y1: y0, y2: y0, stroke: 'var(--muted)', 'stroke-dasharray': '3 3', 'stroke-width': 0.9 }),
+    sv('text', { x: L - 3, y: y0 + 3, 'text-anchor': 'end', text: '0' }),
+    area ? sv('path', { d: area, fill: COLOR(nkT), opacity: 0.08 }) : null,
+    sv('path', { d: pathOf(tp, x, sc.y), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 1.8, 'stroke-dasharray': '4 3', 'stroke-linejoin': 'round' }),
+    sv('path', { d: nkPath, fill: 'none', stroke: COLOR(nkT), 'stroke-width': 2.2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }),
+  ];
+  nk.forEach((v, i) => { if (isNum(v)) kids.push(sv('circle', { cx: x(i), cy: sc.y(v), r: i === lastI ? 3.5 : 2.3, fill: COLOR(nkT) })); });
+  tp.forEach((v, i) => { if (isNum(v)) kids.push(sv('circle', { cx: x(i), cy: sc.y(v), r: i === lastI ? 3.2 : 2, fill: 'var(--accent)' })); });
+  kids.push(sv('text', { x: W - R + 6, y: yNkLbl, text: `日経 ${pct(nkLast, 2)}`, style: `fill:${COLOR(nkT)};font-weight:800;font-size:9px` }));
+  if (isNum(tpLast) && isNum(yTpLbl)) {
+    kids.push(sv('text', { x: W - R + 6, y: yTpLbl, text: `TPX ${pct(tpLast, 2)}`, style: 'fill:var(--accent);font-weight:800;font-size:9px' }));
+  }
+  labels.forEach((lb, i) => {
+    const anchor = i === 0 ? 'start' : i === lastI ? 'end' : 'middle';
+    const shortLb = i === 0 ? lb : lb.replace(/^\d+\//, (m) => m).replace(/\((.)\)/, '$1');
+    kids.push(sv('text', { x: x(i), y: H - 5, 'text-anchor': anchor, text: shortLb, style: 'font-size:8.4px' }));
+  });
+  return sv('svg', { viewBox: `0 0 ${W} ${H}`, class: 'fig', role: 'img', 'aria-label': '日経平均とTOPIXの週間累積推移' }, kids.filter(Boolean));
+}
+function weeklyDaysBoard(days) {
+  if (!days.length) return null;
+  const maxNk = Math.max(...days.map((d) => Math.abs(d.nk_pct || 0)), 0.5);
+  return h('div', { class: 'wk-days' }, [
+    h('div', { class: 'wk-day wk-day--head' }, [
+      h('span', { text: '日付' }),
+      h('span', { text: '日経' }),
+      h('span', { text: 'TOPIX' }),
+      h('span', { text: '225騰落' }),
+      h('span', { style: 'text-align:right', text: '温度' }),
+    ]),
+    ...days.map((d) => {
+      const w = isNum(d.nk_pct) ? Math.min(Math.abs(d.nk_pct) / maxNk, 1) * 50 : 0;
+      const tot = (d.up || 0) + (d.down || 0) + (d.flat || 0);
+      const upW = tot ? ((d.up || 0) / tot) * 100 : 0;
+      const dnW = tot ? ((d.down || 0) / tot) * 100 : 0;
+      return h('div', { class: 'wk-day' }, [
+        h('span', { class: 'wk-day__d num', text: `${md(d.date)}(${d.dow || ''})` }),
+        h('div', { class: 'wk-day__nk' }, [
+          h('span', { class: 'wk-day__pct num ' + tone(d.nk_pct), text: pct(d.nk_pct, 2) }),
+          h('span', { class: 'wk-day__bar' }, h('i', { style: `${(d.nk_pct || 0) >= 0 ? 'left:50%' : `left:${50 - w}%`};width:${w}%;background:${COLOR(tone(d.nk_pct))}` })),
+        ]),
+        h('span', { class: 'wk-day__tp num ' + tone(d.tp_pct), text: pct(d.tp_pct, 2) }),
+        h('div', { class: 'wk-day__br' }, [
+          h('span', { class: 'wk-day__brbar' }, [
+            h('i', { style: `width:${upW}%;background:var(--up)` }),
+            h('i', { style: `width:${dnW}%;background:var(--down)` }),
+          ]),
+          h('span', { class: 'wk-day__brtxt num', text: isNum(d.up) && isNum(d.down) ? `${d.up}/${d.down}` : '—' }),
+        ]),
+        h('span', { class: 'wk-day__temp num', text: isNum(d.temp) ? String(d.temp) : '—' }),
+      ]);
+    }),
+  ]);
+}
+function weeklyGapChart(gap) {
+  const rows = arr(gap && gap.rows);
+  if (!rows.length) return null;
+  const W = 340, H = 160, L = 18, R = 10, T = 20, B = 42;
+  const vals = rows.flatMap((r) => [r.est, r.act, 0]).filter(isNum);
+  const sc = scaleY(vals, T, H - B, 0.16);
+  const y0 = sc.y(0);
+  const slotW = (W - L - R) / rows.length;
+  const bw = Math.min(18, slotW * 0.30);
+  const kids = [
+    sv('line', { x1: L, x2: W - R, y1: y0, y2: y0, stroke: 'var(--line)', 'stroke-width': 1.1 }),
+    sv('text', { x: L - 4, y: y0 + 3, 'text-anchor': 'end', text: '0' }),
+  ];
+  rows.forEach((r, i) => {
+    const cx = L + slotW * (i + 0.5);
+    const drawBar = (v, xPos, fill, textColor) => {
+      if (!isNum(v)) return;
+      const yv = sc.y(v);
+      const top = Math.min(yv, y0);
+      const hgt = Math.max(Math.abs(yv - y0), 1.5);
+      kids.push(sv('rect', { x: xPos, y: top, width: bw, height: hgt, rx: 2, fill }));
+      const ly = v >= 0 ? top - 3 : top + hgt + 9;
+      kids.push(sv('text', { x: xPos + bw / 2, y: ly, 'text-anchor': 'middle', text: sgn(v, 2), style: `fill:${textColor};font-size:7.6px;font-weight:700` }));
+    };
+    drawBar(r.est, cx - bw - 2, 'var(--muted)', 'var(--muted)');
+    drawBar(r.act, cx + 2, COLOR(tone(r.act)), COLOR(tone(r.act)));
+    kids.push(sv('text', { x: cx, y: H - 24, 'text-anchor': 'middle', text: `${md(r.date)}(${r.dow || ''})`, style: 'font-size:9px;fill:var(--text-2);font-weight:700' }));
+    kids.push(sv('text', {
+      x: cx, y: H - 10, 'text-anchor': 'middle',
+      text: `${r.match ? '○' : '×'} ${sgn(r.diff, 2)}`,
+      style: `font-size:8.6px;font-weight:700;fill:${r.match ? 'var(--up)' : 'var(--down)'}`,
+    }));
+  });
+  return h('div', {}, [
+    h('div', { class: 'legend', style: 'margin:0 0 6px' }, [
+      h('span', {}, [h('i', { style: 'background:var(--muted);height:8px' }), '寄り前の想定']),
+      h('span', {}, [h('i', { style: 'background:var(--up);height:8px' }), '実際の寄り（プラス）']),
+      h('span', {}, [h('i', { style: 'background:var(--down);height:8px' }), '実際の寄り（マイナス）']),
+    ]),
+    sv('svg', { viewBox: `0 0 ${W} ${H}`, class: 'fig', role: 'img', 'aria-label': '寄り前の想定と実際の寄りの比較' }, kids),
+  ]);
+}
+function weeklyMacroTable(rows) {
+  const list = arr(rows).filter((r) => r && isNum(r.last));
+  if (!list.length) return null;
+  const drawGroup = (items, title) => {
+    if (!items.length) return null;
+    const maxChg = Math.max(...items.map((r) => Math.abs(r.chg || 0)), 0.1);
+    return h('div', { class: 'wk-mgroup' }, [
+      h('div', { class: 'col__title', text: title }),
+      h('table', { class: 'table wk-mtable' }, [
+        h('thead', {}, h('tr', {}, [
+          h('th', { text: '指標' }),
+          h('th', { text: '週末値' }),
+          h('th', { text: '5日変化' }),
+          h('th', { text: '推移' }),
+        ])),
+        h('tbody', {}, items.map((r) => {
+          const isRate = r.group === 'rate';
+          const digits = isRate ? 3 : (r.key === 'copper' ? 3 : 2);
+          const chgText = isNum(r.chg)
+            ? (r.chg_unit === 'bp' ? `${sgn(r.chg, 1)}bp` : pct(r.chg, 2))
+            : '—';
+          const w = isNum(r.chg) ? Math.min(Math.abs(r.chg) / maxChg, 1) * 50 : 0;
+          return h('tr', {}, [
+            h('td', { class: 'l wk-mname', text: r.label }),
+            h('td', { class: 'num', style: 'font-weight:700', text: `${fmt(r.last, digits)}${r.unit || ''}` }),
+            h('td', {}, h('div', { class: 'wk-mchg' }, [
+              h('span', { class: 'num ' + tone(r.chg), style: 'font-weight:800', text: chgText }),
+              h('span', { class: 'wk-mbar' }, h('i', { style: `${(r.chg || 0) >= 0 ? 'left:50%' : `left:${50 - w}%`};width:${w}%;background:${COLOR(tone(r.chg))}` })),
+            ])),
+            h('td', { class: 'wk-mini' }, spark(r.spark, 52, 20, { tone: tone(r.chg) }) || h('span', { class: 'muted', text: '—' })),
+          ]);
+        })),
+      ]),
+    ]);
+  };
+  return h('div', { class: 'wk-mgroups' }, [
+    drawGroup(list.filter((r) => r.group === 'rate'), '金利（5日変化: bp）'),
+    drawGroup(list.filter((r) => r.group !== 'rate'), '為替・商品（5日変化: %）'),
+  ].filter(Boolean));
+}
+function stackedSplitBars(rows) {
+  const list = arr(rows).filter((r) => r && ((r.up || 0) + (r.down || 0)) > 0);
+  if (!list.length) return null;
+  const maxTot = Math.max(...list.map((r) => (r.up || 0) + (r.down || 0)), 1);
+  return h('div', { class: 'wk-splits' }, list.map((r) => {
+    const up = r.up || 0, dn = r.down || 0;
+    const upW = (up / maxTot) * 100;
+    const dnW = (dn / maxTot) * 100;
+    return h('div', { class: 'wk-split' }, [
+      h('span', { class: 'wk-split__lbl', text: r.industry }),
+      h('span', { class: 'wk-split__bar' }, [
+        up ? h('i', { style: `width:${upW}%;background:var(--up)` }) : null,
+        dn ? h('i', { style: `width:${dnW}%;background:var(--down)` }) : null,
+      ]),
+      h('span', { class: 'wk-split__val num' }, [
+        h('span', { class: 'up', text: `上${up}` }),
+        h('span', { class: 'muted', text: '・' }),
+        h('span', { class: 'down', text: `下${dn}` }),
+      ]),
+    ]);
+  }));
+}
+function weeklyTempChart(series) {
+  const pts = arr(series).filter((p) => p && isNum(p.temp));
+  if (pts.length < 2) return null;
+  const W = 340, H = 124, L = 26, R = 16, T = 16, B = 22;
+  const y = (v) => H - B - (Math.min(Math.max(v, 0), 100) / 100) * (H - T - B);
+  const x = (i) => L + 10 + (i / (pts.length - 1)) * (W - L - R - 18);
+  const kids = [
+    sv('rect', { x: L, y: y(100), width: W - L - R, height: y(70) - y(100), fill: 'var(--up)', opacity: 0.09 }),
+    sv('rect', { x: L, y: y(30), width: W - L - R, height: y(0) - y(30), fill: 'var(--down)', opacity: 0.09 }),
+    sv('line', { x1: L, x2: W - R, y1: y(70), y2: y(70), stroke: 'var(--up)', opacity: 0.35, 'stroke-dasharray': '2 2', 'stroke-width': 0.8 }),
+    sv('line', { x1: L, x2: W - R, y1: y(50), y2: y(50), stroke: 'var(--muted)', 'stroke-dasharray': '3 3', 'stroke-width': 0.9 }),
+    sv('line', { x1: L, x2: W - R, y1: y(30), y2: y(30), stroke: 'var(--down)', opacity: 0.35, 'stroke-dasharray': '2 2', 'stroke-width': 0.8 }),
+    sv('text', { x: L - 5, y: y(70) + 3, 'text-anchor': 'end', text: '70', style: 'font-size:8.5px' }),
+    sv('text', { x: L - 5, y: y(50) + 3, 'text-anchor': 'end', text: '50', style: 'font-size:8.5px' }),
+    sv('text', { x: L - 5, y: y(30) + 3, 'text-anchor': 'end', text: '30', style: 'font-size:8.5px' }),
+    sv('text', { x: W - R - 2, y: y(88), 'text-anchor': 'end', text: '過熱帯', style: 'font-size:8px;fill:var(--up);opacity:.8' }),
+    sv('text', { x: W - R - 2, y: y(10), 'text-anchor': 'end', text: '冷え帯', style: 'font-size:8px;fill:var(--down);opacity:.8' }),
+    sv('path', { d: pathOf(pts.map((p) => p.temp), x, y), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }),
+  ];
+  pts.forEach((p, i) => {
+    const px = x(i), py = y(p.temp);
+    const col = p.temp >= 70 ? 'var(--up)' : p.temp <= 30 ? 'var(--down)' : 'var(--accent)';
+    kids.push(sv('circle', { cx: px, cy: py, r: p.prev ? 3 : 3.6, fill: p.prev ? 'var(--surface)' : col, stroke: col, 'stroke-width': 1.8 }));
+    kids.push(sv('text', { x: px, y: py - 8, 'text-anchor': 'middle', text: String(p.temp), style: 'fill:var(--text);font-weight:800;font-size:10px' }));
+    kids.push(sv('text', { x: px, y: H - 5, 'text-anchor': 'middle', text: p.prev ? '前週' : `${md(p.date)}(${p.dow || ''})`, style: 'font-size:8.4px' }));
+  });
+  return sv('svg', { viewBox: `0 0 ${W} ${H}`, class: 'fig', role: 'img', 'aria-label': '相場温度の推移' }, kids);
+}
+function weeklyParagraphs(text) {
+  const s = String(text || '').trim();
+  if (!s) return [];
+  const sents = s.split(/(?<=。)/).map((x) => x.trim()).filter(Boolean);
+  const paras = [];
+  let buf = '';
+  sents.forEach((st) => {
+    if (buf && (buf.length + st.length > 220 || buf.length >= 170)) {
+      paras.push(buf);
+      buf = st;
+    } else {
+      buf += st;
+    }
+  });
+  if (buf) paras.push(buf);
+  return paras.map((p) => h('p', { class: 'read__body wk-para' }, rich(p)));
+}
+function weeklyReading(sec, opts = {}) {
+  if (!sec || (!sec.body && !sec.text)) return null;
+  const [body, so] = splitSo(sec.body || sec.text || '');
+  const out = [];
+  if (opts.hasFig && so) out.push(soLine(so));
+
+  if (opts.mode === 'numbered') {
+    const parts = body.split(/(?:^|(?<=。|\s))(\d+)\.\s*/).filter((x) => x !== '');
+    const items = [];
+    for (let i = 0; i + 1 < parts.length; i += 2) {
+      if (/^\d+$/.test(parts[i])) items.push([parts[i], parts[i + 1].trim()]);
+    }
+    if (items.length >= 2) {
+      out.push(h('div', { class: 'wk-items' }, items.map(([no, txt]) => {
+        const m = /^([^:：]+)[:：]\s*([\s\S]*)$/.exec(txt);
+        return h('div', { class: 'wk-item' }, [
+          h('span', { class: 'read__no num', text: no }),
+          h('div', { class: 'wk-item__body' }, m
+            ? [h('div', { class: 'wk-item__title', text: m[1].trim() }), h('p', { class: 'read__body' }, rich(m[2].trim()))]
+            : [h('p', { class: 'read__body' }, rich(txt))]),
+        ]);
+      })));
+      if (!opts.hasFig && so) out.push(soLine(so));
+      return h('div', { class: opts.hasFig ? 'wk-read' : '' }, out);
+    }
+  }
+  if (opts.mode === 'bullets') {
+    const items = body.split(/(?:^|(?<=。|\s))・\s*/).map((x) => x.trim()).filter(Boolean);
+    if (items.length >= 2) {
+      out.push(h('ul', { class: 'wk-bullets' }, items.map((txt) => {
+        const m = /^([^:：]+)[:：]\s*([\s\S]*)$/.exec(txt);
+        return h('li', {}, m
+          ? [h('b', { class: 'wk-bullet__title', text: m[1].trim() + '：' }), ...rich(m[2].trim())]
+          : rich(txt));
+      })));
+      if (!opts.hasFig && so) out.push(soLine(so));
+      return h('div', { class: opts.hasFig ? 'wk-read' : '' }, out);
+    }
+  }
+  weeklyParagraphs(body).forEach((p) => out.push(p));
+  if (!opts.hasFig && so) out.push(soLine(so));
+  return out.length ? h('div', { class: opts.hasFig ? 'wk-read' : '' }, out) : null;
 }
 function weeklyBody() {
   const w = S.weekly;
-  return [['週報', () => card(null, readList(w.sections))]];
+  if (!w) return [];
+  const m = w.metrics || null;
+  const secs = arr(w.sections).filter((s) => s && (s.title || s.body));
+  const used = new Set();
+  const takeSec = (re) => {
+    const idx = secs.findIndex((s, i) => !used.has(i) && re.test(String(s.title || '')));
+    if (idx < 0) return null;
+    used.add(idx);
+    return secs[idx];
+  };
+
+  if (!m) return [['週報', () => card(null, readList(secs))]];
+
+  const sMove = takeSec(/指数|物色/);
+  const sMacro = takeSec(/マクロ/);
+  const sLedger = takeSec(/候補|台帳/);
+  const sGap = takeSec(/想定/);
+  const sSwing = takeSec(/注文|温度/);
+  const sEarn = takeSec(/決算/);
+  const sFlow = takeSec(/局面|需給/);
+  const sLesson = takeSec(/教訓/);
+  const sNext = takeSec(/来週|注目/);
+
+  const days = arr(m.days);
+  const p = m.period || {};
+  const ix = m.indices || {};
+  const nk = ix.nikkei || {};
+  const tp = ix.topix || {};
+  const ct = m.contrib || {};
+  const sc = m.sectors || {};
+  const mac = arr(m.macro);
+  const gap = m.gap || {};
+  const th = m.thermo || {};
+  const led = m.ledger || {};
+  const sw = m.swing || {};
+  const ea = m.earnings || {};
+  const fl = m.flows || {};
+
+  const navDefs = [];
+  const addNav = (id, label) => navDefs.push([id, label]);
+
+  const cards = [];
+  if (days.length) addNav('wk-move', '値動き');
+  if (arr(ct.pos).length || arr(ct.neg).length || arr(sc.top).length || arr(sc.bot).length || sMove) addNav('wk-sector', '物色・寄与');
+  if (mac.length || sMacro) addNav('wk-macro', 'マクロ');
+  if (arr(gap.rows).length || sGap) addNav('wk-gap', '想定と実際');
+  if ((ea.total || 0) > 0 || sEarn) addNav('wk-earn', '決算');
+  if ((led.overall && led.overall.count) || arr(led.by_signal).length || sLedger) addNav('wk-ledger', '候補');
+  if (arr(th.series).length || arr(sw.week_closed).length || (sw.cum && sw.cum.n) || sSwing) addNav('wk-swing', '注文・温度');
+  if (fl.investors || fl.margin || fl.short || sFlow) addNav('wk-flow', '局面・需給');
+  if (sLesson) addNav('wk-lesson', '教訓');
+  if (sNext || arr(ea.next_schedule).length) addNav('wk-next', '来週');
+
+  if (navDefs.length >= 2) {
+    cards.push(['移動バー', () => h('div', { class: 'wk-nav', role: 'navigation', 'aria-label': '週報の項目' }, navDefs.map(([id, lb]) => h('button', {
+      class: 'wk-nav__btn', type: 'button', text: lb,
+      onclick: () => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+    })))]);
+  }
+
+  // 1. 1週間の値動き
+  cards.push(['1週間の値動き', () => {
+    if (!days.length) return null;
+    const rangeTxt = [
+      isNum(nk.high) ? `高値 ${fmt(nk.high, 0)}円（${md(nk.high_date)}）` : '',
+      isNum(nk.low) ? `安値 ${fmt(nk.low, 0)}円（${md(nk.low_date)}）` : '',
+    ].filter(Boolean).join('　');
+    return card('1週間の値動き', [
+      weeklyIndexChart(days, p.prev),
+      h('div', { class: 'legend' }, [
+        h('span', {}, [h('i', { style: `background:${COLOR(tone(nk.wk_pct))}` }), '日経平均（前週末=0%）']),
+        h('span', {}, [h('i', { style: 'background:var(--accent);border-top:2px dashed var(--accent);height:0' }), 'TOPIX']),
+      ]),
+      rangeTxt ? h('p', { class: 'note', text: `日経レンジ: ${rangeTxt}` }) : null,
+      h('div', { style: 'margin-top:12px' }, weeklyDaysBoard(days)),
+    ], { id: 'wk-move', cls: 'wk-card', meta: p.prev ? `${md(p.prev)} 終値比` : '' });
+  }]);
+
+  // 2. 物色と寄与
+  cards.push(['物色と寄与', () => {
+    const cRows = arr(ct.pos).concat(arr(ct.neg)).sort((a, b) => (b.yen || 0) - (a.yen || 0))
+      .map((r) => ({ label: clean(r.name), v: r.yen, text: sgn(r.yen, 0) + '円', onclick: r.code ? () => openStock(r.code, r.name) : null }));
+    const sTop = arr(sc.top), sBot = arr(sc.bot);
+    const sRows = sTop.concat(sBot).sort((a, b) => (b.pct || 0) - (a.pct || 0))
+      .map((r) => ({ label: String(r.sector || '').replace(/業$/, ''), v: r.pct, text: pct(r.pct, 2) }));
+    const hasFig = cRows.length > 0 || sRows.length > 0;
+    if (!hasFig && !sMove) return null;
+    return card('物色と寄与', [
+      cRows.length ? h('div', { class: 'col__title', text: '日経平均 5日の寄与（銘柄）' }) : null,
+      cRows.length ? divBars(cRows) : null,
+      cRows.length ? h('p', { class: 'note', text: ct.source === 'period' ? '公表ウエートから機械算出した5日間の寄与度（円）。' : '各日の大引寄与上位6銘柄の5日合算（参考値）。' }) : null,
+      sRows.length ? h('div', { class: 'col__title', style: cRows.length ? 'margin-top:14px' : '', text: `業種5日騰落（${sc.kind === '33' ? '東証33業種' : '225業種'}・上位/下位）` }) : null,
+      sRows.length ? divBars(sRows) : null,
+      sRows.length ? h('p', { class: 'note', text: '5営業日の日次騰落率を複利でつないだ値。' }) : null,
+      weeklyReading(sMove, { hasFig }),
+    ].filter(Boolean), { id: 'wk-sector', cls: 'wk-card' });
+  }]);
+
+  // 3. マクロの1週間
+  cards.push(['マクロの1週間', () => {
+    if (!mac.length && !sMacro) return null;
+    return card('マクロの1週間', [
+      weeklyMacroTable(mac),
+      weeklyReading(sMacro, { hasFig: mac.length > 0 }),
+    ].filter(Boolean), { id: 'wk-macro', cls: 'wk-card', meta: p.prev ? `${md(p.prev)}比` : '' });
+  }]);
+
+  // 4. 想定と実際
+  cards.push(['想定と実際', () => {
+    const hasFig = arr(gap.rows).length > 0;
+    if (!hasFig && !sGap) return null;
+    return card('想定と実際', [
+      hasFig ? h('div', { class: 'kpis', style: 'margin:0 0 12px' }, [
+        kpi('向きが一致', `${gap.match_n ?? 0}/${gap.total ?? 0}日`, '符号が同じ日'),
+        kpi('平均誤差', isNum(gap.mae) ? `${fmt(gap.mae, 2)}pt` : '—', '絶対値の平均'),
+        kpi('想定＞実際', `${gap.over_n ?? 0}/${gap.total ?? 0}日`, '高めに見た日'),
+      ]) : null,
+      hasFig ? weeklyGapChart(gap) : null,
+      hasFig ? h('p', { class: 'note', text: '寄り前の想定は先物や米株・為替から出した目安であり、予測ではありません。' }) : null,
+      weeklyReading(sGap, { hasFig }),
+    ].filter(Boolean), { id: 'wk-gap', cls: 'wk-card' });
+  }]);
+
+  // 5. 決算の風向き
+  cards.push(['決算の風向き', () => {
+    const tot = ea.total || 0;
+    const hasFig = tot > 0;
+    if (!hasFig && !sEarn) return null;
+    const upW = tot ? ((ea.up || 0) / tot) * 100 : 0;
+    const noW = tot ? ((ea.none || 0) / tot) * 100 : 0;
+    const dnW = tot ? ((ea.down || 0) / tot) * 100 : 0;
+    const notable = arr(ea.notable_up).concat(arr(ea.notable_down));
+    return card('決算の風向き', [
+      hasFig ? h('div', { class: 'breadth', style: 'margin-top:0' }, [
+        h('div', { class: 'breadth__bar' }, [
+          ea.up ? h('i', { style: `width:${upW}%;background:var(--up)` }) : null,
+          ea.none ? h('i', { style: `width:${noW}%;background:var(--line)` }) : null,
+          ea.down ? h('i', { style: `width:${dnW}%;background:var(--down)` }) : null,
+        ].filter(Boolean)),
+        h('div', { class: 'breadth__labels num' }, [
+          h('span', { class: 'up', text: `上向き ${ea.up || 0}` }),
+          h('span', { class: 'muted', text: `判定なし ${ea.none || 0}` }),
+          h('span', { class: 'down', text: `下向き ${ea.down || 0}` }),
+        ]),
+      ]) : null,
+      (ea.up_rx && isNum(ea.up_rx.avg)) || (ea.down_rx && isNum(ea.down_rx.avg))
+        ? h('div', { class: 'kpis', style: 'margin-top:12px' }, [
+          ea.up_rx && isNum(ea.up_rx.avg) ? kpi('上向きの反応平均', pct(ea.up_rx.avg, 2), `${ea.up_rx.n}件・うちマイナス${ea.up_rx.neg_n}件`, tone(ea.up_rx.avg)) : null,
+          ea.down_rx && isNum(ea.down_rx.avg) ? kpi('下向きの反応平均', pct(ea.down_rx.avg, 2), `${ea.down_rx.n}件・うちプラス${ea.down_rx.pos_n}件`, tone(ea.down_rx.avg)) : null,
+        ].filter(Boolean)) : null,
+      arr(ea.by_industry).length ? h('div', { class: 'col__title', style: 'margin-top:14px', text: '業種別の向き' }) : null,
+      arr(ea.by_industry).length ? stackedSplitBars(ea.by_industry) : null,
+      notable.length ? h('div', { class: 'col__title', style: 'margin-top:14px', text: '反応が大きかった主な決算（市場差）' }) : null,
+      notable.length ? h('div', { class: 'stockchips' }, notable.map((it) => h('button', {
+        class: 'stockchip', type: 'button', onclick: () => openStock(it.code, it.name),
+      }, [
+        h('span', { class: 'tag ' + (it.dir === 'up' ? 'badge--up' : 'badge--down'), text: it.dir === 'up' ? '上' : '下' }),
+        h('span', { text: clean(it.name) }),
+        h('span', { class: 'num ' + tone(it.ex), text: pct(it.ex, 1) }),
+      ]))) : null,
+      hasFig ? h('p', { class: 'note', text: '読んだ開示の集計であり、全開示の集計ではありません。' }) : null,
+      weeklyReading(sEarn, { hasFig }),
+    ].filter(Boolean), { id: 'wk-earn', cls: 'wk-card', meta: tot ? `${tot}件` : '' });
+  }]);
+
+  // 6. 候補の成績（発掘台帳）
+  cards.push(['候補の成績', () => {
+    const ov = led.overall || {};
+    const sigs = arr(led.by_signal).filter((r) => isNum(r.x5_median));
+    const hasFig = isNum(ov.count) || sigs.length > 0;
+    if (!hasFig && !sLedger) return null;
+    return card('候補の成績（発掘台帳）', [
+      hasFig ? h('div', { class: 'kpis', style: 'margin:0 0 12px' }, [
+        isNum(led.week_count) ? kpi('今週フラグ', `${led.week_count}銘柄`, arr(led.week_by_signal).slice(0, 1).map((x) => `${x.signal}${x.count}`).join('')) : null,
+        isNum(ov.d5_median) ? kpi('累計5日後', pct(ov.d5_median, 2), `${ov.count}件・上昇${Math.round((ov.hit_rate || 0) * 100)}%`, tone(ov.d5_median)) : null,
+        isNum(ov.x5_median) ? kpi('市場との差', pct(ov.x5_median, 2), `勝ち${Math.round((ov.beat5 || 0) * 100)}%`, tone(ov.x5_median)) : null,
+      ].filter(Boolean)) : null,
+      sigs.length ? h('div', { class: 'col__title', text: 'シグナル別 5日後の市場差（累計中央値）' }) : null,
+      sigs.length ? divBars(sigs.map((r) => ({
+        label: `${r.signal} (${r.count})`,
+        v: r.x5_median,
+        text: pct(r.x5_median, 2),
+      }))) : null,
+      sigs.length ? h('p', { class: 'note', text: `累計 ${md(led.asof)} 時点。件数5件以上を表示。括弧内は件数。` }) : null,
+      weeklyReading(sLedger, { hasFig }),
+    ].filter(Boolean), { id: 'wk-ledger', cls: 'wk-card' });
+  }]);
+
+  // 7. 注文の成績と相場温度
+  cards.push(['注文の成績と温度', () => {
+    const tempPts = arr(th.series);
+    const closed = arr(sw.week_closed);
+    const cum = sw.cum || {};
+    const mid = sw.mid || {};
+    const vf = sw.verify || {};
+    const pa = sw.paper_acc || {};
+    const curve = arr(pa.curve);
+    const hasFig = tempPts.length >= 2 || closed.length > 0 || isNum(cum.n) || curve.length >= 2;
+    if (!hasFig && !sSwing) return null;
+
+    const compRows = [];
+    const cell = (val, cls) => h('td', { class: 'num' + (cls ? ' ' + cls : ''), text: val });
+    if (isNum(cum.n) || isNum(vf.n)) {
+      compRows.push(h('tr', {}, [h('td', { class: 'l', text: '件数' }), cell(isNum(cum.n) ? `${cum.n}件` : '—'), cell(isNum(vf.n) ? `${vf.n}回` : '—'), cell('—')]));
+      compRows.push(h('tr', {}, [h('td', { class: 'l', text: '勝ちの割合' }), cell(isNum(cum.win_rate) ? `${cum.win_rate}%` : '—'), cell(isNum(vf.win) ? `${vf.win}%` : '—'), cell(isNum(vf.base_win) ? `${vf.base_win}%` : '—')]));
+      compRows.push(h('tr', {}, [h('td', { class: 'l', text: '平均' }), cell(pct(cum.avg, 2), tone(cum.avg)), cell(pct(vf.avg, 2), tone(vf.avg)), cell(pct(vf.base_avg, 2), tone(vf.base_avg))]));
+      compRows.push(h('tr', {}, [h('td', { class: 'l', text: '口座の倍率' }), cell(isNum(pa.final) ? `${fmt(pa.final, 3)}倍` : '—', tone(isNum(pa.final) ? pa.final - 1 : null)), cell(isNum(vf.acc_final) ? `${fmt(vf.acc_final, 3)}倍` : '—', tone(isNum(vf.acc_final) ? vf.acc_final - 1 : null)), cell('—')]));
+      compRows.push(h('tr', {}, [h('td', { class: 'l', text: '最大目減り' }), cell(isNum(pa.dd) ? pct(pa.dd, 1) : '—', 'down'), cell(isNum(vf.acc_dd) ? pct(vf.acc_dd, 1) : '—', 'down'), cell('—')]));
+    }
+    return card('注文の成績と相場温度', [
+      tempPts.length >= 2 ? h('div', { class: 'col__title', text: '相場温度の推移（0〜100）' }) : null,
+      tempPts.length >= 2 ? weeklyTempChart(tempPts) : null,
+      closed.length ? h('div', { class: 'col__title', style: 'margin-top:14px', text: `今週決済された短期注文（${closed.length}件）` }) : null,
+      closed.length ? divBars(closed.map((o) => ({
+        label: `${clean(o.name)}${o.why === 'stop' ? ' [損切]' : ''}`,
+        v: o.ret,
+        text: pct(o.ret, 2),
+        onclick: o.code ? () => openStock(o.code, o.name) : null,
+      }))) : null,
+      compRows.length ? h('div', { class: 'col__title', style: 'margin-top:14px', text: '実績と検証の比較' }) : null,
+      compRows.length ? h('table', { class: 'table' }, [
+        h('thead', {}, h('tr', {}, [h('th', { text: '' }), h('th', { text: '実績' }), h('th', { text: '検証' }), h('th', { text: '基準*' })])),
+        h('tbody', {}, compRows),
+      ]) : null,
+      curve.length >= 2 ? h('div', { style: 'margin-top:12px' }, [
+        h('div', { class: 'col__title', text: '実績口座の資産推移（開始=1.000）' }),
+        lineChart(curve.map((pt) => pt[1]), {
+          h: 96, base: 1.0, dates: curve.map((pt) => pt[0]),
+          fmtLast: (v) => fmt(v, 3), tone: tone(curve[curve.length - 1][1] - 1.0), label: '実績口座の資産推移',
+        }),
+      ]) : null,
+      (isNum(cum.open) || isNum(mid.n)) ? h('p', { class: 'note', text: `保有中（短期）: ${cum.open ?? 0}件${isNum(cum.open_avg) ? `（含み平均 ${pct(cum.open_avg, 2)}）` : ''}　／　中期: 決済${mid.n ?? 0}件${isNum(mid.avg) ? `（平均 ${pct(mid.avg, 2)}）` : ''}・保有中${mid.open ?? 0}件${isNum(mid.open_avg) ? `（含み平均 ${pct(mid.open_avg, 2)}）` : ''}` }) : null,
+      hasFig ? h('p', { class: 'note', text: '*基準は同じ銘柄を毎日買って5日後に売った場合。検証には生存者の偏り（今の採用銘柄で計測）があり、急落に弱い点に注意。温度は逆張りの物差しで、注文の条件には使っていません。' }) : null,
+      weeklyReading(sSwing, { hasFig }),
+    ].filter(Boolean), { id: 'wk-swing', cls: 'wk-card' });
+  }]);
+
+  // 8. 局面と需給の振り返り
+  cards.push(['局面と需給の振り返り', () => {
+    const inv = fl.investors;
+    const mg = fl.margin;
+    const sh = fl.short;
+    const mgWeeks = arr(mg && mg.weeks);
+    const hasPhase = days.some((d) => d.phase_label);
+    const hasFig = hasPhase || (inv && arr(inv.rows).length) || mgWeeks.length >= 2 || !!sh;
+    if (!hasFig && !sFlow) return null;
+    const phaseItems = [];
+    if (th.prev_phase) phaseItems.push({ label: '前週', phase: th.prev_phase, normal: /平常/.test(th.prev_phase) });
+    days.forEach((d) => {
+      if (d.phase_label) phaseItems.push({ label: `${md(d.date)}(${d.dow || ''})`, phase: d.phase_label, normal: d.phase === 'normal' || /平常/.test(d.phase_label) });
+    });
+    return card('局面と需給の振り返り', [
+      phaseItems.length ? h('div', { class: 'col__title', text: '局面の推移' }) : null,
+      phaseItems.length ? h('div', { class: 'wk-phases' }, phaseItems.map((it) => h('div', { class: 'wk-phase' + (it.normal ? '' : ' wk-phase--alert') }, [
+        h('span', { class: 'wk-phase__d num', text: it.label }),
+        h('span', { class: 'wk-phase__t', text: it.phase }),
+      ]))) : null,
+      inv && arr(inv.rows).length ? h('div', { style: 'margin-top:14px' }, [
+        h('div', { class: 'col__title', text: `投資部門別の売買差引（プライム・${md(inv.end)}週）` }),
+        divBars(inv.rows.map((r) => ({ label: r.label, v: r.val, text: sgn(r.val, 0) + '億' }))),
+      ]) : null,
+      mg && mgWeeks.length >= 2 ? h('div', { style: 'margin-top:14px' }, [
+        h('div', { class: 'col__title', text: `信用買残の12週推移（JPX・${md(mg.latest_date)}時点）` }),
+        h('div', { class: 'kpis', style: 'margin:6px 0 8px' }, [
+          kpi('信用買残', isNum(mg.latest_tril) ? `${fmt(mg.latest_tril, 2)}兆円` : '—', isNum(mg.ratio) ? `倍率 ${fmt(mg.ratio, 1)}倍` : ''),
+          isNum(mg.chg_1w) ? kpi('1週前比', pct(mg.chg_1w, 1), '投げ目安 -5%', tone(mg.chg_1w)) : null,
+          isNum(mg.chg_4w) ? kpi('4週前比', pct(mg.chg_4w, 1), '直近1か月', tone(mg.chg_4w)) : null,
+        ].filter(Boolean)),
+        lineChart(mgWeeks.map((x) => x.buy_tril), {
+          h: 92, dates: mgWeeks.map((x) => x.date),
+          fmtLast: (v) => fmt(v, 2) + '兆', tone: tone(mg.chg_4w), label: '信用買残の推移',
+        }),
+      ]) : null,
+      sh ? h('div', { class: 'kpis', style: 'margin-top:12px' }, [
+        kpi('空売り比率', isNum(sh.ratio) ? `${fmt(sh.ratio, 1)}%` : '—', isNum(sh.avg5) ? `5日平均 ${fmt(sh.avg5, 1)}%` : ''),
+        isNum(sh.value_tril) ? kpi('東証売買代金', `${fmt(sh.value_tril, 2)}兆円`, md(sh.latest_date)) : null,
+      ].filter(Boolean)) : null,
+      hasFig ? h('p', { class: 'note', text: '海外投資家の売り越しを売る理由として使う根拠は確認されていません。空売り比率の検証は1年だけで「売りが溜まった＝上がる」とは言えません。' }) : null,
+      weeklyReading(sFlow, { hasFig }),
+    ].filter(Boolean), { id: 'wk-flow', cls: 'wk-card' });
+  }]);
+
+  // 9. 今週の教訓
+  cards.push(['今週の教訓', () => (sLesson ? card('今週の教訓', weeklyReading(sLesson, { mode: 'numbered' }), { id: 'wk-lesson', cls: 'wk-card' }) : null)]);
+
+  // 10. 来週の注目
+  cards.push(['来週の注目', () => {
+    const sched = arr(ea.next_schedule);
+    if (!sNext && !sched.length) return null;
+    return card('来週の注目', [
+      sched.length ? h('div', { class: 'wk-sched' }, sched.map((it) => h('div', { class: 'wk-sched__item' }, [
+        h('span', { class: 'badge badge--plain num', text: `${md(it.date)} ${it.count}件` }),
+        arr(it.names).length ? h('span', { class: 'muted', style: 'font-size:12px', text: it.names.join('・') }) : null,
+      ]))) : null,
+      weeklyReading(sNext, { mode: 'bullets', hasFig: sched.length > 0 }),
+    ].filter(Boolean), { id: 'wk-next', cls: 'wk-card' });
+  }]);
+
+  // 11. その他の節（未使用のセクションを落とさず表示）
+  const rest = secs.filter((_, i) => !used.has(i));
+  if (rest.length) cards.push(['その他の総括', () => card('その他の総括', readList(rest))]);
+
+  return cards;
 }
 
 /* ==================== 機関視点 ==================== */

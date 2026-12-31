@@ -458,7 +458,9 @@ def weekly(key: str, dry: bool) -> dict:
     left = unknown_numbers({"sections": secs}, material)
     if left:
         print(f"⚠️  材料に見当たらない数値: {'、'.join(left[:20])}")
+    from dashboard import weekly as weekly_mod
     w = {"week_end": week_end, "headline": out["headline"], "sections": secs,
+         "metrics": weekly_mod.build_metrics(DATA, week_end=week_end),
          "method": "Gemini による週次総括", "generated_at": now_jst().isoformat(timespec="seconds")}
     print(f"モデル: {model}")
     if dry:

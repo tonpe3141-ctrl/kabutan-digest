@@ -93,5 +93,17 @@ check(f"antigravity_analyst.prepare({sample_slot}, any_date) 成功", rc, 0)
 check("antigravity_analyst が material と meta を生成",
       os.path.exists(ag.MATERIAL_PATH) and os.path.exists(ag.META_PATH), True)
 
+# dashboard.weekly の週報図表集計と欠損耐性
+from dashboard import weekly as weekly_mod  # noqa: E402
+wm = weekly_mod.build_metrics(g.DATA, week_end="2026-12-25")
+for k in ("period", "indices", "days", "contrib", "sectors", "macro", "gap", "thermo", "ledger", "swing", "earnings", "flows"):
+    check(f"weekly.metrics に {k} がある", k in wm, True)
+check("weekly.days は 5 営業日", len(wm.get("days") or []), 5)
+check("weekly.indices.nikkei.wk_pct", (wm.get("indices") or {}).get("nikkei", {}).get("wk_pct"), -0.39)
+check("weekly.gap.rows は 5 件", len((wm.get("gap") or {}).get("rows") or []), 5)
+check("weekly.swing.week_closed は 7 件", len((wm.get("swing") or {}).get("week_closed") or []), 7)
+check("weekly.flows.short.ratio", ((wm.get("flows") or {}).get("short") or {}).get("ratio"), 43.5)
+check("weekly.build_metrics は欠損ディレクトリで空辞書を返す", weekly_mod.build_metrics("/nonexistent/path/weekly"), {})
+
 print("NG あり" if failed else "test_gemini: OK")
 sys.exit(1 if failed else 0)

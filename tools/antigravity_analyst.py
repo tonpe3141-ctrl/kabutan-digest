@@ -413,10 +413,12 @@ def publish(slot: str, json_path: str, push: bool = False, dry_run: bool = False
                 week_end = json.load(f).get("week_end")
         if not week_end:
             _, week_end = g.weekly_material()
+        from dashboard import weekly as weekly_mod
         done = {
             "week_end": week_end,
             "headline": out["headline"],
             "sections": secs,
+            "metrics": weekly_mod.build_metrics(g.DATA, week_end=week_end),
             "method": "Gemini による週次総括",
             "generated_at": g.now_jst().isoformat(timespec="seconds"),
         }
